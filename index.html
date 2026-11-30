@@ -866,6 +866,8 @@ textarea.campo{resize:vertical;min-height:64px;}
         <div class="grupo" style="margin-top:20px"><h4>Datos de entrega</h4></div>
         <label for="fNombre">Nombre</label>
         <input class="campo" id="fNombre" autocomplete="name" required>
+        <label for="fCel">Celular</label>
+        <input class="campo" id="fCel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ej.: 300 123 4567" maxlength="14" required>
         <label>Ubicación de entrega</label>
         <div class="ubic">
           <div class="ubic-botones">
@@ -889,6 +891,7 @@ textarea.campo{resize:vertical;min-height:64px;}
         <select class="campo" id="fCuando"></select>
         <div class="aviso" id="avisoMinimo" hidden></div>
         <div class="error-form" id="errorForm"></div>
+        <p style="font-size:.74rem;color:var(--smoke-dim);line-height:1.4">Usamos tu nombre, celular y dirección solo para preparar y entregar tu pedido. No los compartimos con nadie.</p>
       </form>
     </div>
     <div class="resumen" id="resumen"></div>
@@ -1722,6 +1725,9 @@ addEventListener("scroll", () => {
    Precios en pesos, sin puntos.
    ============================================================ */
 const NEGOCIO = {
+  // URL de tu Apps Script (Google Sheets). Mientras diga PEGA-AQUI, la página funciona
+  // igual pero los pedidos no se guardan en la hoja. Ver GUIA-PANEL.md
+  apiUrl: "PEGA-AQUI-LA-URL-DE-APPS-SCRIPT",
   // Horario (0 = domingo … 6 = sábado). null = cerrado. Formato 24 h.
   horario: {
     0: ["13:00", "21:00"],
@@ -1795,11 +1801,12 @@ function estadoNegocio(){
    ============================================================ */
 let carrito = [];
 try { carrito = JSON.parse(localStorage.getItem("llama-carrito") || "[]"); } catch (e) { carrito = []; }
-const guardar = () => { try { localStorage.setItem("llama-carrito", JSON.stringify(carrito)); } catch (e) {} };
+const guardar = () => { if (typeof idPedido !== "undefined" && carrito.length) idPedido = null; try { localStorage.setItem("llama-carrito", JSON.stringify(carrito)); } catch (e) {} };
 const subtotal = () => carrito.reduce((t, i) => t + i.unit * i.cant, 0);
 const unidades = () => carrito.reduce((t, i) => t + i.cant, 0);
 
 function agregarItem(item){
+  if (typeof ultimoEnvio !== "undefined") ultimoEnvio = null;
   const igual = carrito.find(i => i.clave === item.clave);
   if (igual) igual.cant += item.cant; else carrito.push(item);
   guardar(); pintarCarrito();
@@ -1809,6 +1816,7 @@ function agregarItem(item){
 /* ---------- Ventana para personalizar la hamburguesa ---------- */
 let platoActual = null;
 function abrirPlato(key, cant = 1){
+  if (typeof cocinaRemota !== "undefined" && cocinaRemota.agotados.includes(BURGERS[key].name)) { alert(BURGERS[key].name + " está agotada por hoy."); return; }
   platoActual = key;
   const b = BURGERS[key];
   $("mpNombre").textContent = b.name;
@@ -1848,7 +1856,7 @@ $("extrasGrid").innerHTML = NEGOCIO.acompanantes.map(a => `
   <div class="extra"><div><b>${a.nombre}</b><small>${a.detalle}</small><span class="val">${COP(a.precio)}</span></div>
   <button data-extra="${a.id}" aria-label="Agregar ${a.nombre}">+</button></div>`).join("");
 $("extrasGrid").addEventListener("click", e => {
-  const btn = e.target.closest("[data-extra]"); if (!btn) return;
+  const btn = e.target.closest("[data-extra]"); if (!btn || btn.disabled) return;
   const a = NEGOCIO.acompanantes.find(x => x.id === btn.dataset.extra);
   agregarItem({ clave: "extra|" + a.id, nombre: a.nombre, detalle: [], nota: "", unit: a.precio, cant: 1 });
   btn.textContent = "✓"; setTimeout(() => btn.textContent = "+", 900);
@@ -1968,7 +1976,11 @@ function zonaElegida(){
 function pintarCarrito(){
   const n = unidades(), sub = subtotal(), z = zonaElegida();
   $("numCarrito").textContent = n;
-  $("itemsCarrito").innerHTML = carrito.length ? carrito.map((i, k) => `
+  $("itemsCarrito").innerHTML = (!carrito.length && typeof ultimoEnvio !== "undefined" && ultimoEnvio) ? `
+    <div class="vacio"><b>¡Pedido ${ultimoEnvio.id} listo! 🔥</b>
+      Se abrió WhatsApp con tu pedido: <b style="display:inline;font-family:inherit;font-size:inherit;color:var(--gold)">tócale Enviar</b> para confirmarlo.<br><br>
+      <a class="btn btn-fire btn-small" href="${ultimoEnvio.enlace}" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></div>`
+    : carrito.length ? carrito.map((i, k) => `
     <div class="item">
       <div class="info"><b>${i.nombre}</b>${i.detalle.map(d => `<small>${d}</small>`).join("")}${i.nota ? `<small>Nota: ${i.nota.replace(/</g, "&lt;")}</small>` : ""}</div>
       <div class="der"><span class="precio-i">${COP(i.unit * i.cant)}</span>
@@ -1989,7 +2001,7 @@ function pintarCarrito(){
   $("barraTxt").textContent = n ? `Ver mi pedido (${n})` : "Pedir ahora";
   $("barraTotal").textContent = n ? COP(sub + dom) : "";
   const est = estadoNegocio();
-  $("carritoEstado").textContent = z ? `Llega en ${z.tiempo} aprox.` : est.texto;
+  $("carritoEstado").textContent = (typeof cocinaRemota !== "undefined" && cocinaRemota.pausa) ? "⏸ Cocina en pausa: no estamos recibiendo pedidos" : z ? `Llega en ${z.tiempo} aprox.` : est.texto;
 }
 $("itemsCarrito").addEventListener("click", e => {
   const b = e.target.closest("[data-k]"); if (!b) return;
@@ -2026,7 +2038,7 @@ function opcionesCuando(){
 // Recordar nombre y dirección para la próxima vez
 try {
   const datos = JSON.parse(localStorage.getItem("llama-cliente") || "{}");
-  ["fNombre", "fZona", "fDir", "fDetalle", "fPago"].forEach(id => { if (datos[id]) $(id).value = datos[id]; });
+  ["fNombre", "fCel", "fZona", "fDir", "fDetalle", "fPago"].forEach(id => { if (datos[id]) $(id).value = datos[id]; });
   verCambio();
 } catch (e) {}
 
@@ -2034,14 +2046,19 @@ $("enviarPedido").addEventListener("click", () => {
   const err = $("errorForm"), z = zonaElegida(), sub = subtotal();
   const faltan = [];
   if (!$("fNombre").value.trim()) faltan.push("tu nombre");
+  const cel = $("fCel").value.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, "");
+  if (!/^3\d{9}$/.test(cel)) faltan.push("un celular válido (10 dígitos)");
   if (!envioCalc) faltan.push("tu ubicación (botón 📍)");
   if (!$("fZona").value.trim()) faltan.push("tu barrio");
   if ($("fDir").value.trim().length < 5) faltan.push("la dirección");
   if (faltan.length){ err.textContent = "Falta " + faltan.join(", ") + "."; return; }
   if (envioCalc.fuera){ err.innerHTML = textoEnvio(envioCalc); return; }
   if (sub < NEGOCIO.pedidoMinimo){ err.textContent = `El pedido mínimo es ${COP(NEGOCIO.pedidoMinimo)}.`; return; }
+  if (cocinaRemota.pausa){ err.textContent = "En este momento la cocina está en pausa y no estamos recibiendo pedidos. Intenta en un rato."; return; }
+  const sinStock = carrito.filter(i => cocinaRemota.agotados.includes(i.nombre)).map(i => i.nombre);
+  if (sinStock.length){ err.textContent = "Se agotó: " + sinStock.join(", ") + ". Quítalo del pedido para continuar."; return; }
   err.textContent = "";
-  try { localStorage.setItem("llama-cliente", JSON.stringify(Object.fromEntries(["fNombre", "fZona", "fDir", "fDetalle", "fPago"].map(id => [id, $(id).value])))); } catch (e) {}
+  try { localStorage.setItem("llama-cliente", JSON.stringify(Object.fromEntries(["fNombre", "fCel", "fZona", "fDir", "fDetalle", "fPago"].map(id => [id, $(id).value])))); } catch (e) {}
 
   const linea = "--------------------";
   const items = carrito.map(i => {
@@ -2051,14 +2068,63 @@ $("enviarPedido").addEventListener("click", () => {
     return t;
   }).join("\n");
   const pago = $("fPago").value + (/efectivo/i.test($("fPago").value) && $("fCambio").value.trim() ? ` (paga con ${COP(+$("fCambio").value.replace(/\D/g, ""))})` : "");
-  const msg = `*NUEVO PEDIDO · LLAMA° Burger*\n${linea}\n${items}\n${linea}\n` +
+  if (!idPedido) idPedido = nuevoId();
+  const msg = `*NUEVO PEDIDO ${idPedido} · LLAMA° Burger*\n${linea}\n${items}\n${linea}\n` +
     `Subtotal: ${COP(sub)}\nDomicilio (${kmTxt(z.km)}${envioCalc.aprox ? " aprox." : ""}): ${COP(z.costo)}\n*TOTAL: ${COP(sub + z.costo)}*\n${linea}\n` +
-    `Nombre: ${$("fNombre").value.trim()}\nDirección: ${$("fDir").value.trim()}, ${z.nombre}` +
+    `Nombre: ${$("fNombre").value.trim()}\nCelular: ${cel}\nDirección: ${$("fDir").value.trim()}, ${z.nombre}` +
     ($("fDetalle").value.trim() ? `\nIndicaciones: ${$("fDetalle").value.trim()}` : "") +
     `\nUbicación: https://maps.google.com/?q=${ubicacion.lat},${ubicacion.lon}` +
     `\nPago: ${pago}\nEntrega: ${$("fCuando").value}`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  const enlaceWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  guardarEnSheets({
+    id: idPedido, cliente: $("fNombre").value.trim(), celular: cel, barrio: z.nombre, direccion: $("fDir").value.trim(),
+    indicaciones: $("fDetalle").value.trim(), ubicacion: `https://maps.google.com/?q=${ubicacion.lat},${ubicacion.lon}`,
+    km: Math.round(z.km * 10) / 10, subtotal: sub, domicilio: z.costo, total: sub + z.costo, pago, entrega: $("fCuando").value,
+    items: carrito.map(i => ({ nombre: i.nombre, cant: i.cant, unit: i.unit, detalle: i.detalle, nota: i.nota }))
+  });
+  window.open(enlaceWa, "_blank");
+  ultimoEnvio = { id: idPedido, enlace: enlaceWa };
+  carrito = []; guardar(); pintarCarrito();
 });
+
+/* ============================================================
+   CONEXIÓN CON GOOGLE SHEETS (panel administrativo)
+   ============================================================ */
+let idPedido = null, ultimoEnvio = null, cocinaRemota = { pausa: false, agotados: [] };
+const conSheets = () => NEGOCIO.apiUrl && /^https?:\/\//.test(NEGOCIO.apiUrl);
+function nuevoId(){
+  const d = ahoraBogota(), r = Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z0-9]/g, "X").padEnd(4, "X");
+  return `LL-${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${r}`;
+}
+function guardarEnSheets(pedido){
+  if (!conSheets()) return;
+  // "no-cors" + "keepalive": el pedido se guarda aunque el celular salte de inmediato a WhatsApp
+  try { fetch(NEGOCIO.apiUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "nuevoPedido", pedido }) }); } catch (e) {}
+}
+async function leerCocina(){
+  if (!conSheets()) return;
+  try {
+    const r = await fetch(NEGOCIO.apiUrl + "?accion=publico"), j = await r.json();
+    if (!j.ok) return;
+    cocinaRemota = { pausa: !!j.pausa, agotados: Array.isArray(j.agotados) ? j.agotados : [] };
+    aplicarCocina();
+  } catch (e) {}
+}
+function aplicarCocina(){
+  const ago = n => cocinaRemota.agotados.includes(n);
+  PLATOS_MENU.forEach((pl, i) => {
+    const nombre = Object.values(BURGERS)[i].name, b = pl.sec.querySelector(".pedir");
+    b.disabled = ago(nombre); b.textContent = ago(nombre) ? "Agotada por hoy" : "Agregar al pedido";
+    b.style.opacity = ago(nombre) ? .5 : "";
+  });
+  document.querySelectorAll("[data-extra]").forEach(b => {
+    const a = NEGOCIO.acompanantes.find(x => x.id === b.dataset.extra), off = a && ago(a.nombre);
+    b.disabled = off; b.style.opacity = off ? .35 : ""; b.title = off ? "Agotado" : "";
+    b.closest(".extra").style.opacity = off ? .6 : "";
+  });
+  pintarEstado(); pintarCarrito();
+}
+leerCocina(); setInterval(leerCocina, 120000);
 
 /* ---------- Abrir y cerrar ventanas ---------- */
 function abrir(id){
@@ -2109,7 +2175,9 @@ $("preguntarZona").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComp
 })();
 
 function pintarEstado(){
-  const e = estadoNegocio(), el = $("estadoLocal");
+  const el = $("estadoLocal");
+  if (typeof cocinaRemota !== "undefined" && cocinaRemota.pausa){ el.classList.remove("abierto"); el.querySelector("span").textContent = "En pausa · no recibimos pedidos"; return; }
+  const e = estadoNegocio();
   el.classList.toggle("abierto", e.abierto);
   el.querySelector("span").innerHTML = e.abierto ? e.texto.replace("Abierto", "<b>Abierto</b>") : e.texto;
 }

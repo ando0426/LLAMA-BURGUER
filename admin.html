@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · LLAMA° Burger</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#130f0c; --bg-alt:#1c1611; --bg-3:#251d16; --ember:#ff5a1f; --gold:#e8a33d; --cream:#f4ead9;
+  --smoke:#a89a89; --smoke-dim:#6d6255; --line:rgba(244,234,217,.12); --line-strong:rgba(244,234,217,.22);
+  --ok:#5ccf6b; --mal:#ff7a59;
+  --display:'Bebas Neue','Arial Narrow',sans-serif; --body:'Work Sans',system-ui,sans-serif; --mono:'Courier New',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.oculto{display:none!important}
+
+/* ---------- Entrada ---------- */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{width:min(360px,100%);background:var(--bg-alt);border:1px solid var(--line-strong);border-radius:10px;padding:30px}
+.marca{font-family:var(--display);font-size:2rem;letter-spacing:.04em}
+.marca span{color:var(--ember)}
+.login p{color:var(--smoke);font-size:.9rem;margin:6px 0 20px}
+.campo{width:100%;background:var(--bg);border:1px solid var(--line-strong);color:var(--cream);border-radius:6px;padding:12px 14px;font:inherit}
+.campo:focus{outline:2px solid var(--ember);border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:6px;padding:10px 14px;font-weight:700;font-size:.84rem;background:var(--bg-3);color:var(--cream);border:1px solid var(--line-strong);text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--smoke)}
+.btn-fuego{background:var(--ember);color:#160f0a;border-color:var(--ember)}
+.btn-fuego:hover{filter:brightness(1.1)}
+.btn-bloque{width:100%;margin-top:12px;padding:13px}
+.error{color:var(--mal);font-size:.85rem;margin-top:10px;min-height:1.2em}
+
+/* ---------- Barra superior ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(19,15,12,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+.top .marca{font-size:1.6rem}
+.tabs{display:flex;gap:4px;margin-left:10px}
+.tabs button{background:none;border:0;color:var(--smoke);font-weight:600;padding:8px 12px;border-radius:6px;font-size:.9rem}
+.tabs button.activo{background:var(--bg-3);color:var(--cream)}
+.tabs .burbuja{background:var(--ember);color:#160f0a;border-radius:9px;padding:0 6px;font-size:.72rem;margin-left:4px}
+.top-der{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--smoke)}
+.punto{width:8px;height:8px;border-radius:50%;background:var(--smoke-dim);display:inline-block;margin-right:6px}
+.punto.ok{background:var(--ok)} .punto.mal{background:var(--mal)}
+.chip-pausa{background:rgba(255,122,89,.15);color:var(--mal);border:1px solid rgba(255,122,89,.4);border-radius:20px;padding:5px 10px;font-weight:700}
+
+main{padding:20px}
+
+/* ---------- Pedidos (tablero) ---------- */
+.tablero{display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:14px;align-items:start}
+.columna{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;min-height:200px}
+.columna h3{font-family:var(--display);font-weight:400;font-size:1.4rem;letter-spacing:.03em;padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.columna h3 small{font-family:var(--body);font-size:.8rem;color:var(--smoke)}
+.col-nuevo h3{color:var(--ember)}
+.lista{padding:10px;display:grid;gap:10px}
+.vacia{color:var(--smoke-dim);font-size:.85rem;text-align:center;padding:20px 0}
+.tarjeta{background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:12px;display:grid;gap:8px;animation:entra .35s}
+@keyframes entra{from{transform:translateY(-6px);opacity:0}}
+.tarjeta.nueva{border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,90,31,.18)}
+.t-cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.t-id{font-family:var(--mono);font-weight:700;color:var(--gold);font-size:.85rem}
+.t-tiempo{font-size:.78rem;color:var(--smoke)}
+.t-tiempo.tarde{color:var(--mal);font-weight:700}
+.t-cliente{font-weight:700}
+.t-cliente small{display:block;font-weight:400;color:var(--smoke);font-size:.8rem;margin-top:2px}
+.t-prod{white-space:pre-line;font-size:.86rem;background:var(--bg-alt);border-radius:6px;padding:8px 10px;line-height:1.45}
+.t-tot{display:flex;justify-content:space-between;font-size:.82rem;color:var(--smoke)}
+.t-tot b{font-family:var(--mono);color:var(--gold);font-size:1rem}
+.t-entrega{font-size:.78rem;color:var(--gold)}
+.t-acc{display:flex;gap:6px;flex-wrap:wrap}
+.t-acc .btn{padding:8px 10px;font-size:.78rem}
+.t-acc .principal{flex:1}
+.cancelado{opacity:.55}
+.cancelado .t-id::after{content:" · CANCELADO";color:var(--mal)}
+
+/* ---------- Resumen ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:16px}
+.kpi small{color:var(--smoke);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.kpi b{display:block;font-family:var(--display);font-weight:400;font-size:2.2rem;margin-top:4px}
+.kpi.dest b{color:var(--gold)}
+.paneles{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.panel{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:14px}
+.barras{display:flex;align-items:flex-end;gap:4px;height:180px;border-bottom:1px solid var(--line)}
+.barra{flex:1;background:var(--ember);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.barra:hover{filter:brightness(1.2)}
+.barra:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--cream);color:#160f0a;font-size:.72rem;font-weight:700;padding:3px 6px;border-radius:4px;white-space:nowrap;margin-bottom:4px}
+.ejes{display:flex;justify-content:space-between;color:var(--smoke-dim);font-size:.72rem;margin-top:6px}
+.top-lista li{list-style:none;display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.top-lista li b{font-family:var(--mono);color:var(--gold)}
+.periodos{display:flex;gap:6px;margin-bottom:14px}
+.periodos button.activo{background:var(--ember);color:#160f0a;border-color:var(--ember)}
+
+/* ---------- Cocina ---------- */
+.cocina{max-width:640px;display:grid;gap:14px}
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:18px}
+.interruptor b{font-size:1.05rem}
+.interruptor small{display:block;color:var(--smoke);margin-top:4px}
+.switch{position:relative;width:58px;height:32px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:var(--ok);border-radius:20px;transition:.2s}
+.switch span::before{content:"";position:absolute;width:24px;height:24px;left:4px;top:4px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + span{background:var(--mal)}
+.switch input:checked + span::before{transform:translateX(26px)}
+.agotados label{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.agotados input{accent-color:var(--ember);width:18px;height:18px}
+
+/* ---------- Avisos ---------- */
+.toast{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--ember);color:#160f0a;font-weight:700;padding:14px 18px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(150%);transition:.3s}
+.toast.ver{transform:none}
+
+@media (max-width:1100px){.tablero{grid-template-columns:repeat(2,1fr)}.paneles{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .tablero{grid-template-columns:1fr}
+  .tabs{order:3;width:100%;margin:0}
+  .tabs button{flex:1}
+  main{padding:12px}
+  .top-der .txt-act{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== ENTRADA ========== -->
+<section class="login" id="vistaLogin">
+  <form id="formLogin">
+    <div class="marca">LLAMA<span>°</span> PANEL</div>
+    <p>Escribe la clave del panel para ver los pedidos.</p>
+    <input class="campo" type="password" id="clave" placeholder="Clave" autocomplete="current-password" required>
+    <button class="btn btn-fuego btn-bloque" type="submit">Entrar</button>
+    <div class="error" id="errorLogin"></div>
+  </form>
+</section>
+
+<!-- ========== PANEL ========== -->
+<div id="vistaPanel" class="oculto">
+  <header class="top">
+    <div class="top-in">
+      <div class="marca">LLAMA<span>°</span></div>
+      <nav class="tabs">
+        <button data-tab="pedidos" class="activo">Pedidos <span class="burbuja oculto" id="burbujaNuevos"></span></button>
+        <button data-tab="resumen">Ventas</button>
+        <button data-tab="cocina">Cocina</button>
+      </nav>
+      <div class="top-der">
+        <span class="chip-pausa oculto" id="chipPausa">⏸ Cocina en pausa</span>
+        <span><i class="punto" id="puntoConexion"></i><span class="txt-act" id="ultimaAct">Conectando…</span></span>
+        <button class="btn" id="btnSonido" title="Sonido de pedidos nuevos">🔔 Sonido</button>
+        <button class="btn" id="btnSalir">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Pedidos -->
+    <section id="tab-pedidos">
+      <div class="tablero">
+        <div class="columna col-nuevo"><h3>Nuevos <small id="cNuevo">0</small></h3><div class="lista" id="lNuevo"></div></div>
+        <div class="columna"><h3>En preparación <small id="cPrep">0</small></h3><div class="lista" id="lPrep"></div></div>
+        <div class="columna"><h3>En camino <small id="cCamino">0</small></h3><div class="lista" id="lCamino"></div></div>
+        <div class="columna"><h3>Cerrados hoy <small id="cCerrado">0</small></h3><div class="lista" id="lCerrado"></div></div>
+      </div>
+    </section>
+
+    <!-- Ventas -->
+    <section id="tab-resumen" class="oculto">
+      <div class="periodos">
+        <button class="btn" data-dias="7">7 días</button>
+        <button class="btn activo" data-dias="30">30 días</button>
+        <button class="btn" data-dias="90">90 días</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="paneles">
+        <div class="panel"><h4>Ventas por día</h4><div class="barras" id="barrasDia"></div><div class="ejes" id="ejesDia"></div></div>
+        <div class="panel"><h4>Lo más vendido</h4><ul class="top-lista" id="topProductos"></ul></div>
+        <div class="panel"><h4>¿A qué hora piden?</h4><div class="barras" id="barrasHora" style="height:120px"></div><div class="ejes" id="ejesHora"></div></div>
+      </div>
+    </section>
+
+    <!-- Cocina -->
+    <section id="tab-cocina" class="oculto">
+      <div class="cocina">
+        <div class="interruptor">
+          <div><b id="txtPausa">Recibiendo pedidos</b><small>Si pausas la cocina, la página web no deja enviar pedidos y muestra un aviso.</small></div>
+          <label class="switch"><input type="checkbox" id="swPausa"><span></span></label>
+        </div>
+        <div class="panel">
+          <h4>Productos agotados</h4>
+          <div class="agotados" id="listaAgotados"></div>
+          <button class="btn btn-fuego btn-bloque" id="guardarCocina">Guardar cambios</button>
+          <div class="error" id="msgCocina" style="color:var(--ok)"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ⚙️ CONFIGURACIÓN DEL PANEL
+   ============================================================ */
+// Pega aquí la URL de tu Apps Script (termina en /exec). Debe ser la misma de la página web.
+const API_URL = "PEGA-AQUI-LA-URL-DE-APPS-SCRIPT";
+// Productos que puedes marcar como agotados (deben llamarse igual que en la página web)
+const PRODUCTOS = [
+  "Especial de la Casa", "Doble Carne",
+  "Papas a la francesa", "Papas con tocino y queso", "Gaseosa 400 ml", "Limonada natural", "Brownie con arequipe"
+];
+const CADA_SEGUNDOS = 15;      // cada cuánto revisa si hay pedidos nuevos
+const MINUTOS_ALERTA = 40;     // un pedido abierto por más de esto se marca en rojo
+
+/* ============================================================ */
+const $ = id => document.getElementById(id);
+const COP = n => "$" + Math.round(n || 0).toLocaleString("es-CO");
+let clave = "", pedidos = [], vistos = null, sonido = true, cocina = { pausa: false, agotados: [] };
+try { sonido = localStorage.getItem("llama-sonido") !== "no"; } catch (e) {}
+
+async function api(datos){
+  const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...datos, clave }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "Error");
+  return j;
+}
+
+/* ---------- Entrar / salir ---------- */
+$("formLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (API_URL.startsWith("PEGA-AQUI")) { $("errorLogin").textContent = "Falta pegar la URL de Apps Script en el código del panel (API_URL)."; return; }
+  clave = $("clave").value; $("errorLogin").textContent = "Verificando…";
+  try { await api({ accion: "login" }); try { sessionStorage.setItem("llama-clave", clave); } catch (e) {} entrar(); }
+  catch (err) { $("errorLogin").textContent = err.message === "Clave incorrecta" ? "Clave incorrecta." : "No me pude conectar: " + err.message; }
+});
+$("btnSalir").addEventListener("click", () => { try { sessionStorage.removeItem("llama-clave"); } catch (e) {} location.reload(); });
+function entrar(){
+  $("vistaLogin").classList.add("oculto"); $("vistaPanel").classList.remove("oculto");
+  pintarSonido(); cargarPedidos(); setInterval(cargarPedidos, CADA_SEGUNDOS * 1000);
+  setInterval(pintarTablero, 30000); // actualiza los minutos transcurridos
+}
+try { const c = sessionStorage.getItem("llama-clave"); if (c) { clave = c; entrar(); } } catch (e) {}
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("activo", x === b));
+  ["pedidos", "resumen", "cocina"].forEach(t => $("tab-" + t).classList.toggle("oculto", t !== b.dataset.tab));
+  if (b.dataset.tab === "resumen") cargarResumen();
+  if (b.dataset.tab === "cocina") pintarCocina();
+}));
+
+/* ---------- Pedidos ---------- */
+async function cargarPedidos(){
+  try {
+    const j = await api({ accion: "listar", dias: 2 });
+    const nuevos = j.pedidos.filter(p => p.estado === "Nuevo" && vistos && !vistos.has(p.id));
+    pedidos = j.pedidos; cocina = j.cocina || cocina;
+    if (!vistos) vistos = new Set();
+    pedidos.forEach(p => vistos.add(p.id));
+    if (nuevos.length){ timbre(); aviso(`🔥 ${nuevos.length === 1 ? "Nuevo pedido " + nuevos[0].id : nuevos.length + " pedidos nuevos"}`); nuevos.forEach(p => p._nuevo = true); marcarNuevos(nuevos.map(p => p.id)); }
+    pintarTablero();
+    $("puntoConexion").className = "punto ok";
+    $("ultimaAct").textContent = "Actualizado " + new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
+    $("chipPausa").classList.toggle("oculto", !cocina.pausa);
+  } catch (err) {
+    $("puntoConexion").className = "punto mal"; $("ultimaAct").textContent = "Sin conexión";
+    if (err.message === "Clave incorrecta") { try { sessionStorage.removeItem("llama-clave"); } catch (e) {} location.reload(); }
+  }
+}
+let resaltar = new Set();
+function marcarNuevos(ids){ ids.forEach(i => resaltar.add(i)); setTimeout(() => { ids.forEach(i => resaltar.delete(i)); pintarTablero(); }, 60000); }
+
+function minutosDesde(p){
+  const [a, m, d] = p.fecha.split("-").map(Number), [h, mi] = p.hora.split(":").map(Number);
+  const pedido = Date.UTC(a, m - 1, d, h + 5, mi);   // hora de Colombia (UTC-5)
+  return Math.max(0, Math.round((Date.now() - pedido) / 60000));
+}
+const SIGUIENTE = { "Nuevo": ["En preparación", "👨‍🍳 Preparar"], "En preparación": ["En camino", "🛵 Enviar"], "En camino": ["Entregado", "✓ Entregado"] };
+const MENSAJE_CLIENTE = {
+  "Nuevo": "¡Hola! Recibimos tu pedido {id} en LLAMA° Burger 🔥 Ya lo estamos preparando.",
+  "En preparación": "¡Hola! Tu pedido {id} ya está en la parrilla 🔥 Te avisamos cuando salga.",
+  "En camino": "¡Tu pedido {id} va en camino! 🛵 Total a pagar: {total} ({pago}).",
+  "Entregado": "¡Gracias por pedir en LLAMA° Burger! Esperamos que la hayas disfrutado 🍔"
+};
+const hoyStr = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
+
+function tarjeta(p){
+  const min = minutosDesde(p), abierto = !["Entregado", "Cancelado"].includes(p.estado);
+  const sig = SIGUIENTE[p.estado];
+  const tel = String(p.celular || "").replace(/\D/g, "");
+  const msg = (MENSAJE_CLIENTE[p.estado] || "").replace("{id}", p.id).replace("{total}", COP(p.total)).replace("{pago}", p.pago);
+  return `<div class="tarjeta ${resaltar.has(p.id) ? "nueva" : ""} ${p.estado === "Cancelado" ? "cancelado" : ""}" data-id="${p.id}">
+    <div class="t-cab"><span class="t-id">${p.id}</span><span class="t-tiempo ${abierto && min > MINUTOS_ALERTA ? "tarde" : ""}">${p.hora}${abierto ? " · hace " + (min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min") : ""}</span></div>
+    <div class="t-cliente">${esc(p.cliente)}${tel ? ` · <span style="font-weight:400;color:var(--smoke)">${esc(p.celular)}</span>` : ""}<small>${esc(p.direccion)} · ${esc(p.barrio)}${p.km ? " · " + p.km + " km" : ""}${p.indicaciones ? "<br>" + esc(p.indicaciones) : ""}</small></div>
+    <div class="t-prod">${esc(p.productos)}</div>
+    <div class="t-tot"><span>${esc(p.pago)} · Dom. ${COP(p.domicilio)}</span><b>${COP(p.total)}</b></div>
+    <div class="t-entrega">${esc(p.entrega)}</div>
+    <div class="t-acc">
+      ${sig ? `<button class="btn btn-fuego principal" data-accion="estado" data-estado="${sig[0]}">${sig[1]}</button>` : ""}
+      ${p.ubicacion ? `<a class="btn" href="${esc(p.ubicacion)}" target="_blank" rel="noopener" title="Ver en el mapa">📍</a>` : ""}
+      <button class="btn" data-accion="copiar" title="Copiar datos para el domiciliario">📋</button>
+      ${tel ? `<a class="btn" href="https://wa.me/57${tel.slice(-10)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" title="Escribir al cliente">💬</a>` : ""}
+      ${abierto ? `<button class="btn" data-accion="cancelar" title="Cancelar pedido">✕</button>` : ""}
+    </div>
+  </div>`;
+}
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function pintarTablero(){
+  const hoy = hoyStr();
+  const grupos = {
+    lNuevo: pedidos.filter(p => p.estado === "Nuevo"),
+    lPrep: pedidos.filter(p => p.estado === "En preparación"),
+    lCamino: pedidos.filter(p => p.estado === "En camino"),
+    lCerrado: pedidos.filter(p => ["Entregado", "Cancelado"].includes(p.estado) && p.fecha === hoy)
+  };
+  // los abiertos: el más antiguo primero (es el que más urge)
+  ["lNuevo", "lPrep", "lCamino"].forEach(k => grupos[k].sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora)));
+  Object.entries(grupos).forEach(([k, lista]) => {
+    $(k).innerHTML = lista.length ? lista.map(tarjeta).join("") : `<div class="vacia">${k === "lNuevo" ? "Sin pedidos nuevos" : "—"}</div>`;
+    $("c" + k.slice(1)).textContent = lista.length;
+  });
+  const n = grupos.lNuevo.length;
+  $("burbujaNuevos").textContent = n; $("burbujaNuevos").classList.toggle("oculto", !n);
+  document.title = (n ? `(${n}) ` : "") + "Panel · LLAMA° Burger";
+}
+
+document.querySelector(".tablero").addEventListener("click", async e => {
+  const b = e.target.closest("[data-accion]"); if (!b) return;
+  const id = b.closest(".tarjeta").dataset.id, p = pedidos.find(x => x.id === id);
+  if (b.dataset.accion === "copiar"){
+    const t = `Pedido ${p.id}\n${p.cliente}${p.celular ? " · " + p.celular : ""}\n${p.direccion}, ${p.barrio}${p.indicaciones ? "\n" + p.indicaciones : ""}\n${p.ubicacion}\nCobrar: ${COP(p.total)} (${p.pago})`;
+    try { await navigator.clipboard.writeText(t); aviso("📋 Datos copiados para el domiciliario"); } catch (err) { prompt("Copia estos datos:", t); }
+    return;
+  }
+  const nuevo = b.dataset.accion === "cancelar" ? "Cancelado" : b.dataset.estado;
+  if (nuevo === "Cancelado" && !confirm(`¿Cancelar el pedido ${id}?`)) return;
+  const antes = p.estado; p.estado = nuevo; pintarTablero();   // se ve al instante
+  try { await api({ accion: "cambiarEstado", id, estado: nuevo }); aviso(`${id}: ${nuevo}`); }
+  catch (err) { p.estado = antes; pintarTablero(); aviso("⚠️ No se pudo guardar: " + err.message); }
+});
+
+/* ---------- Sonido y avisos ---------- */
+let audio;
+function timbre(){
+  if (!sonido) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    [0, .18, .36].forEach((t, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = [880, 1175, 1568][i]; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(.0001, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.3, audio.currentTime + t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + t + .16); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .17);
+    });
+  } catch (e) {}
+}
+function pintarSonido(){ $("btnSonido").textContent = sonido ? "🔔 Sonido" : "🔕 Silencio"; }
+$("btnSonido").addEventListener("click", () => { sonido = !sonido; try { localStorage.setItem("llama-sonido", sonido ? "si" : "no"); } catch (e) {} pintarSonido(); if (sonido) timbre(); });
+let tAviso;
+function aviso(t){ $("toast").textContent = t; $("toast").classList.add("ver"); clearTimeout(tAviso); tAviso = setTimeout(() => $("toast").classList.remove("ver"), 3500); }
+
+/* ---------- Ventas ---------- */
+let diasResumen = 30;
+document.querySelectorAll(".periodos button").forEach(b => b.addEventListener("click", () => {
+  diasResumen = +b.dataset.dias; document.querySelectorAll(".periodos button").forEach(x => x.classList.toggle("activo", x === b)); cargarResumen();
+}));
+async function cargarResumen(){
+  $("kpis").innerHTML = `<div class="kpi"><small>Cargando…</small><b>—</b></div>`;
+  try {
+    const r = await api({ accion: "resumen", dias: diasResumen });
+    $("kpis").innerHTML = [
+      ["Ventas de hoy", COP(r.hoy.ventas), true], ["Pedidos de hoy", r.hoy.pedidos],
+      [`Ventas ${r.dias} días`, COP(r.periodo.ventas), true], [`Pedidos ${r.dias} días`, r.periodo.pedidos],
+      ["Ticket promedio", COP(r.periodo.ticket)], ["Domicilios cobrados", COP(r.periodo.domicilios)]
+    ].map(([t, v, d]) => `<div class="kpi ${d ? "dest" : ""}"><small>${t}</small><b>${v}</b></div>`).join("");
+    // ventas por día (rellena los días sin ventas)
+    const dias = [];
+    for (let i = r.dias - 1; i >= 0; i--) dias.push(new Date(Date.now() - i * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Bogota" }));
+    const max = Math.max(1, ...dias.map(d => r.porDia[d] || 0));
+    $("barrasDia").innerHTML = dias.map(d => `<div class="barra" style="height:${(r.porDia[d] || 0) / max * 100}%" data-t="${d.slice(5)} · ${COP(r.porDia[d] || 0)}"></div>`).join("");
+    $("ejesDia").innerHTML = `<span>${dias[0].slice(5)}</span><span>${dias[dias.length - 1].slice(5)}</span>`;
+    const horas = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0")).filter(h => +h >= 11);
+    const maxH = Math.max(1, ...horas.map(h => r.porHora[h] || 0));
+    $("barrasHora").innerHTML = horas.map(h => `<div class="barra" style="height:${(r.porHora[h] || 0) / maxH * 100}%;background:var(--gold)" data-t="${h}:00 · ${r.porHora[h] || 0} pedidos"></div>`).join("");
+    $("ejesHora").innerHTML = `<span>${horas[0]}:00</span><span>23:00</span>`;
+    $("topProductos").innerHTML = r.top.length ? r.top.map(t => `<li><span>${esc(t.nombre)}</span><b>${t.cant}</b></li>`).join("") : `<li><span>Aún no hay ventas</span></li>`;
+  } catch (err) { $("kpis").innerHTML = `<div class="kpi"><small>Error</small><b style="font-size:1rem">${esc(err.message)}</b></div>`; }
+}
+
+/* ---------- Cocina ---------- */
+function pintarCocina(){
+  $("swPausa").checked = !!cocina.pausa; textoPausa();
+  $("listaAgotados").innerHTML = PRODUCTOS.map(n => `<label><input type="checkbox" value="${esc(n)}" ${cocina.agotados.includes(n) ? "checked" : ""}> ${esc(n)}</label>`).join("");
+  $("msgCocina").textContent = "";
+}
+function textoPausa(){ $("txtPausa").textContent = $("swPausa").checked ? "⏸ Cocina en pausa: la web no recibe pedidos" : "✓ Recibiendo pedidos"; }
+$("swPausa").addEventListener("change", textoPausa);
+$("guardarCocina").addEventListener("click", async () => {
+  $("msgCocina").style.color = "var(--smoke)"; $("msgCocina").textContent = "Guardando…";
+  try {
+    const agotados = [...$("listaAgotados").querySelectorAll("input:checked")].map(i => i.value);
+    const j = await api({ accion: "guardarCocina", pausa: $("swPausa").checked, agotados });
+    cocina = j.cocina; $("chipPausa").classList.toggle("oculto", !cocina.pausa);
+    $("msgCocina").style.color = "var(--ok)"; $("msgCocina").textContent = "✓ Guardado. La página web ya muestra los cambios.";
+  } catch (err) { $("msgCocina").style.color = "var(--mal)"; $("msgCocina").textContent = "No se pudo guardar: " + err.message; }
+});
+</script>
+</body>
+</html>
