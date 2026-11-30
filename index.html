@@ -1733,9 +1733,9 @@ const NEGOCIO = {
   tiempoPreparacion: 20,                     // minutos que tarda la cocina (EJEMPLO)
   // ---------- DOMICILIOS POR KILÓMETRO ----------
   // Cocina: Carrera 48 #87-31, Itagüí.
-  // ⚠️ COORDENADAS APROXIMADAS (sector Central Mayorista). Pon las exactas:
+  // Coordenadas exactas de la cocina (tomadas de Google Maps). Si te mudas, cámbialas:
   //    abre Google Maps, deja el dedo presionado sobre la cocina y copia los dos números que aparecen.
-  cocina: { lat: 6.1938, lon: -75.5852 },
+  cocina: { lat: 6.193139568134018, lon: -75.58894185769073 },
   tarifaKm: 2000,          // pesos por kilómetro
   domicilioMinimo: 4000,   // lo mínimo que cobras de domicilio (EJEMPLO)
   coberturaKm: 10,         // hasta cuántos km entregas (EJEMPLO)
@@ -1884,7 +1884,8 @@ async function distanciaKm(dest){
   return { km: lineaRecta(c, dest) * 1.4, aprox: true };
 }
 function tarifaPara(km){
-  const costo = Math.max(NEGOCIO.domicilioMinimo, Math.ceil(km) * NEGOCIO.tarifaKm);
+  const kmCobro = Math.ceil(Math.round(km * 10) / 10);   // 6,03 km se muestra "6 km" y se cobra 6; 6,2 km se cobra 7
+  const costo = Math.max(NEGOCIO.domicilioMinimo, kmCobro * NEGOCIO.tarifaKm);
   return { costo, minutos: Math.round(NEGOCIO.tiempoPreparacion + km * NEGOCIO.minutosPorKm), fuera: km > NEGOCIO.coberturaKm };
 }
 const kmTxt = km => km.toLocaleString("es-CO", { maximumFractionDigits: 1 }) + " km";
