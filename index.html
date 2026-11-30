@@ -631,6 +631,24 @@ textarea.campo{resize:vertical;min-height:64px;}
 .zona b{color:var(--cream);font-weight:600;}
 .zona small{display:block;color:var(--smoke);font-size:.78rem;}
 .zona .val{font-family:var(--mono);color:var(--gold);font-weight:700;}
+.ubic{border:1px solid var(--line-strong);border-radius:8px;padding:12px;display:grid;gap:10px;background:var(--bg-alt);}
+.ubic-botones{display:flex;gap:8px;flex-wrap:wrap;}
+.ubic-botones .btn{flex:1;justify-content:center;white-space:nowrap;}
+.ubic-res{font-size:.86rem;color:var(--smoke);line-height:1.45;}
+.ubic-res b{color:var(--cream);}
+.ubic-res .ok{color:#5ccf6b;font-weight:600;}
+.ubic-res .mal{color:#ff8a65;font-weight:600;}
+.mapa{height:230px;border-radius:6px;overflow:hidden;display:none;border:1px solid var(--line);}
+.mapa.ver{display:block;}
+.mapa .leaflet-control-attribution{font-size:9px;}
+.pin-cocina{width:22px;height:22px;border-radius:50%;border:5px solid var(--ember);background:#130f0c;box-shadow:0 0 0 4px rgba(255,90,31,.25);}
+.pin-cliente{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--cream);border:3px solid var(--ember);box-shadow:0 4px 10px rgba(0,0,0,.5);}
+.tarifas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px;}
+.tarifa{background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+.tarifa b{display:block;color:var(--cream);font-size:1.05rem;}
+.tarifa span{font-family:var(--mono);color:var(--gold);font-weight:700;}
+.calc-dom{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+.calc-dom .ubic-res{max-width:520px;}
 .nota-zona{margin-top:18px;color:var(--smoke);font-size:.9rem;}
 .nota-zona a{color:var(--ember);}
 
@@ -808,10 +826,14 @@ textarea.campo{resize:vertical;min-height:64px;}
     <div class="wrap">
       <div class="section-label">DOMICILIOS</div>
       <h2 class="section-title">¿Llegamos a tu barrio?</h2>
-      <p>Somos una cocina de domicilios: armamos tu hamburguesa al momento y sale directo a tu puerta, sin pasar por mostrador.</p>
+      <p>Somos una cocina de domicilios en Itagüí: armamos tu hamburguesa al momento y sale directo a tu puerta. El domicilio se cobra según la distancia real por calles.</p>
       <div class="datos-dom" id="datosDom"></div>
-      <div class="zonas" id="zonasLista"></div>
-      <p class="nota-zona">¿No ves tu barrio? <a href="#" id="preguntarZona">Escríbenos por WhatsApp</a> y te decimos si llegamos.</p>
+      <div class="tarifas" id="tablaTarifas"></div>
+      <div class="calc-dom">
+        <button class="btn btn-fire btn-small" id="calcularAqui">📍 Calcular mi domicilio</button>
+        <div class="ubic-res" id="resCalc">Usa la ubicación de tu celular y te decimos cuánto cuesta y cuánto tarda.</div>
+      </div>
+      <p class="nota-zona">¿Estás más lejos? <a href="#" id="preguntarZona">Escríbenos por WhatsApp</a> y miramos cómo te llega.</p>
     </div>
   </section>
   <div class="capa-oscura" id="capaOscura"></div>
@@ -844,8 +866,17 @@ textarea.campo{resize:vertical;min-height:64px;}
         <div class="grupo" style="margin-top:20px"><h4>Datos de entrega</h4></div>
         <label for="fNombre">Nombre</label>
         <input class="campo" id="fNombre" autocomplete="name" required>
-        <label for="fZona">Barrio / zona</label>
-        <select class="campo" id="fZona" required></select>
+        <label>Ubicación de entrega</label>
+        <div class="ubic">
+          <div class="ubic-botones">
+            <button type="button" class="btn btn-fire btn-small" id="usarGps">📍 Usar mi ubicación</button>
+            <button type="button" class="btn btn-ghost btn-small" id="verMapa">Marcar en el mapa</button>
+          </div>
+          <div class="mapa" id="mapa"></div>
+          <div class="ubic-res" id="resUbic">Calculamos el domicilio a $2.000 por km desde nuestra cocina.</div>
+        </div>
+        <label for="fZona">Barrio</label>
+        <input class="campo" id="fZona" autocomplete="address-level3" placeholder="Ej.: Santa María, Itagüí" required>
         <label for="fDir">Dirección</label>
         <input class="campo" id="fDir" autocomplete="street-address" placeholder="Ej.: Calle 50 # 40-20" required>
         <label for="fDetalle">Apto, torre o indicaciones (opcional)</label>
@@ -1699,17 +1730,16 @@ const NEGOCIO = {
     5: ["17:00", "23:30"], 6: ["17:00", "23:30"]
   },
   pedidoMinimo: 20000,                       // EJEMPLO
-  tiempoPreparacion: "25–40 min",            // EJEMPLO
-  // Barrios o zonas que cubres: costo del domicilio y tiempo aproximado — EJEMPLO
-  zonas: [
-    { nombre: "Itagüí", costo: 4000, tiempo: "30–40 min" },
-    { nombre: "Envigado", costo: 5000, tiempo: "35–45 min" },
-    { nombre: "Sabaneta", costo: 6000, tiempo: "40–50 min" },
-    { nombre: "Medellín · Belén", costo: 6000, tiempo: "40–50 min" },
-    { nombre: "Medellín · Guayabal", costo: 5000, tiempo: "35–45 min" },
-    { nombre: "Medellín · El Poblado", costo: 7000, tiempo: "40–55 min" },
-    { nombre: "La Estrella", costo: 6000, tiempo: "40–50 min" }
-  ],
+  tiempoPreparacion: 20,                     // minutos que tarda la cocina (EJEMPLO)
+  // ---------- DOMICILIOS POR KILÓMETRO ----------
+  // Cocina: Carrera 48 #87-31, Itagüí.
+  // ⚠️ COORDENADAS APROXIMADAS (sector Central Mayorista). Pon las exactas:
+  //    abre Google Maps, deja el dedo presionado sobre la cocina y copia los dos números que aparecen.
+  cocina: { lat: 6.1938, lon: -75.5852 },
+  tarifaKm: 2000,          // pesos por kilómetro
+  domicilioMinimo: 4000,   // lo mínimo que cobras de domicilio (EJEMPLO)
+  coberturaKm: 10,         // hasta cuántos km entregas (EJEMPLO)
+  minutosPorKm: 3,         // para estimar la hora de llegada
   pagos: ["Nequi", "Daviplata", "Transferencia Bancolombia", "Efectivo"],  // EJEMPLO
   // Cómo puede pedir cada hamburguesa — EJEMPLO
   combos: [
@@ -1825,7 +1855,115 @@ $("extrasGrid").addEventListener("click", e => {
 });
 
 /* ---------- Pintar carrito ---------- */
-function zonaElegida(){ return NEGOCIO.zonas.find(z => z.nombre === $("fZona").value); }
+/* ============================================================
+   DOMICILIO POR KILÓMETRO
+   1) El cliente da su ubicación (GPS) o la marca en el mapa.
+   2) Se calcula la distancia por calles (servicio gratuito OSRM).
+      Si ese servicio no responde, se usa la distancia en línea recta
+      × 1,4 como aproximación.
+   3) Costo = km redondeados hacia arriba × tarifa (con un mínimo).
+   ============================================================ */
+let ubicacion = null;   // { lat, lon }
+let envioCalc = null;   // { km, costo, minutos, aprox, fuera }
+try { const u = JSON.parse(localStorage.getItem("llama-ubicacion") || "null"); if (u && u.lat) ubicacion = u; } catch (e) {}
+
+function lineaRecta(a, b){
+  const R = 6371, r = x => x * Math.PI / 180;
+  const dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+async function distanciaKm(dest){
+  const c = NEGOCIO.cocina;
+  try {
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${c.lon},${c.lat};${dest.lon},${dest.lat}?overview=false`, { signal: ctrl.signal });
+    const j = await r.json();
+    if (j.code === "Ok" && j.routes && j.routes[0]) return { km: j.routes[0].distance / 1000, aprox: false };
+  } catch (e) {}
+  return { km: lineaRecta(c, dest) * 1.4, aprox: true };
+}
+function tarifaPara(km){
+  const costo = Math.max(NEGOCIO.domicilioMinimo, Math.ceil(km) * NEGOCIO.tarifaKm);
+  return { costo, minutos: Math.round(NEGOCIO.tiempoPreparacion + km * NEGOCIO.minutosPorKm), fuera: km > NEGOCIO.coberturaKm };
+}
+const kmTxt = km => km.toLocaleString("es-CO", { maximumFractionDigits: 1 }) + " km";
+function textoEnvio(e){
+  if (e.fuera) return `<span class="mal">Estás a ${kmTxt(e.km)}.</span> Por ahora entregamos hasta ${NEGOCIO.coberturaKm} km. <a href="#" class="link-wa-lejos" style="color:var(--ember)">Escríbenos</a> y miramos cómo te llega.`;
+  return `<span class="ok">✓ Llegamos.</span> Estás a <b>${kmTxt(e.km)}</b>${e.aprox ? " (aprox.)" : ""} · Domicilio <b>${COP(e.costo)}</b> · Llega en unos <b>${e.minutos}–${e.minutos + 10} min</b>`;
+}
+async function fijarUbicacion(u, desde){
+  ubicacion = { lat: +u.lat.toFixed(6), lon: +u.lon.toFixed(6) };
+  try { localStorage.setItem("llama-ubicacion", JSON.stringify(ubicacion)); } catch (e) {}
+  $("resUbic").innerHTML = "Calculando la distancia…";
+  const d = await distanciaKm(ubicacion);
+  envioCalc = { km: d.km, aprox: d.aprox, ...tarifaPara(d.km) };
+  $("resUbic").innerHTML = textoEnvio(envioCalc);
+  if (desde !== "mapa" && mapa) ponerPin();
+  pintarCarrito();
+  return envioCalc;
+}
+function pedirGps(){
+  return new Promise((ok, mal) => {
+    if (!navigator.geolocation) return mal(new Error("Tu navegador no permite compartir la ubicación."));
+    navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lon: p.coords.longitude }),
+      () => mal(new Error("No pudimos leer tu ubicación. Revisa el permiso de ubicación o márcala en el mapa.")),
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  });
+}
+
+/* ---------- Mapa (Leaflet + OpenStreetMap, se carga solo si se usa) ---------- */
+let mapa = null, pinCliente = null;
+function cargarLeaflet(){
+  if (window.L) return Promise.resolve();
+  return new Promise((ok, mal) => {
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.onload = ok; js.onerror = () => mal(new Error("No se pudo cargar el mapa.")); document.head.appendChild(js);
+  });
+}
+async function abrirMapa(){
+  const caja = $("mapa"); caja.classList.add("ver");
+  try { await cargarLeaflet(); } catch (e) { caja.classList.remove("ver"); $("resUbic").textContent = e.message + " Usa el botón de ubicación."; return; }
+  if (!mapa){
+    const c = NEGOCIO.cocina;
+    mapa = L.map(caja, { zoomControl: true, attributionControl: true }).setView([c.lat, c.lon], 14);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+    }).addTo(mapa);
+    L.marker([c.lat, c.lon], { icon: L.divIcon({ className: "", html: '<div class="pin-cocina" title="LLAMA° Burger"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(mapa);
+    mapa.on("click", e => { ubicacion = { lat: e.latlng.lat, lon: e.latlng.lng }; ponerPin(); fijarUbicacion(ubicacion, "mapa"); });
+    if (!ubicacion) $("resUbic").textContent = "Toca el mapa en el punto de entrega. Puedes arrastrar el pin para ajustarlo.";
+  }
+  setTimeout(() => mapa.invalidateSize(), 50);
+  if (ubicacion) ponerPin();
+}
+function ponerPin(){
+  if (!mapa || !ubicacion) return;
+  const ll = [ubicacion.lat, ubicacion.lon];
+  if (!pinCliente){
+    pinCliente = L.marker(ll, { draggable: true, icon: L.divIcon({ className: "", html: '<div class="pin-cliente"></div>', iconSize: [26, 26], iconAnchor: [13, 26] }) }).addTo(mapa);
+    pinCliente.on("dragend", () => { const p = pinCliente.getLatLng(); fijarUbicacion({ lat: p.lat, lon: p.lng }, "mapa"); });
+  } else pinCliente.setLatLng(ll);
+  mapa.fitBounds(L.latLngBounds([ll, [NEGOCIO.cocina.lat, NEGOCIO.cocina.lon]]).pad(.25), { maxZoom: 16 });
+}
+$("usarGps").addEventListener("click", async () => {
+  $("resUbic").textContent = "Buscando tu ubicación…";
+  try { const u = await pedirGps(); await fijarUbicacion(u); abrirMapa(); }
+  catch (e) { $("resUbic").textContent = e.message; abrirMapa(); }
+});
+$("verMapa").addEventListener("click", abrirMapa);
+document.addEventListener("click", e => {
+  if (!e.target.closest(".link-wa-lejos")) return; e.preventDefault();
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, estoy a más de " + NEGOCIO.coberturaKm + " km. ¿Me pueden enviar un pedido?")}`, "_blank");
+});
+
+/* Datos del envío en el formato que usa el carrito */
+function zonaElegida(){
+  if (!envioCalc || envioCalc.fuera) return null;
+  return { nombre: $("fZona").value.trim() || "sin barrio", costo: envioCalc.costo, km: envioCalc.km, tiempo: `${envioCalc.minutos}–${envioCalc.minutos + 10} min` };
+}
 function pintarCarrito(){
   const n = unidades(), sub = subtotal(), z = zonaElegida();
   $("numCarrito").textContent = n;
@@ -1842,7 +1980,7 @@ function pintarCarrito(){
   const dom = z ? z.costo : 0;
   $("resumen").innerHTML = `
     <div><span>Subtotal</span><span>${COP(sub)}</span></div>
-    <div><span>Domicilio${z ? " · " + z.nombre : ""}</span><span>${z ? COP(dom) : "Elige tu barrio"}</span></div>
+    <div><span>Domicilio${z ? " · " + kmTxt(z.km) : ""}</span><span>${z ? COP(dom) : "Marca tu ubicación"}</span></div>
     <div class="total"><span>Total</span><span>${COP(sub + dom)}</span></div>`;
   const falta = NEGOCIO.pedidoMinimo - sub;
   $("avisoMinimo").hidden = !(carrito.length && falta > 0);
@@ -1860,11 +1998,10 @@ $("itemsCarrito").addEventListener("click", e => {
 });
 
 /* ---------- Formulario ---------- */
-$("fZona").innerHTML = `<option value="">Selecciona…</option>` + NEGOCIO.zonas.map(z => `<option>${z.nombre}</option>`).join("");
 $("fPago").innerHTML = NEGOCIO.pagos.map(p => `<option>${p}</option>`).join("");
 const verCambio = () => $("cajaCambio").style.visibility = /efectivo/i.test($("fPago").value) ? "visible" : "hidden";
 $("fPago").addEventListener("change", verCambio); verCambio();
-$("fZona").addEventListener("change", pintarCarrito);
+$("fZona").addEventListener("input", pintarCarrito);
 
 function opcionesCuando(){
   const est = estadoNegocio(), ops = [];
@@ -1896,9 +2033,11 @@ $("enviarPedido").addEventListener("click", () => {
   const err = $("errorForm"), z = zonaElegida(), sub = subtotal();
   const faltan = [];
   if (!$("fNombre").value.trim()) faltan.push("tu nombre");
-  if (!z) faltan.push("tu barrio");
+  if (!envioCalc) faltan.push("tu ubicación (botón 📍)");
+  if (!$("fZona").value.trim()) faltan.push("tu barrio");
   if ($("fDir").value.trim().length < 5) faltan.push("la dirección");
   if (faltan.length){ err.textContent = "Falta " + faltan.join(", ") + "."; return; }
+  if (envioCalc.fuera){ err.innerHTML = textoEnvio(envioCalc); return; }
   if (sub < NEGOCIO.pedidoMinimo){ err.textContent = `El pedido mínimo es ${COP(NEGOCIO.pedidoMinimo)}.`; return; }
   err.textContent = "";
   try { localStorage.setItem("llama-cliente", JSON.stringify(Object.fromEntries(["fNombre", "fZona", "fDir", "fDetalle", "fPago"].map(id => [id, $(id).value])))); } catch (e) {}
@@ -1912,9 +2051,10 @@ $("enviarPedido").addEventListener("click", () => {
   }).join("\n");
   const pago = $("fPago").value + (/efectivo/i.test($("fPago").value) && $("fCambio").value.trim() ? ` (paga con ${COP(+$("fCambio").value.replace(/\D/g, ""))})` : "");
   const msg = `*NUEVO PEDIDO · LLAMA° Burger*\n${linea}\n${items}\n${linea}\n` +
-    `Subtotal: ${COP(sub)}\nDomicilio (${z.nombre}): ${COP(z.costo)}\n*TOTAL: ${COP(sub + z.costo)}*\n${linea}\n` +
+    `Subtotal: ${COP(sub)}\nDomicilio (${kmTxt(z.km)}${envioCalc.aprox ? " aprox." : ""}): ${COP(z.costo)}\n*TOTAL: ${COP(sub + z.costo)}*\n${linea}\n` +
     `Nombre: ${$("fNombre").value.trim()}\nDirección: ${$("fDir").value.trim()}, ${z.nombre}` +
     ($("fDetalle").value.trim() ? `\nIndicaciones: ${$("fDetalle").value.trim()}` : "") +
+    `\nUbicación: https://maps.google.com/?q=${ubicacion.lat},${ubicacion.lon}` +
     `\nPago: ${pago}\nEntrega: ${$("fCuando").value}`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 });
@@ -1939,11 +2079,19 @@ $("barraMovil").addEventListener("click", () => unidades() ? abrir("carrito") : 
 
 /* ---------- Domicilios y horario en la página ---------- */
 $("datosDom").innerHTML = `
-  <span>Tiempo de preparación: <b>${NEGOCIO.tiempoPreparacion}</b></span>
+  <span>Tarifa: <b>${COP(NEGOCIO.tarifaKm)} por km</b></span>
+  <span>Domicilio mínimo: <b>${COP(NEGOCIO.domicilioMinimo)}</b></span>
+  <span>Cobertura: <b>hasta ${NEGOCIO.coberturaKm} km</b></span>
   <span>Pedido mínimo: <b>${COP(NEGOCIO.pedidoMinimo)}</b></span>
+  <span>Preparación: <b>${NEGOCIO.tiempoPreparacion} min</b></span>
   <span>Pagos: <b>${NEGOCIO.pagos.join(", ")}</b></span>`;
-$("zonasLista").innerHTML = NEGOCIO.zonas.map(z => `
-  <div class="zona"><div><b>${z.nombre}</b><small>${z.tiempo}</small></div><span class="val">${COP(z.costo)}</span></div>`).join("");
+$("tablaTarifas").innerHTML = [1, 2, 3, 5, 7, NEGOCIO.coberturaKm].filter((v, i, a) => a.indexOf(v) === i && v <= NEGOCIO.coberturaKm)
+  .map(km => `<div class="tarifa"><b>${km} km</b><span>${COP(tarifaPara(km).costo)}</span></div>`).join("");
+$("calcularAqui").addEventListener("click", async () => {
+  $("resCalc").textContent = "Buscando tu ubicación…";
+  try { const u = await pedirGps(); $("resCalc").textContent = "Calculando…"; const e = await fijarUbicacion(u); $("resCalc").innerHTML = textoEnvio(e); }
+  catch (e) { $("resCalc").textContent = e.message; }
+});
 $("preguntarZona").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, ¿hacen domicilios a mi barrio? Estoy en: ")}`;
 
 // El horario de "Nosotros" sale de NEGOCIO.horario, así no hay que cambiarlo en dos sitios
@@ -1965,6 +2113,7 @@ function pintarEstado(){
   el.querySelector("span").innerHTML = e.abierto ? e.texto.replace("Abierto", "<b>Abierto</b>") : e.texto;
 }
 pintarEstado(); setInterval(pintarEstado, 60000);
+if (ubicacion) fijarUbicacion(ubicacion, "inicio");
 pintarCarrito();
 
 // Render inicial
