@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#130f0c">
+<title>Domicilios · LLAMA° Burger</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#130f0c; --bg-alt:#1c1611; --bg-3:#251d16; --ember:#ff5a1f; --gold:#e8a33d; --cream:#f4ead9;
+  --smoke:#a89a89; --smoke-dim:#6d6255; --line:rgba(244,234,217,.12); --line-strong:rgba(244,234,217,.22);
+  --ok:#5ccf6b; --mal:#ff7a59;
+  --display:'Bebas Neue','Arial Narrow',sans-serif; --body:'Work Sans',system-ui,sans-serif; --mono:'Courier New',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,select{font-family:inherit}
+button{cursor:pointer}
+.oculto{display:none!important}
+.marca{font-family:var(--display);font-size:1.7rem;letter-spacing:.04em}
+.marca span{color:var(--ember)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:12px 14px;font-weight:700;font-size:.9rem;
+  background:var(--bg-3);color:var(--cream);border:1px solid var(--line-strong);text-decoration:none;white-space:nowrap}
+.btn-fuego{background:var(--ember);color:#160f0a;border-color:var(--ember)}
+.btn-ok{background:var(--ok);color:#0e1a10;border-color:var(--ok)}
+.campo{width:100%;background:var(--bg);border:1px solid var(--line-strong);color:var(--cream);border-radius:8px;padding:13px 14px;font:inherit}
+
+/* Entrada */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{width:min(360px,100%);background:var(--bg-alt);border:1px solid var(--line-strong);border-radius:12px;padding:28px;display:grid;gap:12px}
+.login p{color:var(--smoke);font-size:.9rem}
+.error{color:var(--mal);font-size:.85rem;min-height:1.2em}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:500;background:rgba(19,15,12,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top .estado{margin-left:auto;font-size:.78rem;color:var(--smoke);display:flex;align-items:center;gap:6px}
+.punto{width:8px;height:8px;border-radius:50%;background:var(--smoke-dim)}
+.punto.ok{background:var(--ok)} .punto.mal{background:var(--mal)}
+.icono{background:none;border:1px solid var(--line-strong);color:var(--cream);border-radius:8px;width:38px;height:38px;font-size:1rem}
+
+#mapa{height:38vh;min-height:230px;border-bottom:1px solid var(--line)}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.6)}
+.leaflet-container{background:#1c1611;font-family:var(--body)}
+.pin-cocina{width:22px;height:22px;border-radius:50%;border:5px solid var(--ember);background:#130f0c;box-shadow:0 0 0 4px rgba(255,90,31,.25)}
+.pin-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.82rem;color:#130f0c;border:2px solid #130f0c;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+
+main{padding:14px;display:grid;gap:18px;max-width:720px;margin:0 auto}
+.seccion h2{font-family:var(--display);font-weight:400;font-size:1.6rem;letter-spacing:.03em;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.seccion h2 small{font-family:var(--body);font-size:.8rem;color:var(--smoke)}
+.ajustes{display:flex;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--smoke);align-items:center;margin-bottom:12px}
+.ajustes select{background:var(--bg-alt);color:var(--cream);border:1px solid var(--line-strong);border-radius:6px;padding:6px 8px}
+.vacio{color:var(--smoke-dim);font-size:.9rem;padding:16px;border:1px dashed var(--line-strong);border-radius:10px;text-align:center}
+
+.ruta{background:var(--bg-alt);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;overflow:hidden}
+.ruta.activa{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.ruta-cab{padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+.ruta-cab b{font-size:1.05rem}
+.ruta-cab small{display:block;color:var(--smoke);font-size:.82rem;margin-top:3px}
+.ahorro{background:rgba(92,207,107,.12);color:var(--ok);border:1px solid rgba(92,207,107,.35);border-radius:20px;font-size:.74rem;font-weight:700;padding:4px 9px;white-space:nowrap}
+.cobro-total{font-family:var(--mono);font-weight:700;color:var(--gold);font-size:1.05rem;text-align:right}
+.cobro-total small{font-family:var(--body);color:var(--smoke);font-weight:400;font-size:.72rem}
+.paradas{list-style:none;border-top:1px solid var(--line)}
+.parada{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#130f0c;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.p-info{flex:1;min-width:0}
+.p-info b{display:block}
+.p-info .dir{color:var(--cream);font-size:.9rem;margin-top:2px}
+.p-info small{display:block;color:var(--smoke);font-size:.8rem;margin-top:2px}
+.cobrar{margin-top:6px;font-size:.88rem}
+.cobrar b{display:inline;font-family:var(--mono);color:var(--gold);font-size:1rem}
+.etq{display:inline-block;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-top:5px;background:rgba(232,163,61,.15);color:var(--gold)}
+.etq.efectivo{background:rgba(92,207,107,.15);color:var(--ok)}
+.ruta-acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+.p-acc{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.p-acc .btn{padding:9px 11px;font-size:.82rem}
+.p-acc .btn-ok{flex:1}
+
+.toast{position:fixed;left:14px;right:14px;bottom:16px;z-index:900;background:var(--ember);color:#160f0a;font-weight:700;padding:14px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(160%);transition:.3s;text-align:center}
+.toast.ver{transform:none}
+@media (min-width:900px){
+  .contenedor{display:grid;grid-template-columns:1fr 520px;height:calc(100vh - 59px)}
+  #mapa{height:100%;border-bottom:0;border-right:1px solid var(--line)}
+  main{overflow:auto;max-width:none;margin:0}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="vistaLogin">
+  <form id="formLogin">
+    <div class="marca">LLAMA<span>°</span> DOMICILIOS</div>
+    <p>Escribe la clave del domiciliario.</p>
+    <input class="campo" type="password" id="clave" placeholder="Clave" autocomplete="current-password" required>
+    <button class="btn btn-fuego" type="submit">Entrar</button>
+    <div class="error" id="errorLogin"></div>
+  </form>
+</section>
+
+<div id="vistaApp" class="oculto">
+  <header class="top">
+    <div class="marca">LLAMA<span>°</span> <span style="color:var(--cream);font-size:1.1rem">DOMICILIOS</span></div>
+    <div class="estado"><i class="punto" id="punto"></i><span id="act">Conectando…</span></div>
+    <button class="icono" id="recargar" title="Actualizar">⟳</button>
+    <button class="icono" id="salir" title="Salir">⏻</button>
+  </header>
+  <div class="contenedor">
+    <div id="mapa"></div>
+    <main>
+      <section class="seccion">
+        <h2>🛵 En camino <small id="nCamino"></small></h2>
+        <div id="listaCamino"></div>
+      </section>
+      <section class="seccion">
+        <h2>🔥 Rutas sugeridas <small>pedidos en cocina</small></h2>
+        <div class="ajustes">
+          Máx. por viaje
+          <select id="selMax"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+          Agrupar si están a menos de
+          <select id="selRadio"><option value="1">1 km</option><option value="1.5">1,5 km</option><option value="2" selected>2 km</option><option value="3">3 km</option><option value="4">4 km</option></select>
+        </div>
+        <div id="listaRutas"></div>
+      </section>
+      <section class="seccion oculto" id="secSinUbic">
+        <h2>⚠️ Sin ubicación</h2>
+        <div id="listaSinUbic"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ============================================================
+   ⚙️ CONFIGURACIÓN
+   ============================================================ */
+const API_URL = "https://script.google.com/macros/s/AKfycbxEQTUiFgTCKAPfwaF7F1GSZMG5uQh0VO0-APApi9uuJ1b21ZktYsThrQjRW_iWqa_aOg/exec";
+const COCINA = { lat: 6.193139568134018, lon: -75.58894185769073 };   // Carrera 48 #87-31, Itagüí
+const FACTOR_CALLES = 1.35;   // la distancia por calles es ~35 % más que la línea recta
+const CADA_SEGUNDOS = 30;
+const COLORES = ["#ff5a1f", "#e8a33d", "#5ccf6b", "#4fb3ff", "#c58cff", "#ff7aa8", "#f4ead9"];
+
+/* ============================================================ */
+const $ = id => document.getElementById(id);
+const COP = n => "$" + Math.round(n || 0).toLocaleString("es-CO");
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const kmTxt = k => k.toLocaleString("es-CO", { maximumFractionDigits: 1 }) + " km";
+let clave = "", pedidos = [], rutas = [], rutaActiva = null;
+
+async function api(datos){
+  const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...datos, clave, rol: "domi" }) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || "Error"); return j;
+}
+let tAviso; function aviso(t){ $("toast").textContent = t; $("toast").classList.add("ver"); clearTimeout(tAviso); tAviso = setTimeout(() => $("toast").classList.remove("ver"), 3000); }
+
+/* ---------- Entrar ---------- */
+$("formLogin").addEventListener("submit", async e => {
+  e.preventDefault(); clave = $("clave").value; $("errorLogin").textContent = "Verificando…";
+  try { await api({ accion: "login" }); try { localStorage.setItem("llama-domi", clave); } catch (e) {} entrar(); }
+  catch (err) { $("errorLogin").textContent = err.message === "Clave incorrecta" ? "Clave incorrecta." : "Sin conexión: " + err.message; }
+});
+$("salir").addEventListener("click", () => { try { localStorage.removeItem("llama-domi"); } catch (e) {} location.reload(); });
+function entrar(){
+  $("vistaLogin").classList.add("oculto"); $("vistaApp").classList.remove("oculto");
+  iniciarMapa(); cargar(); setInterval(cargar, CADA_SEGUNDOS * 1000);
+}
+try { const c = localStorage.getItem("llama-domi"); if (c) { clave = c; entrar(); } } catch (e) {}
+
+/* ---------- Ajustes ---------- */
+try { const a = JSON.parse(localStorage.getItem("llama-domi-ajustes") || "{}"); if (a.max) $("selMax").value = a.max; if (a.radio) $("selRadio").value = a.radio; } catch (e) {}
+["selMax", "selRadio"].forEach(id => $(id).addEventListener("change", () => {
+  try { localStorage.setItem("llama-domi-ajustes", JSON.stringify({ max: $("selMax").value, radio: $("selRadio").value })); } catch (e) {}
+  calcularRutas(); pintar();
+}));
+$("recargar").addEventListener("click", cargar);
+
+/* ============================================================
+   GEOMETRÍA Y RUTAS
+   ============================================================ */
+function coords(p){
+  const m = String(p.ubicacion || "").match(/q=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+  return m ? { lat: +m[1], lon: +m[2] } : null;
+}
+function recta(a, b){
+  const R = 6371, r = x => x * Math.PI / 180, dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const dist = (a, b) => recta(a, b) * FACTOR_CALLES;
+
+/* Mejor orden de paradas saliendo de la cocina (prueba todas las combinaciones; con ≤6 paradas es instantáneo) */
+function mejorOrden(paradas){
+  let mejor = null, mejorKm = Infinity;
+  const permutar = (resto, camino, km) => {
+    if (km >= mejorKm) return;
+    if (!resto.length){ mejorKm = km; mejor = camino; return; }
+    const desde = camino.length ? camino[camino.length - 1].pos : COCINA;
+    resto.forEach((p, i) => permutar(resto.filter((_, j) => j !== i), [...camino, p], km + dist(desde, p.pos)));
+  };
+  permutar(paradas, [], 0);
+  return { orden: mejor || [], km: mejorKm === Infinity ? 0 : mejorKm };
+}
+
+/* Agrupa: empieza por el pedido más lejano y le suma los vecinos que menos alargan el viaje */
+function agrupar(lista, max, radio){
+  const pend = [...lista].sort((a, b) => dist(COCINA, b.pos) - dist(COCINA, a.pos));
+  const grupos = [];
+  while (pend.length){
+    const g = [pend.shift()];
+    while (g.length < max){
+      let elegido = -1, menorExtra = Infinity;
+      const base = mejorOrden(g).km;
+      pend.forEach((c, i) => {
+        if (Math.min(...g.map(x => recta(x.pos, c.pos))) > radio) return;
+        const extra = mejorOrden([...g, c]).km - base;
+        if (extra < menorExtra){ menorExtra = extra; elegido = i; }
+      });
+      if (elegido === -1) break;
+      g.push(pend.splice(elegido, 1)[0]);
+    }
+    grupos.push(g);
+  }
+  return grupos;
+}
+
+function calcularRutas(){
+  const enCocina = pedidos.filter(p => p.estado === "En preparación" && p.pos);
+  const grupos = agrupar(enCocina, +$("selMax").value, +$("selRadio").value);
+  rutas = grupos.map((g, i) => {
+    const { orden, km } = mejorOrden(g);
+    const vuelta = dist(orden[orden.length - 1].pos, COCINA);
+    const unoPorUno = g.reduce((t, p) => t + 2 * dist(COCINA, p.pos), 0);
+    return { letra: String.fromCharCode(65 + i), color: COLORES[i % COLORES.length], paradas: orden, km, ahorro: unoPorUno - (km + vuelta),
+             cobro: orden.reduce((t, p) => t + p.total, 0), efectivo: orden.filter(p => /efectivo/i.test(p.pago)).reduce((t, p) => t + p.total, 0) };
+  });
+  // los viajes con más pedidos primero
+  rutas.sort((a, b) => b.paradas.length - a.paradas.length || a.km - b.km);
+  rutas.forEach((r, i) => { r.letra = String.fromCharCode(65 + i); r.color = COLORES[i % COLORES.length]; });
+}
+
+/* ============================================================
+   DATOS
+   ============================================================ */
+async function cargar(){
+  try {
+    const j = await api({ accion: "listarRuta" });
+    pedidos = j.pedidos.map(p => ({ ...p, pos: coords(p) }));
+    calcularRutas(); pintar();
+    $("punto").className = "punto ok";
+    $("act").textContent = new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
+  } catch (err) {
+    $("punto").className = "punto mal"; $("act").textContent = "Sin conexión";
+    if (err.message === "Clave incorrecta"){ try { localStorage.removeItem("llama-domi"); } catch (e) {} location.reload(); }
+  }
+}
+
+/* ============================================================
+   ENLACES DE NAVEGACIÓN
+   ============================================================ */
+const ll = p => `${p.lat},${p.lon}`;
+function linkRuta(r){
+  const pts = r.paradas.map(p => ll(p.pos));
+  const destino = pts.pop();
+  return `https://www.google.com/maps/dir/?api=1&origin=${ll(COCINA)}&destination=${destino}` +
+    (pts.length ? `&waypoints=${encodeURIComponent(pts.join("|"))}` : "") + "&travelmode=driving";
+}
+const linkNavegar = p => `https://www.google.com/maps/dir/?api=1&destination=${ll(p.pos)}&travelmode=driving`;
+const linkWa = p => `https://wa.me/57${String(p.celular).replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(`Hola ${p.cliente.split(" ")[0]}, soy el domiciliario de LLAMA° Burger 🛵 Voy en camino con tu pedido ${p.id}.`)}`;
+
+/* ============================================================
+   PINTAR
+   ============================================================ */
+function cobroTxt(p){
+  const ef = /efectivo/i.test(p.pago);
+  return `<div class="cobrar">${ef ? "Cobrar" : "Pagado por"} <b>${COP(p.total)}</b> · ${esc(p.pago)}</div>
+    <span class="etq ${ef ? "efectivo" : ""}">${ef ? "💵 COBRAR EN EFECTIVO" : "✓ PAGO ELECTRÓNICO: confirmar"}</span>
+    ${/^Programado/.test(p.entrega) ? `<span class="etq">⏰ ${esc(p.entrega.replace("Programado: ", ""))}</span>` : ""}`;
+}
+function pintar(){
+  // --- En camino ---
+  const camino = pedidos.filter(p => p.estado === "En camino");
+  $("nCamino").textContent = camino.length ? `${camino.length} pedido${camino.length > 1 ? "s" : ""}` : "";
+  $("listaCamino").innerHTML = camino.length ? `<div class="ruta" style="--c:var(--ok)"><ul class="paradas" style="border:0">${camino.map(p => `
+    <li class="parada">
+      <div class="p-info">
+        <b>${esc(p.cliente)} <span style="color:var(--smoke);font-weight:400;font-size:.8rem">${p.id}</span></b>
+        <div class="dir">${esc(p.direccion)} · ${esc(p.barrio)}</div>
+        ${p.indicaciones ? `<small>${esc(p.indicaciones)}</small>` : ""}
+        ${cobroTxt(p)}
+        <div class="p-acc">
+          ${p.pos ? `<a class="btn" href="${linkNavegar(p)}" target="_blank" rel="noopener">🧭 Ir</a>` : ""}
+          ${p.celular ? `<a class="btn" href="tel:+57${String(p.celular).replace(/\D/g, "").slice(-10)}">📞</a><a class="btn" href="${linkWa(p)}" target="_blank" rel="noopener">💬</a>` : ""}
+          <button class="btn btn-ok" data-entregar="${p.id}">✓ Entregado</button>
+        </div>
+      </div>
+    </li>`).join("")}</ul></div>` : `<div class="vacio">No llevas pedidos en este momento.</div>`;
+
+  // --- Rutas sugeridas ---
+  $("listaRutas").innerHTML = rutas.length ? rutas.map((r, i) => `
+    <div class="ruta ${rutaActiva === i ? "activa" : ""}" style="--c:${r.color}" data-ruta="${i}">
+      <div class="ruta-cab" data-ver="${i}">
+        <div><b>Ruta ${r.letra} · ${r.paradas.length} pedido${r.paradas.length > 1 ? "s" : ""}</b>
+          <small>~${kmTxt(r.km)} de recorrido${r.paradas.length > 1 && r.ahorro > .3 ? "" : ""}</small>
+          ${r.paradas.length > 1 && r.ahorro > .3 ? `<span class="ahorro" style="display:inline-block;margin-top:6px">Ahorras ~${kmTxt(r.ahorro)} vs. uno por uno</span>` : ""}
+        </div>
+        <div class="cobro-total">${COP(r.cobro)}<small><br>${r.efectivo ? "efectivo " + COP(r.efectivo) : "sin efectivo"}</small></div>
+      </div>
+      <ol class="paradas">${r.paradas.map((p, k) => `
+        <li class="parada"><span class="num">${k + 1}</span>
+          <div class="p-info"><b>${esc(p.cliente)} <span style="color:var(--smoke);font-weight:400;font-size:.8rem">${p.id} · ${esc(p.hora)}</span></b>
+            <div class="dir">${esc(p.direccion)} · ${esc(p.barrio)}</div>
+            ${p.indicaciones ? `<small>${esc(p.indicaciones)}</small>` : ""}
+            ${cobroTxt(p)}
+          </div></li>`).join("")}</ol>
+      <div class="ruta-acc">
+        <a class="btn" href="${linkRuta(r)}" target="_blank" rel="noopener">🗺 Abrir en Maps</a>
+        <button class="btn btn-fuego" data-salir="${i}">🛵 Salir con esta ruta</button>
+      </div>
+    </div>`).join("") : `<div class="vacio">No hay pedidos en cocina por ahora. Cuando la cocina los pase a “En preparación” aparecen aquí agrupados.</div>`;
+
+  // --- Sin ubicación ---
+  const sinUbic = pedidos.filter(p => !p.pos && p.estado === "En preparación");
+  $("secSinUbic").classList.toggle("oculto", !sinUbic.length);
+  $("listaSinUbic").innerHTML = sinUbic.map(p => `<div class="vacio" style="text-align:left">${p.id} · ${esc(p.cliente)} · ${esc(p.direccion)}, ${esc(p.barrio)} · ${COP(p.total)}</div>`).join("");
+
+  pintarMapa();
+}
+
+/* ---------- Acciones ---------- */
+document.addEventListener("click", async e => {
+  const ver = e.target.closest("[data-ver]");
+  if (ver){ rutaActiva = rutaActiva === +ver.dataset.ver ? null : +ver.dataset.ver; pintar(); enfocar(); return; }
+  const salir = e.target.closest("[data-salir]");
+  if (salir){
+    const r = rutas[+salir.dataset.salir]; salir.disabled = true; salir.textContent = "Guardando…";
+    try {
+      for (const p of r.paradas) await api({ accion: "cambiarEstado", id: p.id, estado: "En camino" });
+      window.open(linkRuta(r), "_blank");
+      aviso(`Ruta ${r.letra}: ${r.paradas.length} pedido(s) en camino 🛵`); rutaActiva = null; await cargar();
+    } catch (err) { aviso("⚠️ " + err.message); salir.disabled = false; salir.textContent = "🛵 Salir con esta ruta"; }
+    return;
+  }
+  const ent = e.target.closest("[data-entregar]");
+  if (ent){
+    if (!confirm(`¿Confirmas que entregaste el pedido ${ent.dataset.entregar}?`)) return;
+    ent.disabled = true; ent.textContent = "Guardando…";
+    try { await api({ accion: "cambiarEstado", id: ent.dataset.entregar, estado: "Entregado" }); aviso("✓ Entregado"); await cargar(); }
+    catch (err) { aviso("⚠️ " + err.message); ent.disabled = false; ent.textContent = "✓ Entregado"; }
+  }
+});
+
+/* ============================================================
+   MAPA
+   ============================================================ */
+let mapa, capa;
+function iniciarMapa(){
+  if (!window.L){ $("mapa").innerHTML = '<div class="vacio" style="margin:14px">No se pudo cargar el mapa. Las rutas funcionan igual.</div>'; return; }
+  mapa = L.map("mapa", { zoomControl: false }).setView([COCINA.lat, COCINA.lon], 14);
+  L.control.zoom({ position: "bottomright" }).addTo(mapa);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(mapa);
+  L.marker([COCINA.lat, COCINA.lon], { icon: L.divIcon({ className: "", html: '<div class="pin-cocina"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(mapa).bindPopup("LLAMA° Burger · cocina");
+  capa = L.layerGroup().addTo(mapa);
+}
+const cacheGeo = {};
+async function trazado(puntos){
+  const clave = puntos.map(ll).join(";");
+  if (cacheGeo[clave]) return cacheGeo[clave];
+  try {
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${puntos.map(p => `${p.lon},${p.lat}`).join(";")}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    if (j.code === "Ok") return (cacheGeo[clave] = { linea: j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]), km: j.routes[0].distance / 1000 });
+  } catch (e) {}
+  return { linea: puntos.map(p => [p.lat, p.lon]), km: null };
+}
+function pin(p, n, color){
+  return L.marker([p.pos.lat, p.pos.lon], { icon: L.divIcon({ className: "", html: `<div class="pin-num" style="background:${color}">${n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }) })
+    .bindPopup(`<b>${esc(p.cliente)}</b><br>${esc(p.direccion)}<br>${COP(p.total)} · ${esc(p.pago)}`);
+}
+async function pintarMapa(){
+  if (!mapa) return;
+  capa.clearLayers();
+  const ver = rutaActiva === null ? rutas.map((_, i) => i) : [rutaActiva];
+  for (const i of ver){
+    const r = rutas[i]; if (!r) continue;
+    r.paradas.forEach((p, k) => pin(p, k + 1, r.color).addTo(capa));
+    trazado([COCINA, ...r.paradas.map(p => p.pos)]).then(t => {
+      L.polyline(t.linea, { color: r.color, weight: rutaActiva === i ? 6 : 4, opacity: .85 }).addTo(capa);
+      if (t.km && Math.abs(t.km - r.km) > .05){ r.km = t.km; const s = document.querySelector(`[data-ruta="${i}"] .ruta-cab small`); if (s) s.textContent = `${kmTxt(t.km)} por calles`; }
+    });
+  }
+  pedidos.filter(p => p.estado === "En camino" && p.pos).forEach(p => pin(p, "✓", "#5ccf6b").addTo(capa));
+  enfocar();
+}
+function enfocar(){
+  if (!mapa) return;
+  const pts = [[COCINA.lat, COCINA.lon]];
+  (rutaActiva === null ? rutas : [rutas[rutaActiva]]).forEach(r => r && r.paradas.forEach(p => pts.push([p.pos.lat, p.pos.lon])));
+  pedidos.filter(p => p.estado === "En camino" && p.pos && rutaActiva === null).forEach(p => pts.push([p.pos.lat, p.pos.lon]));
+  if (pts.length > 1) mapa.fitBounds(pts, { padding: [30, 30], maxZoom: 16 });
+  setTimeout(() => mapa.invalidateSize(), 100);
+}
+</script>
+</body>
+</html>

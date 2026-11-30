@@ -33,6 +33,16 @@ function configurarClave() {
   Logger.log('Listo: clave guardada y hoja "Pedidos" preparada. Ya puedes borrar la clave de la línea de arriba.');
 }
 
+/* ---------- Clave del DOMICILIARIO (solo ve y entrega pedidos) ---------- */
+function configurarClaveDomiciliario() {
+  const clave = 'CAMBIA-CLAVE-DOMI';   // ← escribe aquí la clave del domiciliario y ejecuta la función
+  if (/^CAMBIA/.test(clave) || clave.length < 6) {   // (no cambies esta línea)
+    throw new Error('Escribe una clave de al menos 6 caracteres en la línea de arriba.');
+  }
+  PropertiesService.getScriptProperties().setProperty('CLAVE_DOMI', clave);
+  Logger.log('Listo: clave del domiciliario guardada. Ya puedes borrarla de la línea de arriba.');
+}
+
 /* ============================================================
    Entradas de la web app
    ============================================================ */
@@ -49,9 +59,10 @@ function doPost(e) {
   try {
     switch (datos.accion) {
       case 'nuevoPedido':   return json_(nuevoPedido_(datos.pedido));
-      case 'login':         return json_(conClave_(datos, () => ({ ok: true })));
+      case 'login':         return json_(conClave_(datos, () => ({ ok: true }), datos.rol === 'domi'));
       case 'listar':        return json_(conClave_(datos, () => listar_(datos.dias || 2)));
-      case 'cambiarEstado': return json_(conClave_(datos, () => cambiarEstado_(datos.id, datos.estado)));
+      case 'cambiarEstado': return json_(conClave_(datos, () => cambiarEstado_(datos.id, datos.estado), ['En camino', 'Entregado']));
+      case 'listarRuta':    return json_(conClave_(datos, () => listarRuta_(), true));
       case 'resumen':       return json_(conClave_(datos, () => resumen_(datos.dias || 30)));
       case 'guardarCocina': return json_(conClave_(datos, () => guardarCocina_(datos.pausa, datos.agotados)));
       default:              return json_({ ok: false, error: 'Acción no válida' });
@@ -119,6 +130,16 @@ function listar_(dias) {
   return { ok: true, pedidos, cocina: estadoPublico_() };
 }
 
+// Pedidos que le interesan al domiciliario: en cocina y en camino (datos mínimos)
+function listarRuta_() {
+  const todos = listar_(2).pedidos.filter(p => p.estado === 'En preparación' || p.estado === 'En camino');
+  return { ok: true, pedidos: todos.map(p => ({
+    id: p.id, fecha: p.fecha, hora: p.hora, estado: p.estado, cliente: p.cliente, celular: p.celular,
+    barrio: p.barrio, direccion: p.direccion, indicaciones: p.indicaciones, ubicacion: p.ubicacion,
+    km: p.km, total: p.total, pago: p.pago, entrega: p.entrega, productos: p.productos
+  })) };
+}
+
 function cambiarEstado_(id, estado) {
   if (ESTADOS.indexOf(estado) === -1) throw new Error('Estado no válido');
   const hoja = prepararHoja_();
@@ -176,14 +197,19 @@ function estadoPublico_() {
   return { ok: true, pausa: props.getProperty('PAUSA') === 'si', agotados };
 }
 
-function conClave_(datos, fn) {
-  const clave = PropertiesService.getScriptProperties().getProperty('CLAVE_PANEL');
+// permisoDomi: true = el domiciliario puede usar esta acción;
+//              lista de estados = solo puede cambiar a esos estados; vacío = solo administrador
+function conClave_(datos, fn, permisoDomi) {
+  const props = PropertiesService.getScriptProperties();
+  const clave = props.getProperty('CLAVE_PANEL'), domi = props.getProperty('CLAVE_DOMI');
   if (!clave) throw new Error('Falta configurar la clave (ejecuta configurarClave).');
-  if (!datos.clave || datos.clave !== clave) {
-    Utilities.sleep(800); // frena a quien intente adivinar la clave
-    return { ok: false, error: 'Clave incorrecta' };
+  if (datos.clave && datos.clave === clave) return fn();
+  if (datos.clave && domi && datos.clave === domi && permisoDomi) {
+    if (Array.isArray(permisoDomi) && permisoDomi.indexOf(datos.estado) === -1) return { ok: false, error: 'Sin permiso' };
+    return fn();
   }
-  return fn();
+  Utilities.sleep(800); // frena a quien intente adivinar la clave
+  return { ok: false, error: 'Clave incorrecta' };
 }
 
 function prepararHoja_() {

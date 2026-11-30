@@ -70,6 +70,30 @@ Sube los dos archivos a GitHub. También puedes pasarle la URL a Claude para que
 
 ---
 
+## Paso 7. Panel del domiciliario (rutas)
+
+Panel: `https://ando0426.github.io/LLAMA-BURGUER/domiciliario.html`. Está hecho para abrirlo en el celular del domiciliario.
+
+**Activarlo (una sola vez):**
+1. En Apps Script, borra todo el código y pega el `apps-script/Codigo.gs` actualizado. Guarda.
+2. En la línea `const clave = 'CAMBIA-CLAVE-DOMI';` de la función **configurarClaveDomiciliario**, escribe la clave del domiciliario. Debe ser distinta a la tuya.
+3. Elige **configurarClaveDomiciliario** y toca **Ejecutar**.
+4. Borra esa clave del código y guarda.
+5. **Implementar → Gestionar implementaciones → ✏️ → Versión: Nueva versión → Implementar.** La URL no cambia.
+
+**Qué ve el domiciliario:** solo los pedidos en preparación y en camino, con dirección, celular y cuánto cobrar. No ve las ventas ni el resto del panel, y solo puede marcar pedidos como "En camino" o "Entregado".
+
+**Cómo arma las rutas:**
+- Toma los pedidos **En preparación**, empieza por el más lejano y le suma los pedidos cercanos que menos alargan el viaje.
+- El máximo de pedidos por viaje y la distancia para agrupar se ajustan arriba de la lista. Por defecto son 4 pedidos y 2 km.
+- Ordena las paradas para recorrer la menor distancia desde la cocina.
+- **Abrir en Maps** abre la ruta completa con todas las paradas en Google Maps.
+- **Salir con esta ruta** pasa todos esos pedidos a "En camino" y abre la navegación.
+
+**Consejo:** en la cocina, pasa los pedidos a "En preparación" apenas empiecen a cocinarse. Así el domiciliario ve con tiempo qué puede llevar junto.
+
+---
+
 ## Preguntas frecuentes
 
 **Cambié el código del Apps Script y no se nota.**
