@@ -152,7 +152,7 @@ const $ = id => document.getElementById(id);
 const COP = n => "$" + Math.round(n || 0).toLocaleString("es-CO");
 const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const kmTxt = k => k.toLocaleString("es-CO", { maximumFractionDigits: 1 }) + " km";
-let clave = "", pedidos = [], rutas = [], rutaActiva = null;
+let clave = "", pedidos = [], rutas = [], rutaActiva = null, rutaCamino = null;
 
 async function api(datos){
   const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...datos, clave, rol: "domi" }) });
@@ -171,7 +171,6 @@ function entrar(){
   $("vistaLogin").classList.add("oculto"); $("vistaApp").classList.remove("oculto");
   iniciarMapa(); cargar(); setInterval(cargar, CADA_SEGUNDOS * 1000);
 }
-try { const c = localStorage.getItem("llama-domi"); if (c) { clave = c; entrar(); } } catch (e) {}
 
 /* ---------- Ajustes ---------- */
 try { const a = JSON.parse(localStorage.getItem("llama-domi-ajustes") || "{}"); if (a.max) $("selMax").value = a.max; if (a.radio) $("selRadio").value = a.radio; } catch (e) {}
@@ -256,7 +255,8 @@ async function cargar(){
     $("punto").className = "punto ok";
     $("act").textContent = new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
   } catch (err) {
-    $("punto").className = "punto mal"; $("act").textContent = "Sin conexión";
+    $("punto").className = "punto mal";
+    $("act").textContent = err.message === "Acción no válida" ? "Falta publicar la nueva versión del Apps Script" : "Sin conexión";
     if (err.message === "Clave incorrecta"){ try { localStorage.removeItem("llama-domi"); } catch (e) {} location.reload(); }
   }
 }
@@ -285,10 +285,16 @@ function cobroTxt(p){
 }
 function pintar(){
   // --- En camino ---
-  const camino = pedidos.filter(p => p.estado === "En camino");
+  const enCaminoTodos = pedidos.filter(p => p.estado === "En camino");
+  const conPos = enCaminoTodos.filter(p => p.pos), sinPos = enCaminoTodos.filter(p => !p.pos);
+  const ordenCamino = conPos.length > 1 && conPos.length <= 8 ? mejorOrden(conPos.map(p => ({ ...p }))).orden : conPos;
+  const camino = [...ordenCamino, ...sinPos];
+  rutaCamino = ordenCamino.length ? { paradas: ordenCamino, color: "#5ccf6b" } : null;
   $("nCamino").textContent = camino.length ? `${camino.length} pedido${camino.length > 1 ? "s" : ""}` : "";
-  $("listaCamino").innerHTML = camino.length ? `<div class="ruta" style="--c:var(--ok)"><ul class="paradas" style="border:0">${camino.map(p => `
-    <li class="parada">
+  $("listaCamino").innerHTML = camino.length ? `<div class="ruta" style="--c:var(--ok)">
+    ${ordenCamino.length > 1 ? `<div class="ruta-acc" style="grid-template-columns:1fr"><a class="btn" href="${linkRuta(rutaCamino)}" target="_blank" rel="noopener">🗺 Abrir mis ${ordenCamino.length} entregas en Maps (en orden)</a></div>` : ""}
+    <ul class="paradas" style="border:0">${camino.map((p, k) => `
+    <li class="parada">${p.pos && ordenCamino.length > 1 ? `<span class="num">${k + 1}</span>` : ""}
       <div class="p-info">
         <b>${esc(p.cliente)} <span style="color:var(--smoke);font-weight:400;font-size:.8rem">${p.id}</span></b>
         <div class="dir">${esc(p.direccion)} · ${esc(p.barrio)}</div>
@@ -395,7 +401,10 @@ async function pintarMapa(){
       if (t.km && Math.abs(t.km - r.km) > .05){ r.km = t.km; const s = document.querySelector(`[data-ruta="${i}"] .ruta-cab small`); if (s) s.textContent = `${kmTxt(t.km)} por calles`; }
     });
   }
-  pedidos.filter(p => p.estado === "En camino" && p.pos).forEach(p => pin(p, "✓", "#5ccf6b").addTo(capa));
+  if (rutaCamino && rutaActiva === null){
+    rutaCamino.paradas.forEach((p, k) => pin(p, rutaCamino.paradas.length > 1 ? k + 1 : "✓", "#5ccf6b").addTo(capa));
+    if (rutaCamino.paradas.length > 1) trazado([COCINA, ...rutaCamino.paradas.map(p => p.pos)]).then(t => L.polyline(t.linea, { color: "#5ccf6b", weight: 5, opacity: .9, dashArray: "8 6" }).addTo(capa));
+  }
   enfocar();
 }
 function enfocar(){
@@ -406,6 +415,10 @@ function enfocar(){
   if (pts.length > 1) mapa.fitBounds(pts, { padding: [30, 30], maxZoom: 16 });
   setTimeout(() => mapa.invalidateSize(), 100);
 }
+addEventListener("resize", () => mapa && mapa.invalidateSize());
+
+/* Entrada automática si ya había una clave guardada (al final, cuando todo está listo) */
+try { const c = localStorage.getItem("llama-domi"); if (c) { clave = c; entrar(); } } catch (e) {}
 </script>
 </body>
 </html>
