@@ -641,6 +641,8 @@ textarea.campo{resize:vertical;min-height:64px;}
 .mapa{height:230px;border-radius:6px;overflow:hidden;display:none;border:1px solid var(--line);}
 .mapa.ver{display:block;}
 .mapa .leaflet-control-attribution{font-size:9px;}
+.mapa .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.6);}
+.mapa .leaflet-container{background:#1c1611;}
 .pin-cocina{width:22px;height:22px;border-radius:50%;border:5px solid var(--ember);background:#130f0c;box-shadow:0 0 0 4px rgba(255,90,31,.25);}
 .pin-cliente{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--cream);border:3px solid var(--ember);box-shadow:0 4px 10px rgba(0,0,0,.5);}
 .tarifas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px;}
@@ -1938,8 +1940,9 @@ async function abrirMapa(){
   if (!mapa){
     const c = NEGOCIO.cocina;
     mapa = L.map(caja, { zoomControl: true, attributionControl: true }).setView([c.lat, c.lon], 14);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+    // Mapas de OpenStreetMap: gratis y sin clave. Se oscurecen con CSS (.mapa .leaflet-tile-pane)
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(mapa);
     L.marker([c.lat, c.lon], { icon: L.divIcon({ className: "", html: '<div class="pin-cocina" title="LLAMA° Burger"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(mapa);
     mapa.on("click", e => { ubicacion = { lat: e.latlng.lat, lon: e.latlng.lng }; ponerPin(); fijarUbicacion(ubicacion, "mapa"); });
