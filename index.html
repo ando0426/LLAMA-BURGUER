@@ -433,6 +433,80 @@ footer p{color:var(--smoke-dim);font-size:.82rem;}
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+
+/* ============================================================
+   MENÚ ANIMADO CON SCROLL (v5)
+   Cada hamburguesa se arma capa por capa al bajar, se enciende
+   el fuego y aparece su información. Botón ▶ para verlo solo.
+   ============================================================ */
+.menu{padding:108px 0 0;}
+.menu-scroll .plato{position:relative;height:360vh;}
+.menu-scroll .escena{
+  position:sticky;top:0;height:100vh;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;
+  max-width:var(--container);margin:0 auto;padding:96px 24px 40px;
+}
+.menu-scroll .escena::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 55% 50% at 66% 60%,rgba(255,90,31,.10),transparent 70%);
+}
+.menu-scroll .texto{position:relative;z-index:3;opacity:0;transform:translateY(30px);will-change:transform,opacity;}
+.menu-scroll .contador-plato{font-family:var(--mono);font-weight:700;font-size:.8rem;color:var(--gold);letter-spacing:.12em;margin-bottom:10px;}
+.menu-scroll .texto h3{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,7vw,6rem);line-height:.92;color:var(--cream);letter-spacing:.01em;}
+.menu-scroll .texto .desc{color:var(--smoke);max-width:40ch;margin-top:14px;}
+.menu-scroll .precio{font-family:var(--mono);font-weight:700;font-size:2rem;color:var(--gold);margin:16px 0 12px;}
+.menu-scroll .ticket-list{margin-bottom:20px;}
+.menu-scroll .acciones{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.menu-scroll .cant{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:4px;}
+.menu-scroll .cant button{background:none;border:0;color:var(--cream);width:36px;height:42px;font-size:1.1rem;}
+.menu-scroll .cant span{min-width:22px;text-align:center;font-weight:600;}
+
+.menu-scroll .visual{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;}
+.menu-scroll .conjunto{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity;}
+.menu-scroll .pila{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  width:min(360px,64vw);
+}
+.menu-scroll .pila .layer{position:relative;width:100%;margin-top:-16px;will-change:transform,opacity;}
+.menu-scroll .pila .layer:first-child{margin-top:0;}
+.menu-scroll .plato-base{
+  position:relative;z-index:1;width:min(460px,80vw);height:46px;margin-top:-22px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#3a332d,#171310 70%);
+  box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 -6px 12px rgba(0,0,0,.5);
+}
+.menu-scroll .fuego{position:absolute;left:-10%;top:-5%;width:120%;height:100%;z-index:1;pointer-events:none;}
+.menu-scroll .flecha{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);color:var(--smoke);animation:lb-bote 1.8s infinite;z-index:3;}
+@keyframes lb-bote{50%{transform:translate(-50%,6px);}}
+
+.menu-play{
+  position:fixed;right:22px;bottom:22px;z-index:60;
+  display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 16px;
+  background:var(--ember);color:#160f0a;border:0;border-radius:4px;
+  font-family:var(--body);font-weight:700;font-size:.86rem;letter-spacing:.04em;
+  box-shadow:var(--shadow-hard);
+  opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s;
+}
+.menu-play.visible{opacity:1;transform:none;pointer-events:auto;}
+.menu-play.on{background:var(--cream);}
+.menu-play svg{width:16px;height:16px;}
+.menu-barra{position:fixed;left:0;bottom:0;height:3px;width:0;background:var(--ember);z-index:60;transition:opacity .3s;}
+
+@media (max-width:860px){
+  .menu-scroll .escena{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding:84px 20px 24px;align-items:start;}
+  .menu-scroll .visual{order:1;height:40vh;align-items:flex-end;}
+  .menu-scroll .texto{order:2;text-align:center;}
+  .menu-scroll .texto .desc{margin-left:auto;margin-right:auto;font-size:.92rem;}
+  .menu-scroll .texto h3{font-size:3.2rem;}
+  .menu-scroll .precio{margin:8px 0;}
+  .menu-scroll .ticket-list{display:none;}
+  .menu-scroll .acciones{justify-content:center;}
+  .menu-scroll .pila{width:min(250px,60vw);}
+  .menu-scroll .plato-base{width:min(330px,78vw);height:34px;}
+  .menu-play{right:14px;bottom:auto;top:50vh;width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;}
+  .menu-play span{display:none;}
+}
+
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:1fr;}
   .hero-visual{height:300px;order:-1;}
@@ -563,48 +637,13 @@ footer p{color:var(--smoke-dim);font-size:.82rem;}
       <div class="menu-head">
         <div class="section-label">LA CARTA</div>
         <h2 class="section-title">Dos referencias, un solo precio</h2>
-        <p>Ambas hamburguesas se arman al momento con pan brioche, carne a la parrilla y salsas propias. Elige la tuya.</p>
-      </div>
-
-      <div class="menu-grid">
-
-        <article class="ticket">
-          <div class="ticket-top">
-            <h3>Especial<br>de la Casa</h3>
-            <span class="ticket-price">$20.000</span>
-          </div>
-          <p class="desc">Pan brioche, pepinillos, cerdo desmechado en BBQ, queso, carne a la parrilla, papas crispy y salsa rosada.</p>
-          <ul class="ticket-list">
-            <li><b>01</b> Carne desmechada de cerdo en BBQ</li>
-            <li><b>02</b> Carne de hamburguesa a la parrilla</li>
-            <li><b>03</b> Papas crispy y salsa rosada</li>
-          </ul>
-          <div class="ticket-actions">
-            <button class="btn btn-fire btn-small" data-ver-anatomia="especial">Ver anatomía</button>
-            <a href="#" class="btn btn-ghost btn-small" data-whatsapp="Especial de la Casa">Pedir por WhatsApp</a>
-          </div>
-        </article>
-
-        <article class="ticket">
-          <div class="ticket-top">
-            <h3>Doble<br>Carne</h3>
-            <span class="ticket-price">$20.000</span>
-          </div>
-          <p class="desc">Pan artesanal, pollo empanado, aros de cebolla BBQ, mozzarella, tocino, doble carne, ripio de papa y salsa rosada ahumada.</p>
-          <ul class="ticket-list">
-            <li><b>01</b> Tiras de pollo empanado + aros BBQ</li>
-            <li><b>02</b> Carne mixta + segunda carne de res</li>
-            <li><b>03</b> Tocino, mozzarella y ripio de papa</li>
-          </ul>
-          <div class="ticket-actions">
-            <button class="btn btn-fire btn-small" data-ver-anatomia="doble">Ver anatomía</button>
-            <a href="#" class="btn btn-ghost btn-small" data-whatsapp="Doble Carne">Pedir por WhatsApp</a>
-          </div>
-        </article>
-
+        <p>Baja despacio y mira cómo se arma cada una, capa por capa, o toca <b>▶ Ver el menú</b> para que corra sola.</p>
       </div>
     </div>
+    <div class="menu-scroll" id="menuScroll"></div>
   </section>
+  <button class="menu-play" id="menuPlay" aria-label="Reproducir el menú"></button>
+  <div class="menu-barra" id="menuBarra"></div>
 
   <!-- ============================================================
        SOBRE NOSOTROS
@@ -1216,6 +1255,210 @@ document.querySelectorAll(".hero-mini-burger .layer").forEach((el, i, all) => {
 // Año del footer
 document.getElementById("footerNote").textContent =
   `Medellín, Colombia · Pedidos por WhatsApp · © ${new Date().getFullYear()} LLAMA° Burger`;
+
+
+/* ============================================================
+   MENÚ ANIMADO CON SCROLL (v5)
+   Usa las mismas ilustraciones (ING) y datos (BURGERS) de la
+   anatomía. Para cambiar textos de la carta edita CARTA.
+   ============================================================ */
+const CARTA = {
+  especial: {
+    desc: "Pan brioche, pepinillos, cerdo desmechado en BBQ, queso, carne a la parrilla, papas crispy y salsa rosada.",
+    puntos: ["Carne desmechada de cerdo en BBQ", "Carne de hamburguesa a la parrilla", "Papas crispy y salsa rosada"]
+  },
+  doble: {
+    desc: "Pan artesanal, pollo empanado, aros de cebolla BBQ, mozzarella, tocino, doble carne, ripio de papa y salsa rosada ahumada.",
+    puntos: ["Tiras de pollo empanado + aros BBQ", "Carne mixta + segunda carne de res", "Tocino, mozzarella y ripio de papa"]
+  }
+};
+/* Momentos de la animación dentro de cada plato (0 = empieza, 1 = termina) */
+const TIEMPOS = {
+  armadoFin: .50,               // la hamburguesa queda completa
+  textoIni: .22, textoFin: .36, // el texto sale cuando va por la mitad
+  fuegoIni: .46, fuegoFin: .60, // se enciende el fuego
+  salidaIni: .90                // el plato sale para dar paso al siguiente
+};
+const SEGUNDOS_POR_PLATO = 7;    // velocidad del botón ▶
+
+const menuScroll = document.getElementById("menuScroll");
+const PLATOS_MENU = Object.keys(BURGERS).map((key, n, todos) => {
+  const b = BURGERS[key], c = CARTA[key] || { desc: b.tagline, puntos: [] };
+  const sec = document.createElement("div");
+  sec.className = "plato"; sec.id = `carta-${key}`;
+  sec.innerHTML = `
+    <div class="escena">
+      <div class="texto">
+        <div class="contador-plato">${String(n + 1).padStart(2, "0")} / ${String(todos.length).padStart(2, "0")}</div>
+        <h3>${b.name.replace(" de ", "<br>de ").replace(/^(\S+) (\S+)$/, "$1<br>$2")}</h3>
+        <p class="desc">${c.desc}</p>
+        <div class="precio">$${b.price}</div>
+        <ul class="ticket-list">${c.puntos.map((p, i) => `<li><b>0${i + 1}</b> ${p}</li>`).join("")}</ul>
+        <div class="acciones">
+          <div class="cant"><button data-d="-1" aria-label="Menos">−</button><span>1</span><button data-d="1" aria-label="Más">+</button></div>
+          <a class="btn btn-fire btn-small pedir" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <button class="btn btn-ghost btn-small" data-ver-anatomia="${key}">Ver anatomía</button>
+        </div>
+      </div>
+      <div class="visual">
+        <canvas class="fuego"></canvas>
+        <div class="conjunto">
+          <div class="pila"></div>
+          <div class="plato-base"></div>
+        </div>
+      </div>
+      <svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>`;
+  menuScroll.appendChild(sec);
+
+  // capas con las mismas ilustraciones de la anatomía
+  const pila = sec.querySelector(".pila");
+  b.layers.forEach((layer, i) => {
+    const div = document.createElement("div");
+    div.className = `layer layer--${layer.shape}`;
+    div.style.zIndex = 40 - i;
+    paintLayer(div, layer.shape);
+    pila.appendChild(div);
+  });
+
+  // cantidad + WhatsApp
+  const cantEl = sec.querySelector(".cant span"), pedir = sec.querySelector(".pedir");
+  const actualizarPedido = () => {
+    const q = +cantEl.textContent;
+    const msg = encodeURIComponent(`Hola, quiero pedir ${q} hamburguesa${q > 1 ? "s" : ""} ${b.name} ($${b.price} c/u). Confírmame los pasos, por favor.`);
+    pedir.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+  };
+  sec.querySelectorAll(".cant button").forEach(btn => btn.addEventListener("click", () => {
+    cantEl.textContent = Math.max(1, +cantEl.textContent + +btn.dataset.d); actualizarPedido();
+  }));
+  actualizarPedido();
+  sec.querySelector("[data-ver-anatomia]").addEventListener("click", () => {
+    renderBurger(key); setExploded(true);
+    document.getElementById("anatomia").scrollIntoView({ behavior: "smooth" });
+  });
+
+  return {
+    sec, capas: [...pila.children], texto: sec.querySelector(".texto"),
+    visual: sec.querySelector(".visual > div"), fuego: new FuegoMenu(sec.querySelector(".fuego"))
+  };
+});
+
+/* ---------- Fuego con partículas ---------- */
+function FuegoMenu(cv){
+  const ctx = cv.getContext("2d"); let ps = [], W = 0, H = 0;
+  this.intensidad = 0;
+  const ajustar = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); W = cv.width = r.width * d; H = cv.height = r.height * d; };
+  ajustar(); addEventListener("resize", ajustar);
+  this.paso = () => {
+    if (this.intensidad <= .01 && !ps.length){ return; }
+    ctx.clearRect(0, 0, W, H);
+    const n = Math.floor(this.intensidad * 9);
+    for (let i = 0; i < n; i++){
+      const lado = Math.random() < .5 ? -1 : 1;
+      ps.push({ x: W / 2 + lado * W * (.2 + Math.random() * .16) * Math.random() ** .3, y: H * .8,
+        vx: (Math.random() - .5) * 1.2 - lado * .4, vy: -(3 + Math.random() * 5) * (H / 700),
+        r: (24 + Math.random() * 40) * (W / 700), v: 1, chispa: Math.random() < .06 });
+    }
+    ctx.globalCompositeOperation = "lighter";
+    ps = ps.filter(p => {
+      p.x += p.vx; p.y += p.vy; p.v -= p.chispa ? .007 : .013; p.r *= p.chispa ? .995 : .982;
+      if (p.v <= 0) return false;
+      if (p.chispa){ ctx.fillStyle = `rgba(232,163,61,${p.v})`; ctx.fillRect(p.x, p.y, 3, 3); return true; }
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r), a = p.v * .5;
+      g.addColorStop(0, `rgba(255,${170 + p.v * 60 | 0},80,${a})`);
+      g.addColorStop(.4, `rgba(255,${70 + p.v * 50 | 0},31,${a * .6})`);
+      g.addColorStop(1, "rgba(110,20,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      return true;
+    });
+    ctx.globalCompositeOperation = "source-over";
+  };
+}
+
+/* ---------- Lógica del scroll ---------- */
+const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const rango = (p, a, b) => lim((p - a) / (b - a));
+const rebote = t => { const c = 1.6; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function actualizarMenu(){
+  const vh = innerHeight;
+  PLATOS_MENU.forEach(pl => {
+    const r = pl.sec.getBoundingClientRect();
+    if (r.bottom < -vh || r.top > vh * 2) return;
+    const p = sinMovimiento ? .7 : lim(-r.top / (r.height - vh));
+
+    // a) capas: cae primero el pan de abajo y al final el de arriba
+    const armado = rango(p, 0, TIEMPOS.armadoFin), total = pl.capas.length;
+    pl.capas.forEach((el, i) => {
+      const orden = total - 1 - i;
+      const ini = (orden / total) * .9, t = rango(armado, ini, Math.min(1, ini + 1.6 / total));
+      const dy = (1 - rebote(t)) * -110, rot = (1 - t) * (orden % 2 ? 8 : -8);
+      el.style.transform = `translateY(${dy.toFixed(1)}vh) rotate(${rot.toFixed(2)}deg)`;
+      el.style.opacity = t > 0 ? lim(t * 4) : 0;
+    });
+
+    // b) fuego
+    pl.fuego.intensidad = rango(p, TIEMPOS.fuegoIni, TIEMPOS.fuegoFin) * (1 - rango(p, .86, .97));
+
+    // c) texto y d) salida
+    const tx = rango(p, TIEMPOS.textoIni, TIEMPOS.textoFin), salida = rango(p, TIEMPOS.salidaIni, 1);
+    pl.texto.style.opacity = tx * (1 - salida);
+    pl.texto.style.transform = `translateY(${(1 - tx) * 30 - salida * 40}px)`;
+    pl.texto.style.pointerEvents = tx > .5 ? "auto" : "none";
+    pl.visual.style.transform = `translateY(${-salida * 18}vh) scale(${1 - salida * .08})`;
+    pl.visual.style.opacity = 1 - salida * .9;
+  });
+}
+(function bucleMenu(){
+  actualizarMenu();
+  PLATOS_MENU.forEach(pl => pl.fuego.paso());
+  requestAnimationFrame(bucleMenu);
+})();
+
+/* ---------- Botón ▶ Ver el menú ---------- */
+const btnPlay = document.getElementById("menuPlay"), barraMenu = document.getElementById("menuBarra");
+const ICONO_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg> <span>Ver el menú</span>';
+const ICONO_PAUSA = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> <span>Pausa</span>';
+btnPlay.innerHTML = ICONO_PLAY;
+let reproduciendo = false, posMenu = 0, tPrevio = 0;
+
+const inicioMenu = () => menuScroll.getBoundingClientRect().top + scrollY;
+const finMenu = () => inicioMenu() + menuScroll.offsetHeight - innerHeight;
+
+function iniciarMenu(){
+  if (scrollY < inicioMenu() - 5 || scrollY >= finMenu() - 5) scrollTo({ top: inicioMenu(), behavior: "instant" });
+  document.documentElement.style.scrollBehavior = "auto";
+  posMenu = scrollY; tPrevio = 0; reproduciendo = true;
+  btnPlay.innerHTML = ICONO_PAUSA; btnPlay.classList.add("on");
+  requestAnimationFrame(avanzarMenu);
+}
+function detenerMenu(){
+  reproduciendo = false; document.documentElement.style.scrollBehavior = "";
+  btnPlay.innerHTML = ICONO_PLAY; btnPlay.classList.remove("on");
+}
+function avanzarMenu(t){
+  if (!reproduciendo) return;
+  if (tPrevio){
+    const velocidad = (PLATOS_MENU[0].sec.offsetHeight - innerHeight) / SEGUNDOS_POR_PLATO;
+    posMenu += velocidad * Math.min(.05, (t - tPrevio) / 1000);
+    scrollTo({ top: posMenu, behavior: "instant" });
+    if (posMenu >= finMenu()) return detenerMenu();
+  }
+  tPrevio = t; requestAnimationFrame(avanzarMenu);
+}
+btnPlay.addEventListener("click", () => reproduciendo ? detenerMenu() : iniciarMenu());
+["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => reproduciendo && detenerMenu(), { passive: true }));
+menuScroll.addEventListener("click", e => { if (reproduciendo && e.target.closest("a,button")) detenerMenu(); });
+
+// el botón y la barra solo se ven mientras estás en la carta
+addEventListener("scroll", () => {
+  const ini = inicioMenu(), fin = finMenu();
+  const dentro = scrollY > ini - innerHeight * .6 && scrollY < fin + innerHeight * .3;
+  btnPlay.classList.toggle("visible", dentro || reproduciendo);
+  barraMenu.style.opacity = dentro ? 1 : 0;
+  barraMenu.style.width = lim((scrollY - ini) / (fin - ini)) * 100 + "%";
+}, { passive: true });
 
 // Render inicial
 renderBurger("especial");
