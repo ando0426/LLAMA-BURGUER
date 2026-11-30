@@ -25,7 +25,7 @@ const ZONA = 'America/Bogota';
 /* ---------- Ejecuta esta función UNA vez para crear tu clave ---------- */
 function configurarClave() {
   const clave = 'CAMBIA-ESTA-CLAVE';   // ← escribe aquí tu clave y ejecuta la función
-  if (clave === 'CAMBIA-ESTA-CLAVE' || clave.length < 6) {
+  if (/^CAMBIA/.test(clave) || clave.length < 6) {   // (no cambies esta línea)
     throw new Error('Escribe una clave de al menos 6 caracteres en la línea de arriba.');
   }
   PropertiesService.getScriptProperties().setProperty('CLAVE_PANEL', clave);
