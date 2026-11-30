@@ -151,6 +151,7 @@ main{padding:20px}
       <div class="top-der">
         <span class="chip-pausa oculto" id="chipPausa">⏸ Cocina en pausa</span>
         <span><i class="punto" id="puntoConexion"></i><span class="txt-act" id="ultimaAct">Conectando…</span></span>
+        <button class="btn" id="btnAutoWa" title="Al cambiar la etapa, abrir WhatsApp con el mensaje para el cliente">💬 Avisar: Sí</button>
         <button class="btn" id="btnSonido" title="Sonido de pedidos nuevos">🔔 Sonido</button>
         <button class="btn" id="btnSalir">Salir</button>
       </div>
@@ -285,8 +286,21 @@ const MENSAJE_CLIENTE = {
   "Nuevo": "¡Hola! Recibimos tu pedido {id} en LLAMA° Burger 🔥 Ya lo estamos preparando.",
   "En preparación": "¡Hola! Tu pedido {id} ya está en la parrilla 🔥 Te avisamos cuando salga.",
   "En camino": "¡Tu pedido {id} va en camino! 🛵 Total a pagar: {total} ({pago}).",
-  "Entregado": "¡Gracias por pedir en LLAMA° Burger! Esperamos que la hayas disfrutado 🍔"
+  "Entregado": "¡Gracias por pedir en LLAMA° Burger! Esperamos que la hayas disfrutado 🍔",
+  "Cancelado": "Hola, tu pedido {id} en LLAMA° Burger fue cancelado. Si tienes alguna duda, respóndenos por aquí."
 };
+/* Al cambiar la etapa, se abre WhatsApp con el mensaje de la NUEVA etapa listo para enviar */
+let autoWa = true;
+try { autoWa = localStorage.getItem("llama-autowa") !== "no"; } catch (e) {}
+function pintarAutoWa(){ $("btnAutoWa").textContent = autoWa ? "💬 Avisar: Sí" : "💬 Avisar: No"; }
+$("btnAutoWa").addEventListener("click", () => { autoWa = !autoWa; try { localStorage.setItem("llama-autowa", autoWa ? "si" : "no"); } catch (e) {} pintarAutoWa(); });
+pintarAutoWa();
+function enlaceCliente(p, estado){
+  const tel = String(p.celular || "").replace(/\D/g, "");
+  if (!tel || !MENSAJE_CLIENTE[estado]) return "";
+  const msg = MENSAJE_CLIENTE[estado].replace("{id}", p.id).replace("{total}", COP(p.total)).replace("{pago}", p.pago);
+  return `https://wa.me/57${tel.slice(-10)}?text=${encodeURIComponent(msg)}`;
+}
 const hoyStr = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
 
 function tarjeta(p){
@@ -340,6 +354,8 @@ document.querySelector(".tablero").addEventListener("click", async e => {
   }
   const nuevo = b.dataset.accion === "cancelar" ? "Cancelado" : b.dataset.estado;
   if (nuevo === "Cancelado" && !confirm(`¿Cancelar el pedido ${id}?`)) return;
+  // WhatsApp se abre en el mismo toque (si se abre después, el navegador lo bloquea)
+  if (autoWa){ const link = enlaceCliente(p, nuevo); if (link) window.open(link, "_blank"); }
   const antes = p.estado; p.estado = nuevo; pintarTablero();   // se ve al instante
   try { await api({ accion: "cambiarEstado", id, estado: nuevo }); aviso(`${id}: ${nuevo}`); }
   catch (err) { p.estado = antes; pintarTablero(); aviso("⚠️ No se pudo guardar: " + err.message); }
