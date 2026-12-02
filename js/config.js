@@ -11,7 +11,7 @@ const WHATSAPP_NUMBER = "573206688840";   // provisional (número de Ander)
 
 /* Redes sociales: pega el enlace completo. Si una red está vacía, su ícono no aparece. */
 const REDES = {
-  instagram: "",   // ej.: "https://www.instagram.com/llamaburger.co"
+  instagram: "https://www.instagram.com/llamaburger.med/",
   facebook: "",    // ej.: "https://www.facebook.com/llamaburger"
   tiktok: ""       // ej.: "https://www.tiktok.com/@llamaburger"
 };
