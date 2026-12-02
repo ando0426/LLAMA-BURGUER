@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org https://*.basemaps.cartocdn.com; connect-src https://script.google.com https://script.googleusercontent.com https://router.project-osrm.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#130f0c">
 <title>Domicilios · LLAMA° Burger</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -11,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <style>
 :root{
   --bg:#130f0c; --bg-alt:#1c1611; --bg-3:#251d16; --ember:#ff5a1f; --gold:#e8a33d; --cream:#f4ead9;
@@ -136,7 +138,7 @@ main{padding:14px;display:grid;gap:18px;max-width:720px;margin:0 auto}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script>
 /* ============================================================
    ⚙️ CONFIGURACIÓN
@@ -150,7 +152,7 @@ const COLORES = ["#ff5a1f", "#e8a33d", "#5ccf6b", "#4fb3ff", "#c58cff", "#ff7aa8
 /* ============================================================ */
 const $ = id => document.getElementById(id);
 const COP = n => "$" + Math.round(n || 0).toLocaleString("es-CO");
-const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const kmTxt = k => k.toLocaleString("es-CO", { maximumFractionDigits: 1 }) + " km";
 let clave = "", pedidos = [], rutas = [], rutaActiva = null, rutaCamino = null;
 
@@ -163,10 +165,10 @@ let tAviso; function aviso(t){ $("toast").textContent = t; $("toast").classList.
 /* ---------- Entrar ---------- */
 $("formLogin").addEventListener("submit", async e => {
   e.preventDefault(); clave = $("clave").value; $("errorLogin").textContent = "Verificando…";
-  try { await api({ accion: "login" }); try { localStorage.setItem("llama-domi", clave); } catch (e) {} entrar(); }
+  try { await api({ accion: "login" }); try { sessionStorage.setItem("llama-domi", clave); } catch (e) {} entrar(); }
   catch (err) { $("errorLogin").textContent = err.message === "Clave incorrecta" ? "Clave incorrecta." : "Sin conexión: " + err.message; }
 });
-$("salir").addEventListener("click", () => { try { localStorage.removeItem("llama-domi"); } catch (e) {} location.reload(); });
+$("salir").addEventListener("click", () => { try { sessionStorage.removeItem("llama-domi"); } catch (e) {} location.reload(); });
 function entrar(){
   $("vistaLogin").classList.add("oculto"); $("vistaApp").classList.remove("oculto");
   iniciarMapa(); cargar(); setInterval(cargar, CADA_SEGUNDOS * 1000);
@@ -257,7 +259,7 @@ async function cargar(){
   } catch (err) {
     $("punto").className = "punto mal";
     $("act").textContent = err.message === "Acción no válida" ? "Falta publicar la nueva versión del Apps Script" : "Sin conexión";
-    if (err.message === "Clave incorrecta"){ try { localStorage.removeItem("llama-domi"); } catch (e) {} location.reload(); }
+    if (err.message === "Clave incorrecta"){ try { sessionStorage.removeItem("llama-domi"); } catch (e) {} location.reload(); }
   }
 }
 
@@ -272,7 +274,7 @@ function linkRuta(r){
     (pts.length ? `&waypoints=${encodeURIComponent(pts.join("|"))}` : "") + "&travelmode=driving";
 }
 const linkNavegar = p => `https://www.google.com/maps/dir/?api=1&destination=${ll(p.pos)}&travelmode=driving`;
-const linkWa = p => `https://wa.me/57${String(p.celular).replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(`Hola ${p.cliente.split(" ")[0]}, soy el domiciliario de LLAMA° Burger 🛵 Voy en camino con tu pedido ${p.id}.`)}`;
+const linkWa = p => `https://wa.me/57${String(p.celular).replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(`Hola ${p.cliente.split(" ")[0]}, soy el domiciliario de LLAMA° Burger 🛵 Voy en camino con tu pedido ${esc(p.id)}.`)}`;
 
 /* ============================================================
    PINTAR
@@ -292,18 +294,18 @@ function pintar(){
   rutaCamino = ordenCamino.length ? { paradas: ordenCamino, color: "#5ccf6b" } : null;
   $("nCamino").textContent = camino.length ? `${camino.length} pedido${camino.length > 1 ? "s" : ""}` : "";
   $("listaCamino").innerHTML = camino.length ? `<div class="ruta" style="--c:var(--ok)">
-    ${ordenCamino.length > 1 ? `<div class="ruta-acc" style="grid-template-columns:1fr"><a class="btn" href="${linkRuta(rutaCamino)}" target="_blank" rel="noopener">🗺 Abrir mis ${ordenCamino.length} entregas en Maps (en orden)</a></div>` : ""}
+    ${ordenCamino.length > 1 ? `<div class="ruta-acc" style="grid-template-columns:1fr"><a class="btn" href="${linkRuta(rutaCamino)}" target="_blank" rel="noopener noreferrer">🗺 Abrir mis ${ordenCamino.length} entregas en Maps (en orden)</a></div>` : ""}
     <ul class="paradas" style="border:0">${camino.map((p, k) => `
     <li class="parada">${p.pos && ordenCamino.length > 1 ? `<span class="num">${k + 1}</span>` : ""}
       <div class="p-info">
-        <b>${esc(p.cliente)} <span style="color:var(--smoke);font-weight:400;font-size:.8rem">${p.id}</span></b>
+        <b>${esc(p.cliente)} <span style="color:var(--smoke);font-weight:400;font-size:.8rem">${esc(p.id)}</span></b>
         <div class="dir">${esc(p.direccion)} · ${esc(p.barrio)}</div>
         ${p.indicaciones ? `<small>${esc(p.indicaciones)}</small>` : ""}
         ${cobroTxt(p)}
         <div class="p-acc">
-          ${p.pos ? `<a class="btn" href="${linkNavegar(p)}" target="_blank" rel="noopener">🧭 Ir</a>` : ""}
-          ${p.celular ? `<a class="btn" href="tel:+57${String(p.celular).replace(/\D/g, "").slice(-10)}">📞</a><a class="btn" href="${linkWa(p)}" target="_blank" rel="noopener">💬</a>` : ""}
-          <button class="btn btn-ok" data-entregar="${p.id}">✓ Entregado</button>
+          ${p.pos ? `<a class="btn" href="${linkNavegar(p)}" target="_blank" rel="noopener noreferrer">🧭 Ir</a>` : ""}
+          ${p.celular ? `<a class="btn" href="tel:+57${String(p.celular).replace(/\D/g, "").slice(-10)}">📞</a><a class="btn" href="${linkWa(p)}" target="_blank" rel="noopener noreferrer">💬</a>` : ""}
+          <button class="btn btn-ok" data-entregar="${esc(p.id)}">✓ Entregado</button>
         </div>
       </div>
     </li>`).join("")}</ul></div>` : `<div class="vacio">No llevas pedidos en este momento.</div>`;
@@ -320,13 +322,13 @@ function pintar(){
       </div>
       <ol class="paradas">${r.paradas.map((p, k) => `
         <li class="parada"><span class="num">${k + 1}</span>
-          <div class="p-info"><b>${esc(p.cliente)} <span style="color:var(--smoke);font-weight:400;font-size:.8rem">${p.id} · ${esc(p.hora)}</span></b>
+          <div class="p-info"><b>${esc(p.cliente)} <span style="color:var(--smoke);font-weight:400;font-size:.8rem">${esc(p.id)} · ${esc(p.hora)}</span></b>
             <div class="dir">${esc(p.direccion)} · ${esc(p.barrio)}</div>
             ${p.indicaciones ? `<small>${esc(p.indicaciones)}</small>` : ""}
             ${cobroTxt(p)}
           </div></li>`).join("")}</ol>
       <div class="ruta-acc">
-        <a class="btn" href="${linkRuta(r)}" target="_blank" rel="noopener">🗺 Abrir en Maps</a>
+        <a class="btn" href="${linkRuta(r)}" target="_blank" rel="noopener noreferrer">🗺 Abrir en Maps</a>
         <button class="btn btn-fuego" data-salir="${i}">🛵 Salir con esta ruta</button>
       </div>
     </div>`).join("") : `<div class="vacio">No hay pedidos en cocina por ahora. Cuando la cocina los pase a “En preparación” aparecen aquí agrupados.</div>`;
@@ -334,7 +336,7 @@ function pintar(){
   // --- Sin ubicación ---
   const sinUbic = pedidos.filter(p => !p.pos && p.estado === "En preparación");
   $("secSinUbic").classList.toggle("oculto", !sinUbic.length);
-  $("listaSinUbic").innerHTML = sinUbic.map(p => `<div class="vacio" style="text-align:left">${p.id} · ${esc(p.cliente)} · ${esc(p.direccion)}, ${esc(p.barrio)} · ${COP(p.total)}</div>`).join("");
+  $("listaSinUbic").innerHTML = sinUbic.map(p => `<div class="vacio" style="text-align:left">${esc(p.id)} · ${esc(p.cliente)} · ${esc(p.direccion)}, ${esc(p.barrio)} · ${COP(p.total)}</div>`).join("");
 
   pintarMapa();
 }
@@ -348,7 +350,7 @@ document.addEventListener("click", async e => {
     const r = rutas[+salir.dataset.salir]; salir.disabled = true; salir.textContent = "Guardando…";
     try {
       for (const p of r.paradas) await api({ accion: "cambiarEstado", id: p.id, estado: "En camino" });
-      window.open(linkRuta(r), "_blank");
+      window.open(linkRuta(r), "_blank", "noopener");
       aviso(`Ruta ${r.letra}: ${r.paradas.length} pedido(s) en camino 🛵`); rutaActiva = null; await cargar();
     } catch (err) { aviso("⚠️ " + err.message); salir.disabled = false; salir.textContent = "🛵 Salir con esta ruta"; }
     return;
@@ -418,7 +420,8 @@ function enfocar(){
 addEventListener("resize", () => mapa && mapa.invalidateSize());
 
 /* Entrada automática si ya había una clave guardada (al final, cuando todo está listo) */
-try { const c = localStorage.getItem("llama-domi"); if (c) { clave = c; entrar(); } } catch (e) {}
+try { localStorage.removeItem("llama-domi"); } catch (e) {}   // borra claves guardadas por la versión anterior
+try { const c = sessionStorage.getItem("llama-domi"); if (c) { clave = c; entrar(); } } catch (e) {}
 </script>
 </body>
 </html>

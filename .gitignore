@@ -1,0 +1,12 @@
+# Nunca subir claves ni accesos
+ACCESOS/
+*.txt
+!robots.txt
+.env
+*.key
+# Copias y archivos de trabajo
+_respaldo*/
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store

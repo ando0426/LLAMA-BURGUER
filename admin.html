@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Panel · LLAMA° Burger</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +74,8 @@ main{padding:20px}
 .t-tot{display:flex;justify-content:space-between;font-size:.82rem;color:var(--smoke)}
 .t-tot b{font-family:var(--mono);color:var(--gold);font-size:1rem}
 .t-entrega{font-size:.78rem;color:var(--gold)}
+.t-alerta{font-size:.78rem;background:rgba(255,122,89,.14);border:1px solid var(--mal);color:#ffd2c4;border-radius:6px;padding:6px 8px;line-height:1.35}
+.t-origen{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--smoke);border:1px solid var(--line-strong);border-radius:20px;padding:1px 7px;margin-left:6px}
 .t-acc{display:flex;gap:6px;flex-wrap:wrap}
 .t-acc .btn{padding:8px 10px;font-size:.78rem}
 .t-acc .principal{flex:1}
@@ -181,6 +185,7 @@ main{padding:20px}
       <div class="paneles">
         <div class="panel"><h4>Ventas por día</h4><div class="barras" id="barrasDia"></div><div class="ejes" id="ejesDia"></div></div>
         <div class="panel"><h4>Lo más vendido</h4><ul class="top-lista" id="topProductos"></ul></div>
+        <div class="panel"><h4>¿De dónde llegan los pedidos?</h4><ul class="top-lista" id="topOrigen"></ul></div>
         <div class="panel"><h4>¿A qué hora piden?</h4><div class="barras" id="barrasHora" style="height:120px"></div><div class="ejes" id="ejesHora"></div></div>
       </div>
     </section>
@@ -309,22 +314,25 @@ function tarjeta(p){
   const sig = SIGUIENTE[p.estado];
   const tel = String(p.celular || "").replace(/\D/g, "");
   const msg = (MENSAJE_CLIENTE[p.estado] || "").replace("{id}", p.id).replace("{total}", COP(p.total)).replace("{pago}", p.pago);
-  return `<div class="tarjeta ${resaltar.has(p.id) ? "nueva" : ""} ${p.estado === "Cancelado" ? "cancelado" : ""}" data-id="${p.id}">
-    <div class="t-cab"><span class="t-id">${p.id}</span><span class="t-tiempo ${abierto && min > MINUTOS_ALERTA ? "tarde" : ""}">${p.hora}${abierto ? " · hace " + (min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min") : ""}</span></div>
-    <div class="t-cliente">${esc(p.cliente)}${tel ? ` · <span style="font-weight:400;color:var(--smoke)">${esc(p.celular)}</span>` : ""}<small>${esc(p.direccion)} · ${esc(p.barrio)}${p.km ? " · " + p.km + " km" : ""}${p.indicaciones ? "<br>" + esc(p.indicaciones) : ""}</small></div>
+  return `<div class="tarjeta ${resaltar.has(p.id) ? "nueva" : ""} ${p.estado === "Cancelado" ? "cancelado" : ""}" data-id="${esc(p.id)}">
+    <div class="t-cab"><span class="t-id">${esc(p.id)}</span>${p.origen ? `<span class="t-origen">${esc(p.origen)}</span>` : ""}<span class="t-tiempo ${abierto && min > MINUTOS_ALERTA ? "tarde" : ""}">${p.hora}${abierto ? " · hace " + (min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min") : ""}</span></div>
+    <div class="t-cliente">${esc(p.cliente)}${tel ? ` · <span style="font-weight:400;color:var(--smoke)">${esc(p.celular)}</span>` : ""}<small>${esc(p.direccion)} · ${esc(p.barrio)}${p.km ? " · " + esc(p.km) + " km" : ""}${p.indicaciones ? "<br>" + esc(p.indicaciones) : ""}</small></div>
     <div class="t-prod">${esc(p.productos)}</div>
     <div class="t-tot"><span>${esc(p.pago)} · Dom. ${COP(p.domicilio)}</span><b>${COP(p.total)}</b></div>
     <div class="t-entrega">${esc(p.entrega)}</div>
+    ${p.alerta ? `<div class="t-alerta">⚠ Revisa antes de preparar: ${esc(p.alerta)}</div>` : ""}
     <div class="t-acc">
       ${sig ? `<button class="btn btn-fuego principal" data-accion="estado" data-estado="${sig[0]}">${sig[1]}</button>` : ""}
-      ${p.ubicacion ? `<a class="btn" href="${esc(p.ubicacion)}" target="_blank" rel="noopener" title="Ver en el mapa">📍</a>` : ""}
+      ${urlSegura(p.ubicacion) ? `<a class="btn" href="${esc(urlSegura(p.ubicacion))}" target="_blank" rel="noopener noreferrer" title="Ver en el mapa">📍</a>` : ""}
       <button class="btn" data-accion="copiar" title="Copiar datos para el domiciliario">📋</button>
-      ${tel ? `<a class="btn" href="https://wa.me/57${tel.slice(-10)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" title="Escribir al cliente">💬</a>` : ""}
+      ${tel ? `<a class="btn" href="https://wa.me/57${tel.slice(-10)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" title="Escribir al cliente">💬</a>` : ""}
       ${abierto ? `<button class="btn" data-accion="cancelar" title="Cancelar pedido">✕</button>` : ""}
     </div>
   </div>`;
 }
-const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* Solo deja pasar enlaces de mapas reales (https). Bloquea "javascript:" y similares. */
+const urlSegura = u => /^https:\/\/(maps\.google\.com|www\.google\.com\/maps)\/?[\w?=.,&%\/+-]*$/.test(String(u || "")) ? String(u) : "";
 
 function pintarTablero(){
   const hoy = hoyStr();
@@ -356,7 +364,7 @@ document.querySelector(".tablero").addEventListener("click", async e => {
   const nuevo = b.dataset.accion === "cancelar" ? "Cancelado" : b.dataset.estado;
   if (nuevo === "Cancelado" && !confirm(`¿Cancelar el pedido ${id}?`)) return;
   // WhatsApp se abre en el mismo toque (si se abre después, el navegador lo bloquea)
-  if (autoWa){ const link = enlaceCliente(p, nuevo); if (link) window.open(link, "_blank"); }
+  if (autoWa){ const link = enlaceCliente(p, nuevo); if (link) window.open(link, "_blank", "noopener"); }
   const antes = p.estado; p.estado = nuevo; pintarTablero();   // se ve al instante
   try { await api({ accion: "cambiarEstado", id, estado: nuevo }); aviso(`${id}: ${nuevo}`); }
   catch (err) { p.estado = antes; pintarTablero(); aviso("⚠️ No se pudo guardar: " + err.message); }
@@ -405,6 +413,8 @@ async function cargarResumen(){
     const maxH = Math.max(1, ...horas.map(h => r.porHora[h] || 0));
     $("barrasHora").innerHTML = horas.map(h => `<div class="barra" style="height:${(r.porHora[h] || 0) / maxH * 100}%;background:var(--gold)" data-t="${h}:00 · ${r.porHora[h] || 0} pedidos"></div>`).join("");
     $("ejesHora").innerHTML = `<span>${horas[0]}:00</span><span>23:00</span>`;
+    const origenes = Object.entries(r.porOrigen || {}).sort((a, b) => b[1] - a[1]);
+    $("topOrigen").innerHTML = origenes.length ? origenes.map(([o, n]) => `<li><span>${esc(o)}</span><b>${n}</b></li>`).join("") : `<li><span>Aún no hay datos</span></li>`;
     $("topProductos").innerHTML = r.top.length ? r.top.map(t => `<li><span>${esc(t.nombre)}</span><b>${t.cant}</b></li>`).join("") : `<li><span>Aún no hay ventas</span></li>`;
   } catch (err) { $("kpis").innerHTML = `<div class="kpi"><small>Error</small><b style="font-size:1rem">${esc(err.message)}</b></div>`; }
 }
