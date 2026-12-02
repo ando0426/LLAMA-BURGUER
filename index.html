@@ -2,38 +2,138 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLAMA° Burger — Hamburguesas gourmet a la parrilla</title>
-<meta name="description" content="Cocina oculta de hamburguesas gourmet a la parrilla en el Valle de Aburrá. Pide a domicilio por WhatsApp: Especial de la Casa y Doble Carne desde $20.000.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLAMA° Burger · Hamburguesas a la parrilla a domicilio en Itagüí</title>
+<meta name="description" content="Hamburguesas gourmet armadas al momento y selladas a la parrilla. Todas a $20.000. Domicilios en Itagüí y alrededores: calcula el costo y pide por WhatsApp en un minuto.">
+<link rel="canonical" href="https://ando0426.github.io/LLAMA-BURGUER/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#130f0c">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Seguridad: solo se permite cargar código y datos de estos sitios -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org https://*.basemaps.cartocdn.com; connect-src https://script.google.com https://script.googleusercontent.com https://router.project-osrm.org; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook).
-     ⚠️ Si publicas en otro dominio, cambia la URL de og:url y og:image -->
+     ⚠️ Si publicas en otro dominio, cambia estas URL y la de canonical -->
 <meta property="og:type" content="restaurant">
-<meta property="og:title" content="LLAMA° Burger · Hamburguesas a la parrilla a domicilio">
-<meta property="og:description" content="Capa por capa, directo a la llama. Arma tu pedido y envíalo por WhatsApp.">
+<meta property="og:site_name" content="LLAMA° Burger">
+<meta property="og:title" content="LLAMA° Burger · Capa por capa, directo a la llama">
+<meta property="og:description" content="Hamburguesas gourmet a la parrilla, todas a $20.000. Domicilios en Itagüí y alrededores. Arma tu pedido y envíalo por WhatsApp.">
 <meta property="og:url" content="https://ando0426.github.io/LLAMA-BURGUER/">
 <meta property="og:image" content="https://ando0426.github.io/LLAMA-BURGUER/img/og-llama-burger.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LLAMA° Burger: hamburguesa a la parrilla desarmada capa por capa">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLAMA° Burger · Hamburguesas a la parrilla a domicilio">
+<meta name="twitter:description" content="Todas a $20.000. Domicilios en Itagüí y alrededores. Pide por WhatsApp.">
+<meta name="twitter:image" content="https://ando0426.github.io/LLAMA-BURGUER/img/og-llama-burger.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "name": "LLAMA° Burger",
-  "servesCuisine": "Hamburguesas",
+  "description": "Cocina de domicilios de hamburguesas gourmet a la parrilla, armadas al momento del pedido.",
+  "servesCuisine": ["Hamburguesas", "Comida a la parrilla"],
   "priceRange": "$$",
   "url": "https://ando0426.github.io/LLAMA-BURGUER/",
   "image": "https://ando0426.github.io/LLAMA-BURGUER/img/og-llama-burger.jpg",
   "telephone": "+57 320 668 8840",
-  "areaServed": "Valle de Aburrá, Antioquia",
-  "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"},
+  "sameAs": ["https://www.instagram.com/llamaburger.med/"],
+  "acceptsReservations": false,
+  "paymentAccepted": "Nequi, Daviplata, Transferencia Bancolombia, Efectivo",
+  "currenciesAccepted": "COP",
+  "areaServed": [{"@type": "City", "name": "Itagüí"}, {"@type": "City", "name": "Sabaneta"}, {"@type": "City", "name": "Envigado"}, {"@type": "City", "name": "La Estrella"}, {"@type": "City", "name": "Medellín"}],
+  "address": {"@type": "PostalAddress", "addressLocality": "Itagüí", "addressRegion": "Antioquia", "addressCountry": "CO"},
   "openingHours": ["Tu-Th 17:00-22:00", "Fr-Sa 17:00-23:30", "Su 13:00-21:00"],
-  "hasMenu": {"@type": "Menu", "hasMenuSection": {"@type": "MenuSection", "name": "Hamburguesas", "hasMenuItem": [
-    {"@type": "MenuItem", "name": "Especial de la Casa", "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "COP"}},
-    {"@type": "MenuItem", "name": "Doble Carne", "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "COP"}}
-  ]}}
+  "hasMenu": {"@type": "Menu", "hasMenuSection": [
+    {"@type": "MenuSection", "name": "Hamburguesas", "hasMenuItem": [
+      {"@type": "MenuItem", "name": "Especial de la Casa", "description": "Pan brioche, pepinillos, cerdo desmechado en BBQ, queso, carne a la parrilla, papas crispy y salsa rosada.", "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "COP"}},
+      {"@type": "MenuItem", "name": "Doble Carne", "description": "Pan artesanal, pollo empanado, aros de cebolla BBQ, mozzarella, tocino, doble carne, ripio de papa y salsa rosada ahumada.", "offers": {"@type": "Offer", "price": "20000", "priceCurrency": "COP"}}
+    ]},
+    {"@type": "MenuSection", "name": "Acompañantes", "hasMenuItem": [
+      {"@type": "MenuItem", "name": "Papas a la francesa", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "COP"}},
+      {"@type": "MenuItem", "name": "Papas con tocino y queso", "offers": {"@type": "Offer", "price": "12000", "priceCurrency": "COP"}},
+      {"@type": "MenuItem", "name": "Gaseosa 400 ml", "offers": {"@type": "Offer", "price": "3500", "priceCurrency": "COP"}},
+      {"@type": "MenuItem", "name": "Limonada natural", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "COP"}},
+      {"@type": "MenuItem", "name": "Brownie con arequipe", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "COP"}}
+    ]}
+  ]}
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Hasta dónde llevan domicilios?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hasta 10 km por calles desde nuestra cocina en Itagüí. Como referencia, eso suele cubrir Itagüí, Sabaneta, La Estrella, Envigado y parte del sur de Medellín. Toca Calcular mi domicilio y te decimos al instante si llegamos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto cuesta el domicilio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "$2.000 por kilómetro recorrido, con un mínimo de $4.000. Ves el valor exacto en tu pedido antes de enviarlo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo puedo pagar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aceptamos Nequi, Daviplata, transferencia Bancolombia y efectivo. Si pagas en efectivo, cuéntanos con cuánto pagas para llevarte el cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto se demora mi pedido?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Armamos cada hamburguesa al momento: unos 20 minutos en cocina más el trayecto. Al marcar tu ubicación te mostramos el tiempo estimado de llegada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo quitar ingredientes o pedir la salsa aparte?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Al agregar tu hamburguesa escribe lo que necesites en «¿Algo que debamos saber?», por ejemplo «sin pepinillos» o «salsa aparte»."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo programar el pedido para más tarde?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. En «¿Cuándo lo quieres?» elige la hora. También puedes dejarlo programado cuando estamos cerrados y lo preparamos apenas abramos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Tienen local para comer o recoger?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Somos una cocina de domicilios: por ahora solo entregamos a domicilio, así cada hamburguesa sale de la parrilla directo a tu puerta."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Hay pedido mínimo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí, $20.000, es decir, una hamburguesa."
+   }
+  }
+ ]
 }
 </script>
 
@@ -41,665 +141,9 @@
      y una humanista para texto e interfaz (Work Sans). Dos familias, roles claros. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<style>
-/* ============================================================
-   TOKENS — paleta y escalas
-   ============================================================ */
-:root{
-  --bg:#130f0c;            /* negro cálido, carbón */
-  --bg-alt:#1c1611;        /* panel ligeramente más claro */
-  --bg-alt-2:#221a14;
-  --ember:#ff5a1f;         /* acento fuego primario */
-  --ember-dim:#c8471a;
-  --gold:#e8a33d;          /* acento dorado (queso/pan) */
-  --gold-dim:#b57a26;
-  --pickle:#8ea339;        /* verde, uso puntual solo en pepinillos */
-  --cream:#f4ead9;         /* texto principal sobre oscuro */
-  --smoke:#a89a89;         /* texto secundario */
-  --smoke-dim:#6d6255;
-  --line:rgba(244,234,217,.12);
-  --line-strong:rgba(244,234,217,.22);
-  --shadow-hard:6px 6px 0 rgba(0,0,0,.35);
-
-  --display:'Bebas Neue', 'Arial Narrow', sans-serif;
-  --body:'Work Sans', -apple-system, 'Segoe UI', sans-serif;
-  --mono:'Courier New', ui-monospace, monospace;
-
-  --container:1120px;
-}
-
-*,*::before,*::after{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--cream);
-  font-family:var(--body);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  /* leve textura de grano para que el negro no sea plano */
-  background-image:
-    radial-gradient(1200px 600px at 15% -10%, rgba(255,90,31,.08), transparent 60%),
-    radial-gradient(900px 500px at 100% 10%, rgba(232,163,61,.06), transparent 55%);
-  background-attachment:fixed;
-  overflow-x:hidden;
-}
-img,svg{display:block;max-width:100%;}
-a{color:inherit;}
-h1,h2,h3,p,ul{margin:0;}
-ul{padding:0;list-style:none;}
-button{font-family:inherit;cursor:pointer;}
-.wrap{max-width:var(--container);margin:0 auto;padding:0 24px;}
-
-*:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
-
-.section-label{
-  font-family:var(--body);
-  font-weight:600;
-  font-size:.82rem;
-  letter-spacing:.02em;
-  color:var(--ember);
-}
-
-.section-title{
-  font-family:var(--display);
-  font-size:clamp(2.1rem,5vw,3.4rem);
-  line-height:1;
-  letter-spacing:.01em;
-  color:var(--cream);
-}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:14px 26px;
-  border-radius:6px;
-  border:2px solid transparent;
-  font-family:var(--body);
-  font-weight:600;
-  font-size:.95rem;
-  text-decoration:none;
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.btn:active{transform:translateY(2px);}
-.btn-fire{
-  background:var(--ember);
-  color:#160f0a;
-  box-shadow:var(--shadow-hard);
-}
-.btn-fire:hover{box-shadow:8px 8px 0 rgba(0,0,0,.35);transform:translate(-2px,-2px);}
-.btn-ghost{
-  background:transparent;
-  border-color:var(--line-strong);
-  color:var(--cream);
-}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
-.btn-small{padding:10px 16px;font-size:.82rem;border-radius:5px;}
-
-/* ============================================================
-   HEADER
-   ============================================================ */
-.site-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(19,15,12,.86);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-.site-header .wrap{
-  display:flex;align-items:center;justify-content:space-between;
-  height:72px;
-}
-.brand{
-  display:flex;align-items:baseline;gap:4px;
-  font-family:var(--display);
-  font-size:1.6rem;
-  letter-spacing:.02em;
-  text-decoration:none;
-  color:var(--cream);
-}
-.brand .deg{color:var(--ember);}
-.main-nav ul{display:flex;gap:32px;align-items:center;}
-.main-nav a{
-  font-size:.9rem;font-weight:500;color:var(--smoke);
-  text-decoration:none;transition:color .15s ease;
-}
-.main-nav a:hover{color:var(--cream);}
-.header-cta{display:flex;align-items:center;gap:18px;}
-.nav-toggle{
-  display:none;
-  background:none;border:1px solid var(--line-strong);border-radius:5px;
-  width:42px;height:42px;color:var(--cream);
-  align-items:center;justify-content:center;
-}
-.nav-toggle svg{width:20px;height:20px;}
-
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero{
-  position:relative;
-  padding:96px 0 84px;
-  overflow:hidden;
-}
-.hero .wrap{
-  display:grid;
-  grid-template-columns:1.15fr .85fr;
-  gap:48px;
-  align-items:center;
-}
-.hero-kicker{
-  font-family:var(--body);font-weight:600;font-size:.85rem;
-  color:var(--ember);margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
-}
-.hero-kicker::before{content:'';width:22px;height:2px;background:var(--ember);display:inline-block;}
-.hero h1{
-  font-family:var(--display);
-  font-weight:400;
-  font-size:clamp(3rem,7.2vw,5.6rem);
-  line-height:.94;
-  letter-spacing:.005em;
-  color:var(--cream);
-}
-.hero h1 span{color:var(--ember);}
-.hero p.lede{
-  margin-top:22px;
-  max-width:46ch;
-  color:var(--smoke);
-  font-size:1.05rem;
-}
-.hero-actions{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;}
-.hero-stats{
-  margin-top:46px;
-  display:flex;gap:36px;
-  border-top:1px solid var(--line);
-  padding-top:22px;
-}
-.hero-stats div b{
-  display:block;font-family:var(--display);font-size:1.9rem;color:var(--gold);
-}
-.hero-stats div span{font-size:.8rem;color:var(--smoke-dim);}
-
-/* mini quemador visual: brasas ambientales, sutiles, no intrusivas */
-.hero-visual{position:relative;height:420px;}
-.ember-field{position:absolute;inset:0;}
-.ember-dot{
-  position:absolute;bottom:0;
-  width:6px;height:6px;border-radius:50%;
-  background:var(--ember);
-  box-shadow:0 0 12px 3px rgba(255,90,31,.55);
-  animation:rise 6s ease-in infinite;
-  opacity:0;
-}
-@keyframes rise{
-  0%{opacity:0;transform:translateY(0) scale(.6);}
-  15%{opacity:.9;}
-  90%{opacity:.15;}
-  100%{opacity:0;transform:translateY(-360px) scale(1.1);}
-}
-.hero-mini-burger{
-  position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  width:240px;
-}
-.hero-mini-burger .layer{border-radius:10px;}
-
-/* ============================================================
-   ANATOMÍA
-   ============================================================ */
-.anatomy{padding:108px 0;border-top:1px solid var(--line);}
-.anatomy-head{
-  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
-  flex-wrap:wrap;margin-bottom:44px;
-}
-.anatomy-head p{color:var(--smoke);max-width:48ch;margin-top:14px;}
-
-.tabs{
-  display:inline-flex;gap:4px;
-  background:var(--bg-alt);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:4px;
-}
-.tab-btn{
-  background:none;border:none;color:var(--smoke);
-  font-family:var(--body);font-weight:600;font-size:.86rem;
-  padding:11px 18px;border-radius:6px;
-  transition:background .15s ease,color .15s ease;
-}
-.tab-btn.active{background:var(--ember);color:#160f0a;}
-.tab-btn:not(.active):hover{color:var(--cream);}
-
-.anatomy-body{
-  display:grid;
-  grid-template-columns:1fr 1.1fr;
-  gap:56px;
-  align-items:start;
-}
-.anatomy-info .price-tag{
-  font-family:var(--display);
-  font-size:3.6rem;
-  color:var(--gold);
-  line-height:1;
-}
-.anatomy-info .price-tag sup{font-size:1.1rem;font-family:var(--body);color:var(--smoke);}
-.anatomy-info h3{
-  font-family:var(--display);font-size:1.9rem;margin-top:6px;color:var(--cream);
-}
-.anatomy-info p.tagline{color:var(--smoke);margin-top:12px;max-width:40ch;}
-.anatomy-info .controls{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
-
-.legend{margin-top:36px;display:grid;gap:8px;}
-.legend-item{
-  display:flex;align-items:center;gap:12px;
-  padding:9px 10px;border-radius:6px;
-  border:1px solid transparent;
-  transition:background .15s ease, border-color .15s ease;
-  cursor:default;
-}
-.legend-item.active{background:var(--bg-alt);border-color:var(--line-strong);}
-.legend-num{
-  flex:none;width:24px;height:24px;border-radius:50%;
-  background:var(--bg-alt-2);border:1px solid var(--line-strong);
-  color:var(--gold);font-family:var(--body);font-weight:700;font-size:.74rem;
-  display:flex;align-items:center;justify-content:center;
-}
-.legend-item.active .legend-num{background:var(--ember);color:#160f0a;border-color:var(--ember);}
-.legend-name{font-size:.9rem;color:var(--smoke);}
-.legend-item.active .legend-name{color:var(--cream);}
-
-.anatomy-visual{
-  position:relative;
-  display:flex;flex-direction:column;align-items:center;
-  padding:20px 60px;
-}
-.burger-stack{
-  display:flex;flex-direction:column;align-items:center;
-  width:min(300px,70vw);
-}
-.burger-stack .layer{
-  position:relative;
-  width:100%;
-  margin-top:-16px;
-  transition:margin-top .5s cubic-bezier(.2,.8,.2,1), transform .5s ease, filter .3s ease;
-}
-.burger-stack .layer:first-child{margin-top:0;}
-.burger-stack .layer{z-index:calc(40 - var(--i,0));}
-.burger-stack.exploded .layer{margin-top:24px;}
-.burger-stack .layer.is-active{filter:brightness(1.18) drop-shadow(0 0 10px rgba(255,90,31,.45));transform:scale(1.035);}
-
-/* --- ilustraciones de ingredientes (SVG con volumen, textura y brillo) ---
-   Cada .layer recibe su dibujo desde ING.svg(); la altura sale de la
-   proporción del dibujo, así escala bien en móvil y en el hero. */
-.layer > svg.ing{display:block;width:100%;height:auto;overflow:visible;}
-
-/* Etiquetas numeradas sobre cada capa */
-.badge{
-  position:absolute;top:50%;transform:translateY(-50%);
-  display:flex;align-items:center;gap:8px;
-  opacity:0;pointer-events:none;
-  transition:opacity .4s ease;
-  transition-delay:calc(var(--i,0) * 55ms);
-  z-index:2;
-}
-.burger-stack.exploded .badge{opacity:1;pointer-events:auto;}
-.badge-right{left:100%;margin-left:16px;}
-.badge-left{right:100%;margin-right:16px;flex-direction:row-reverse;}
-.badge::before{
-  content:'';position:absolute;top:50%;width:16px;height:2px;background:var(--gold-dim);
-}
-.badge-right::before{left:-16px;}
-.badge-left::before{right:-16px;}
-.badge .num{
-  flex:none;width:24px;height:24px;border-radius:50%;
-  background:var(--ember);color:#160f0a;
-  font-family:var(--body);font-weight:700;font-size:.72rem;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 0 4px rgba(255,90,31,.18);
-  position:relative;
-}
-.badge .num::after{
-  content:'';position:absolute;inset:-4px;border-radius:50%;
-  border:1px solid var(--ember);opacity:.6;
-  animation:pulse-ring 2.4s ease-out infinite;
-}
-@keyframes pulse-ring{
-  0%{transform:scale(.9);opacity:.6;}
-  100%{transform:scale(1.9);opacity:0;}
-}
-.badge .lbl{
-  font-size:.76rem;color:var(--cream);white-space:nowrap;
-  background:rgba(19,15,12,.9);border:1px solid var(--line-strong);
-  padding:4px 9px;border-radius:5px;
-}
-
-.explode-toggle{
-  margin-top:34px;
-}
-
-/* ============================================================
-   MENÚ
-   ============================================================ */
-.menu{padding:108px 0;border-top:1px solid var(--line);background:var(--bg-alt);}
-.menu-head{max-width:56ch;margin-bottom:52px;}
-.menu-head p{margin-top:14px;color:var(--smoke);}
-.menu-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:32px;
-}
-.ticket{
-  position:relative;
-  background:var(--bg);
-  border:1px solid var(--line-strong);
-  border-radius:4px;
-  padding:34px 30px 30px;
-  box-shadow:var(--shadow-hard);
-}
-/* perforación estilo boleta */
-.ticket::before,.ticket::after{
-  content:'';position:absolute;left:0;right:0;height:14px;
-  background-image:radial-gradient(circle,var(--bg-alt) 6px,transparent 6.5px);
-  background-size:22px 14px;background-repeat:repeat-x;
-}
-.ticket::before{top:-7px;}
-.ticket::after{bottom:-7px;background-image:radial-gradient(circle,var(--bg-alt) 6px,transparent 6.5px);}
-.ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
-.ticket-top h3{font-family:var(--display);font-size:1.9rem;color:var(--cream);line-height:1.05;}
-.ticket-price{
-  font-family:var(--mono);font-weight:700;font-size:1.5rem;color:var(--gold);
-  border:1px dashed var(--gold-dim);padding:6px 10px;border-radius:4px;white-space:nowrap;
-}
-.ticket p.desc{margin-top:14px;color:var(--smoke);font-size:.92rem;}
-.ticket-list{margin-top:20px;border-top:1px dashed var(--line-strong);padding-top:16px;display:grid;gap:7px;}
-.ticket-list li{
-  display:flex;gap:10px;align-items:baseline;
-  font-size:.85rem;color:var(--smoke);
-}
-.ticket-list li b{color:var(--gold-dim);font-family:var(--mono);font-size:.78rem;}
-.ticket-actions{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;}
-
-/* ============================================================
-   NOSOTROS
-   ============================================================ */
-.about{padding:108px 0;border-top:1px solid var(--line);}
-.about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;}
-.about-text p{color:var(--smoke);margin-top:18px;max-width:52ch;}
-.about-text .signature{
-  margin-top:28px;font-family:var(--display);font-size:1.3rem;color:var(--gold);
-}
-.about-panel{
-  background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;padding:32px;
-}
-.about-panel h3{font-family:var(--display);font-size:1.4rem;color:var(--cream);margin-bottom:18px;}
-.hours-list{display:grid;gap:10px;margin-bottom:28px;}
-.hours-list li{
-  display:flex;justify-content:space-between;font-size:.9rem;
-  padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--smoke);
-}
-.hours-list li span:last-child{color:var(--cream);font-weight:500;}
-.social-row{display:flex;gap:12px;}
-.social-row a{
-  width:42px;height:42px;border-radius:50%;
-  border:1px solid var(--line-strong);
-  display:flex;align-items:center;justify-content:center;
-  transition:border-color .15s ease, transform .15s ease;
-}
-.social-row a:hover{border-color:var(--ember);transform:translateY(-2px);}
-.social-row svg{width:18px;height:18px;fill:var(--cream);}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer{border-top:1px solid var(--line);padding:44px 0;}
-footer .wrap{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
-}
-footer .brand{font-size:1.2rem;}
-footer p{color:var(--smoke-dim);font-size:.82rem;}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-/* ============================================================
-   MENÚ ANIMADO CON SCROLL (v5)
-   Cada hamburguesa se arma capa por capa al bajar, se enciende
-   el fuego y aparece su información. Botón ▶ para verlo solo.
-   ============================================================ */
-.menu{padding:108px 0 0;}
-.menu-scroll .plato{position:relative;height:360vh;}
-.menu-scroll .escena{
-  position:sticky;top:0;height:100vh;overflow:hidden;
-  display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;
-  max-width:var(--container);margin:0 auto;padding:96px 24px 40px;
-}
-.menu-scroll .escena::before{
-  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse 55% 50% at 66% 60%,rgba(255,90,31,.10),transparent 70%);
-}
-.menu-scroll .texto{position:relative;z-index:3;opacity:0;transform:translateY(30px);will-change:transform,opacity;}
-.menu-scroll .contador-plato{font-family:var(--mono);font-weight:700;font-size:.8rem;color:var(--gold);letter-spacing:.12em;margin-bottom:10px;}
-.menu-scroll .texto h3{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,7vw,6rem);line-height:.92;color:var(--cream);letter-spacing:.01em;}
-.menu-scroll .texto .desc{color:var(--smoke);max-width:40ch;margin-top:14px;}
-.menu-scroll .precio{font-family:var(--mono);font-weight:700;font-size:2rem;color:var(--gold);margin:16px 0 12px;}
-.menu-scroll .ticket-list{margin-bottom:20px;}
-.menu-scroll .acciones{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
-.menu-scroll .cant{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:4px;}
-.menu-scroll .cant button{background:none;border:0;color:var(--cream);width:36px;height:42px;font-size:1.1rem;}
-.menu-scroll .cant span{min-width:22px;text-align:center;font-weight:600;}
-
-.menu-scroll .visual{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;}
-.menu-scroll .conjunto{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity;}
-.menu-scroll .pila{
-  position:relative;z-index:2;
-  display:flex;flex-direction:column;align-items:center;
-  width:min(360px,64vw);
-}
-.menu-scroll .pila .layer{position:relative;width:100%;margin-top:-16px;will-change:transform,opacity;}
-.menu-scroll .pila .layer:first-child{margin-top:0;}
-.menu-scroll .plato-base{
-  position:relative;z-index:1;width:min(460px,80vw);height:46px;margin-top:-22px;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 35%,#3a332d,#171310 70%);
-  box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 -6px 12px rgba(0,0,0,.5);
-}
-.menu-scroll .fuego{position:absolute;left:-10%;top:-5%;width:120%;height:100%;z-index:1;pointer-events:none;}
-.menu-scroll .flecha{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);color:var(--smoke);animation:lb-bote 1.8s infinite;z-index:3;}
-@keyframes lb-bote{50%{transform:translate(-50%,6px);}}
-
-.menu-play{
-  position:fixed;right:22px;bottom:22px;z-index:60;
-  display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 16px;
-  background:var(--ember);color:#160f0a;border:0;border-radius:4px;
-  font-family:var(--body);font-weight:700;font-size:.86rem;letter-spacing:.04em;
-  box-shadow:var(--shadow-hard);
-  opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s;
-}
-.menu-play.visible{opacity:1;transform:none;pointer-events:auto;}
-.menu-play.on{background:var(--cream);}
-.menu-play svg{width:16px;height:16px;}
-.menu-barra{position:fixed;left:0;bottom:0;height:3px;width:0;background:var(--ember);z-index:60;transition:opacity .3s;}
-
-@media (max-width:860px){
-  .menu-scroll .escena{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding:84px 20px 24px;align-items:start;}
-  .menu-scroll .visual{order:1;height:40vh;align-items:flex-end;}
-  .menu-scroll .texto{order:2;text-align:center;}
-  .menu-scroll .texto .desc{margin-left:auto;margin-right:auto;font-size:.92rem;}
-  .menu-scroll .texto h3{font-size:3.2rem;}
-  .menu-scroll .precio{margin:8px 0;}
-  .menu-scroll .ticket-list{display:none;}
-  .menu-scroll .acciones{justify-content:center;}
-  .menu-scroll .pila{width:min(250px,60vw);}
-  .menu-scroll .plato-base{width:min(330px,78vw);height:34px;}
-  .menu-play{right:14px;bottom:auto;top:50vh;width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;}
-  .menu-play span{display:none;}
-}
-
-/* ============================================================
-   PEDIDOS (v6): carrito, personalización, domicilios, horario
-   ============================================================ */
-.estado-local{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--smoke);
-  border:1px solid var(--line-strong);border-radius:20px;padding:6px 12px;white-space:nowrap;}
-.estado-local i{width:8px;height:8px;border-radius:50%;background:var(--smoke-dim);}
-.estado-local.abierto i{background:#5ccf6b;box-shadow:0 0 0 4px rgba(92,207,107,.18);}
-.estado-local.abierto b{color:var(--cream);}
-.btn-carrito{position:relative;display:flex;align-items:center;gap:8px;background:var(--ember);color:#160f0a;border:0;
-  border-radius:5px;padding:10px 14px;font-weight:700;font-size:.82rem;}
-.btn-carrito svg{width:18px;height:18px;}
-.btn-carrito .num{background:#160f0a;color:var(--cream);border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center;font-size:.72rem;padding:0 5px;}
-.btn-carrito.salta{animation:lb-salta .45s;}
-@keyframes lb-salta{40%{transform:scale(1.15);}}
-
-/* Ventanas (personalizar y carrito) */
-.capa-oscura{position:fixed;inset:0;background:rgba(8,6,5,.72);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;}
-.capa-oscura.ver{opacity:1;pointer-events:auto;}
-.modal{position:fixed;z-index:95;left:50%;top:50%;width:min(480px,94vw);max-height:90vh;overflow:auto;
-  transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.25s;
-  background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);}
-.modal.ver{opacity:1;transform:translate(-50%,-50%);pointer-events:auto;}
-.modal-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 22px 10px;}
-.modal-cab h3{font-family:var(--display);font-weight:400;font-size:2.2rem;line-height:1;color:var(--cream);}
-.modal-cab p{color:var(--smoke);font-size:.88rem;margin-top:6px;}
-.cerrar{background:none;border:1px solid var(--line-strong);color:var(--cream);width:36px;height:36px;border-radius:50%;font-size:1.2rem;flex:none;}
-.modal-cuerpo{padding:6px 22px 18px;}
-.grupo{margin-top:18px;}
-.grupo h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:700;}
-.opcion{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:6px;margin-bottom:8px;cursor:pointer;transition:border-color .2s,background .2s;}
-.opcion:hover{border-color:var(--smoke-dim);}
-.opcion input{accent-color:var(--ember);width:18px;height:18px;flex:none;}
-.opcion .txt{flex:1;font-size:.92rem;color:var(--cream);}
-.opcion .txt small{display:block;color:var(--smoke);font-size:.78rem;}
-.opcion .val{font-family:var(--mono);font-weight:700;color:var(--gold);font-size:.9rem;white-space:nowrap;}
-.opcion:has(input:checked){border-color:var(--ember);background:rgba(255,90,31,.08);}
-.etiqueta-top{font-size:.64rem;font-weight:700;background:var(--gold);color:#160f0a;border-radius:3px;padding:2px 6px;margin-left:6px;vertical-align:middle;}
-.campo{display:block;width:100%;background:var(--bg-alt);border:1px solid var(--line-strong);color:var(--cream);
-  border-radius:6px;padding:12px 14px;font:inherit;font-size:.92rem;}
-.campo:focus{outline:2px solid var(--ember);outline-offset:1px;border-color:transparent;}
-textarea.campo{resize:vertical;min-height:64px;}
-.modal-pie{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;padding:16px 22px;background:var(--bg);border-top:1px solid var(--line);}
-.modal-pie .btn{flex:1;justify-content:center;}
-.cant-m{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:5px;}
-.cant-m button{background:none;border:0;color:var(--cream);width:38px;height:44px;font-size:1.1rem;}
-.cant-m span{min-width:24px;text-align:center;font-weight:700;}
-
-/* Panel del carrito */
-.carrito{position:fixed;z-index:95;top:0;right:0;height:100%;width:min(440px,100vw);background:var(--bg);
-  border-left:1px solid var(--line-strong);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
-  display:flex;flex-direction:column;}
-.carrito.ver{transform:none;}
-.carrito-lista{flex:1;overflow:auto;padding:0 22px 10px;}
-.item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);}
-.item .info{flex:1;}
-.item .info b{color:var(--cream);font-weight:600;}
-.item .info small{display:block;color:var(--smoke);font-size:.8rem;margin-top:3px;}
-.item .der{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
-.item .precio-i{font-family:var(--mono);font-weight:700;color:var(--gold);}
-.item .cant-m button{width:30px;height:30px;}
-.vacio{text-align:center;color:var(--smoke);padding:50px 10px;}
-.vacio b{display:block;font-family:var(--display);font-size:2rem;color:var(--cream);font-weight:400;margin-bottom:6px;}
-.form-pedido{display:grid;gap:10px;}
-.form-pedido label{font-size:.78rem;color:var(--smoke);margin-bottom:-4px;}
-.fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.resumen{padding:14px 22px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:.9rem;color:var(--smoke);}
-.resumen div{display:flex;justify-content:space-between;}
-.resumen .total{color:var(--cream);font-weight:700;font-size:1.05rem;}
-.resumen .total span:last-child{font-family:var(--mono);color:var(--gold);font-size:1.2rem;}
-.aviso{font-size:.8rem;color:var(--gold);background:rgba(232,163,61,.08);border:1px solid rgba(232,163,61,.3);border-radius:6px;padding:10px 12px;}
-.error-form{color:#ff8a65;font-size:.82rem;min-height:1em;}
-
-/* Acompañantes */
-.extras{max-width:var(--container);margin:0 auto;padding:30px 24px 100px;}
-.extras h3{font-family:var(--display);font-weight:400;font-size:2.2rem;color:var(--cream);margin-bottom:18px;}
-.extras-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
-.extra{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line-strong);border-radius:6px;padding:16px;}
-.extra b{color:var(--cream);font-weight:600;display:block;}
-.extra small{color:var(--smoke);font-size:.8rem;}
-.extra .val{font-family:var(--mono);color:var(--gold);font-weight:700;display:block;margin-top:4px;}
-.extra button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--ember);color:#160f0a;font-size:1.3rem;font-weight:700;}
-
-/* Domicilios */
-.domicilios{padding:96px 0;border-top:1px solid var(--line);}
-.domicilios .wrap > p{color:var(--smoke);max-width:60ch;margin-top:12px;}
-.datos-dom{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px;}
-.datos-dom span{border:1px solid var(--line-strong);border-radius:20px;padding:8px 14px;font-size:.84rem;color:var(--cream);}
-.datos-dom span b{color:var(--gold);}
-.zonas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
-.zona{display:flex;justify-content:space-between;gap:10px;background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
-.zona b{color:var(--cream);font-weight:600;}
-.zona small{display:block;color:var(--smoke);font-size:.78rem;}
-.zona .val{font-family:var(--mono);color:var(--gold);font-weight:700;}
-.ubic{border:1px solid var(--line-strong);border-radius:8px;padding:12px;display:grid;gap:10px;background:var(--bg-alt);}
-.ubic-botones{display:flex;gap:8px;flex-wrap:wrap;}
-.ubic-botones .btn{flex:1;justify-content:center;white-space:nowrap;}
-.ubic-res{font-size:.86rem;color:var(--smoke);line-height:1.45;}
-.ubic-res b{color:var(--cream);}
-.ubic-res .ok{color:#5ccf6b;font-weight:600;}
-.ubic-res .mal{color:#ff8a65;font-weight:600;}
-.mapa{height:230px;border-radius:6px;overflow:hidden;display:none;border:1px solid var(--line);}
-.mapa.ver{display:block;}
-.mapa .leaflet-control-attribution{font-size:9px;}
-.mapa .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.6);}
-.mapa .leaflet-container{background:#1c1611;}
-.pin-cocina{width:22px;height:22px;border-radius:50%;border:5px solid var(--ember);background:#130f0c;box-shadow:0 0 0 4px rgba(255,90,31,.25);}
-.pin-cliente{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--cream);border:3px solid var(--ember);box-shadow:0 4px 10px rgba(0,0,0,.5);}
-.tarifas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px;}
-.tarifa{background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
-.tarifa b{display:block;color:var(--cream);font-size:1.05rem;}
-.tarifa span{font-family:var(--mono);color:var(--gold);font-weight:700;}
-.calc-dom{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
-.calc-dom .ubic-res{max-width:520px;}
-.nota-zona{margin-top:18px;color:var(--smoke);font-size:.9rem;}
-.nota-zona a{color:var(--ember);}
-
-/* Barra fija en celular */
-.barra-movil{display:none;}
-@media (max-width:720px){
-  .barra-movil{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;
-    justify-content:space-between;align-items:center;background:var(--ember);color:#160f0a;border:0;border-radius:8px;
-    padding:14px 18px;font-weight:700;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.5);}
-  .barra-movil .t{font-family:var(--mono);}
-  .menu-barra{display:none;}
-  .menu-play{top:76px;bottom:auto;right:12px;width:42px;height:42px;}
-  .barra-movil.oculta{transform:translateY(140%);}
-  .barra-movil{transition:transform .3s;}
-  .menu-scroll .escena{padding-bottom:84px;}
-  .menu-scroll .visual{height:36vh;}
-  .header-cta .estado-local{display:none;}
-  .btn-carrito .txt{display:none;}
-  .fila2{grid-template-columns:1fr;}
-  .modal{top:auto;bottom:0;left:0;width:100%;max-height:92vh;border-radius:14px 14px 0 0;transform:translateY(100%);}
-  .modal.ver{transform:none;}
-  footer{padding-bottom:90px;}
-}
-
-@media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr;}
-  .hero-visual{height:300px;order:-1;}
-  .anatomy-body{grid-template-columns:1fr;}
-  .anatomy-visual{padding:20px 10px;}
-  .badge .lbl{display:none;}
-  .badge::before{width:10px;}
-  .badge-right{margin-left:10px;}
-  .badge-left{margin-right:10px;}
-  .menu-grid{grid-template-columns:1fr;}
-  .about .wrap{grid-template-columns:1fr;}
-}
-@media (max-width:720px){
-  .main-nav,.header-cta .btn-ghost{display:none;}
-  .nav-toggle{display:flex;}
-  .site-header.nav-open .main-nav{
-    display:flex;position:absolute;top:72px;left:0;right:0;
-    background:var(--bg);border-bottom:1px solid var(--line);padding:16px 24px;
-  }
-  .site-header.nav-open .main-nav ul{flex-direction:column;align-items:flex-start;gap:18px;}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
-}
-</style>
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
@@ -709,23 +153,24 @@ textarea.campo{resize:vertical;min-height:64px;}
 <header class="site-header" id="siteHeader">
   <div class="wrap">
     <a href="#inicio" class="brand">LLAMA<span class="deg">°</span> BURGER</a>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav" aria-label="Principal">
       <ul>
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#anatomia">Anatomía</a></li>
         <li><a href="#menu">Menú</a></li>
         <li><a href="#domicilios">Domicilios</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
       </ul>
     </nav>
     <div class="header-cta">
-      <span class="estado-local" id="estadoLocal"><i></i><span>…</span></span>
-      <button class="btn-carrito" id="abrirCarrito" aria-label="Ver mi pedido">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="estado-local" id="estadoLocal" role="status"><i aria-hidden="true"></i><span>…</span></span>
+      <button class="btn-carrito" id="abrirCarrito" aria-label="Ver mi pedido" aria-controls="carrito">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="txt">Mi pedido</span><span class="num" id="numCarrito">0</span>
       </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
   </div>
@@ -739,18 +184,18 @@ textarea.campo{resize:vertical;min-height:64px;}
   <section class="hero" id="inicio">
     <div class="wrap">
       <div class="hero-copy">
-        <div class="hero-kicker">GOURMET · A LA PARRILLA · MEDELLÍN</div>
+        <p class="hero-kicker">A DOMICILIO · ITAGÜÍ Y ALREDEDORES</p>
         <h1>Capa por capa,<br>directo a la <span>llama</span>.</h1>
-        <p class="lede">Nada de atajos: pan brioche horneado, carnes a la parrilla y salsas propias, ensambladas en el orden exacto para que cada mordisco tenga las capas completas.</p>
+        <p class="lede">Hamburguesas gourmet armadas al momento: pan brioche, carne sellada a la parrilla y salsas de la casa. <strong>Todas a $20.000</strong> y en tu puerta en unos <strong data-cfg="tiempoTotal">25–45 min</strong>.</p>
         <div class="hero-actions">
-          <a href="#menu" class="btn btn-fire">Pedir ahora</a>
-          <a href="#anatomia" class="btn btn-ghost">Explorar la anatomía</a>
+          <a href="#menu" class="btn btn-fire btn-grande">Pedir ahora <span class="flecha-cta" aria-hidden="true">→</span></a>
+          <a href="#domicilios" class="btn btn-ghost">Calcular mi domicilio</a>
         </div>
-        <div class="hero-stats">
-          <div><b>2</b><span>referencias en la carta</span></div>
-          <div><b>$20K</b><span>precio único COP</span></div>
-          <div><b>100%</b><span>armadas al pedido</span></div>
-        </div>
+        <ul class="hero-stats" aria-label="LLAMA° en cifras">
+          <li><b class="ticket-num">$20.000</b><span>cada hamburguesa</span></li>
+          <li><b class="ticket-num">9 y 11</b><span>capas por referencia</span></li>
+          <li><b class="ticket-num"><span data-cfg="tiempoPreparacion">20</span> min</b><span>en la parrilla</span></li>
+        </ul>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="ember-field" id="emberField"></div>
@@ -766,6 +211,16 @@ textarea.campo{resize:vertical;min-height:64px;}
     </div>
   </section>
 
+  <!-- Franja de confianza: resuelve las dudas que frenan el primer pedido -->
+  <section class="confianza" aria-label="Por qué pedir en LLAMA°">
+    <ul class="wrap">
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0C8 9 10 8 10 5c1 .6 1.6 1.4 2 2.5"/></svg><div><b>Armada al pedido</b><span>Nada precocido ni recalentado</span></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Domicilio sin sorpresas</b><span>Ves el costo antes de pedir</span></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Paga como quieras</b><span data-cfg="pagos">Nequi, Daviplata, transferencia o efectivo</span></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg><div><b>Te confirmamos por WhatsApp</b><span>Te responde una persona del equipo</span></div></li>
+    </ul>
+  </section>
+
   <!-- ============================================================
        ANATOMÍA INTERACTIVA
        ============================================================ -->
@@ -773,7 +228,7 @@ textarea.campo{resize:vertical;min-height:64px;}
     <div class="wrap">
       <div class="anatomy-head">
         <div>
-          <div class="section-label">ANATOMÍA DE LA HAMBURGUESA</div>
+          <p class="section-label">ANATOMÍA DE LA HAMBURGUESA</p>
           <h2 class="section-title">Así se arma, capa por capa</h2>
           <p>Elige una referencia y observa cómo se separa cada ingrediente en el orden real de ensamblaje.</p>
         </div>
@@ -785,7 +240,7 @@ textarea.campo{resize:vertical;min-height:64px;}
 
       <div class="anatomy-body">
         <div class="anatomy-info">
-          <p class="price-tag"><sup>$</sup><span id="infoPrice">20.000</span></p>
+          <p class="price-tag ticket-num"><sup>$</sup><span id="infoPrice">20.000</span></p>
           <h3 id="infoName">Especial de la Casa</h3>
           <p class="tagline" id="infoTagline">Cerdo desmechado bañado en BBQ, sobre carne a la parrilla y papas crispy.</p>
           <div class="controls">
@@ -808,14 +263,14 @@ textarea.campo{resize:vertical;min-height:64px;}
   <section class="menu" id="menu">
     <div class="wrap">
       <div class="menu-head">
-        <div class="section-label">LA CARTA</div>
+        <p class="section-label">LA CARTA</p>
         <h2 class="section-title">Dos referencias, un solo precio</h2>
-        <p>Baja despacio y mira cómo se arma cada una, capa por capa, o toca <b>▶ Ver el menú</b> para que corra sola.</p>
+        <p>Las dos cuestan <b>$20.000</b>. Hazla combo con papas y gaseosa por <b data-cfg="precioCombo">$7.000</b> más. Baja despacio y mira cómo se arma cada una, o toca <b>▶ Ver el menú</b> para que corra sola.</p>
       </div>
     </div>
     <div class="menu-scroll" id="menuScroll"></div>
     <div class="extras">
-      <div class="section-label">ACOMPAÑA TU PEDIDO</div>
+      <p class="section-label">ACOMPAÑA TU PEDIDO</p>
       <h3>Papas, bebidas y algo dulce</h3>
       <div class="extras-grid" id="extrasGrid"></div>
     </div>
@@ -824,9 +279,21 @@ textarea.campo{resize:vertical;min-height:64px;}
   <!-- ============================================================
        DOMICILIOS
        ============================================================ -->
+  <section class="pasos" aria-labelledby="tituloPasos">
+    <div class="wrap">
+      <p class="section-label">CÓMO PEDIR</p>
+      <h2 class="section-title" id="tituloPasos">Pide en 3 pasos, en menos de un minuto</h2>
+      <ol class="pasos-lista">
+        <li><span class="ticket-num">01</span><b>Elige y personaliza</b><p>Escoge tu hamburguesa, hazla combo o agrégale adiciones.</p></li>
+        <li><span class="ticket-num">02</span><b>Marca tu ubicación</b><p>Con un toque calculamos el domicilio y el tiempo de llegada.</p></li>
+        <li><span class="ticket-num">03</span><b>Envía por WhatsApp</b><p>Te llega el pedido listo para enviar y te confirmamos de una.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="domicilios" id="domicilios">
     <div class="wrap">
-      <div class="section-label">DOMICILIOS</div>
+      <p class="section-label">DOMICILIOS</p>
       <h2 class="section-title">¿Llegamos a tu barrio?</h2>
       <p>Somos una cocina de domicilios en Itagüí: armamos tu hamburguesa al momento y sale directo a tu puerta. El domicilio se cobra según la distancia real por calles.</p>
       <div class="datos-dom" id="datosDom"></div>
@@ -835,70 +302,72 @@ textarea.campo{resize:vertical;min-height:64px;}
         <button class="btn btn-fire btn-small" id="calcularAqui">📍 Calcular mi domicilio</button>
         <div class="ubic-res" id="resCalc">Usa la ubicación de tu celular y te decimos cuánto cuesta y cuánto tarda.</div>
       </div>
-      <p class="nota-zona">¿Estás más lejos? <a href="#" id="preguntarZona">Escríbenos por WhatsApp</a> y miramos cómo te llega.</p>
+      <p class="nota-zona">¿Estás más lejos? <a href="#" id="preguntarZona" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y miramos cómo te llega.</p>
     </div>
   </section>
-  <div class="capa-oscura" id="capaOscura"></div>
+  <div class="capa-oscura" id="capaOscura" aria-hidden="true"></div>
 
-  <div class="modal" id="modalPlato" role="dialog" aria-modal="true" aria-labelledby="mpNombre">
+  <div class="modal" id="modalPlato" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="mpNombre" hidden>
     <div class="modal-cab">
       <div><h3 id="mpNombre"></h3><p id="mpDesc"></p></div>
       <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
     </div>
     <div class="modal-cuerpo">
-      <div class="grupo"><h4>¿Cómo la quieres?</h4><div id="mpCombos"></div></div>
-      <div class="grupo"><h4>Adiciones</h4><div id="mpAdiciones"></div></div>
-      <div class="grupo"><h4>¿Algo que debamos saber?</h4>
+      <fieldset class="grupo"><legend>¿Cómo la quieres?</legend><div id="mpCombos"></div></fieldset>
+      <fieldset class="grupo"><legend>Adiciones</legend><div id="mpAdiciones"></div></fieldset>
+      <div class="grupo"><label class="grupo-titulo" for="mpNota">¿Algo que debamos saber?</label>
         <textarea class="campo" id="mpNota" maxlength="140" placeholder="Ej.: sin pepinillos, salsa aparte"></textarea></div>
     </div>
     <div class="modal-pie">
-      <div class="cant-m"><button data-d="-1" aria-label="Menos">−</button><span id="mpCant">1</span><button data-d="1" aria-label="Más">+</button></div>
+      <div class="cant-m"><button data-d="-1" aria-label="Quitar una">−</button><span id="mpCant" aria-live="polite">1</span><button data-d="1" aria-label="Agregar una">+</button></div>
       <button class="btn btn-fire" id="mpAgregar">Agregar</button>
     </div>
   </div>
 
-  <aside class="carrito" id="carrito" aria-label="Mi pedido">
+  <aside class="carrito" id="carrito" tabindex="-1" role="dialog" aria-modal="true" aria-label="Mi pedido" hidden>
     <div class="modal-cab">
-      <div><h3>Mi pedido</h3><p id="carritoEstado"></p></div>
+      <div><h3>Mi pedido</h3><p id="carritoEstado" aria-live="polite"></p></div>
       <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
     </div>
     <div class="carrito-lista">
       <div id="itemsCarrito"></div>
       <form class="form-pedido" id="formPedido" novalidate>
-        <div class="grupo" style="margin-top:20px"><h4>Datos de entrega</h4></div>
+        <p class="grupo-titulo">Datos de entrega</p>
+        <!-- Campo trampa contra robots: las personas no lo ven -->
+        <div class="trampa" aria-hidden="true"><label for="fWeb">No llenes este campo</label><input id="fWeb" name="web" tabindex="-1" autocomplete="off"></div>
         <label for="fNombre">Nombre</label>
-        <input class="campo" id="fNombre" autocomplete="name" required>
+        <input class="campo" id="fNombre" autocomplete="name" maxlength="60" required>
         <label for="fCel">Celular</label>
         <input class="campo" id="fCel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ej.: 300 123 4567" maxlength="14" required>
-        <label>Ubicación de entrega</label>
+        <p class="label-falso" id="lblUbic">Ubicación de entrega</p>
         <div class="ubic">
           <div class="ubic-botones">
             <button type="button" class="btn btn-fire btn-small" id="usarGps">📍 Usar mi ubicación</button>
             <button type="button" class="btn btn-ghost btn-small" id="verMapa">Marcar en el mapa</button>
           </div>
           <div class="mapa" id="mapa"></div>
-          <div class="ubic-res" id="resUbic">Calculamos el domicilio a $2.000 por km desde nuestra cocina.</div>
+          <div class="ubic-res" id="resUbic" aria-live="polite">Calculamos el domicilio a $2.000 por km desde nuestra cocina.</div>
         </div>
         <label for="fZona">Barrio</label>
-        <input class="campo" id="fZona" autocomplete="address-level3" placeholder="Ej.: Santa María, Itagüí" required>
+        <input class="campo" id="fZona" autocomplete="address-level3" maxlength="60" placeholder="Ej.: Santa María, Itagüí" required>
         <label for="fDir">Dirección</label>
-        <input class="campo" id="fDir" autocomplete="street-address" placeholder="Ej.: Calle 50 # 40-20" required>
+        <input class="campo" id="fDir" autocomplete="street-address" maxlength="120" placeholder="Ej.: Calle 50 # 40-20" required>
         <label for="fDetalle">Apto, torre o indicaciones (opcional)</label>
-        <input class="campo" id="fDetalle" placeholder="Ej.: Torre 2, apto 503, portería azul">
+        <input class="campo" id="fDetalle" maxlength="140" placeholder="Ej.: Torre 2, apto 503, portería azul">
         <div class="fila2">
           <div><label for="fPago">Medio de pago</label><select class="campo" id="fPago"></select></div>
-          <div id="cajaCambio"><label for="fCambio">¿Con cuánto pagas?</label><input class="campo" id="fCambio" inputmode="numeric" placeholder="Ej.: 50000"></div>
+          <div id="cajaCambio"><label for="fCambio">¿Con cuánto pagas?</label><input class="campo" id="fCambio" inputmode="numeric" maxlength="9" placeholder="Ej.: 50000"></div>
         </div>
         <label for="fCuando">¿Cuándo lo quieres?</label>
         <select class="campo" id="fCuando"></select>
         <div class="aviso" id="avisoMinimo" hidden></div>
-        <div class="error-form" id="errorForm"></div>
-        <p style="font-size:.74rem;color:var(--smoke-dim);line-height:1.4">Usamos tu nombre, celular y dirección solo para preparar y entregar tu pedido. No los compartimos con nadie.</p>
+        <div class="error-form" id="errorForm" role="alert"></div>
+        <p class="nota-privacidad">Usamos tu nombre, celular y dirección solo para preparar y entregar tu pedido. No los compartimos con nadie.</p>
       </form>
     </div>
-    <div class="resumen" id="resumen"></div>
+    <div class="resumen" id="resumen" aria-live="polite"></div>
     <div class="modal-pie">
-      <button class="btn btn-fire" id="enviarPedido">Enviar pedido por WhatsApp</button>
+      <button class="btn btn-fire" id="enviarPedido"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3 17.6L2 22l4.5-1.2A11 11 0 1 0 20.5 3.5Zm-8.4 16.8a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.1.8.8-3-.2-.3a9.2 9.2 0 1 1 7.4 3.9Zm5-6.9c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1s-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.5.8-1.6a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-2-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 2 3 4.8 4.2a5.6 5.6 0 0 0 3.5.7 3 3 0 0 0 2-1.4 2.4 2.4 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3Z"/></svg> Enviar pedido por WhatsApp</button>
     </div>
   </aside>
 
@@ -907,13 +376,67 @@ textarea.campo{resize:vertical;min-height:64px;}
   <button class="menu-play" id="menuPlay" aria-label="Reproducir el menú"></button>
   <div class="menu-barra" id="menuBarra"></div>
 
+  <!-- Reseñas: se muestran SOLO si agregas reseñas reales en js/config.js (RESENAS) -->
+  <section class="resenas" id="resenas" aria-labelledby="tituloResenas" hidden>
+    <div class="wrap">
+      <p class="section-label">LO QUE DICEN</p>
+      <h2 class="section-title" id="tituloResenas">Clientes que ya la probaron</h2>
+      <div class="resenas-grid" id="resenasGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PREGUNTAS FRECUENTES
+       ============================================================ -->
+  <section class="faq" id="preguntas" aria-labelledby="tituloFaq">
+    <div class="wrap">
+      <p class="section-label">PREGUNTAS FRECUENTES</p>
+      <h2 class="section-title" id="tituloFaq">Antes de pedir</h2>
+      <div class="faq-lista">
+        <details>
+          <summary>¿Hasta dónde llevan domicilios?</summary>
+          <p>Hasta <span data-cfg="coberturaKm">10</span> km por calles desde nuestra cocina en Itagüí. Como referencia, eso suele cubrir Itagüí, Sabaneta, La Estrella, Envigado y parte del sur de Medellín. Toca <a href="#domicilios">Calcular mi domicilio</a> y te decimos al instante si llegamos.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta el domicilio?</summary>
+          <p><span data-cfg="tarifaKm">$2.000</span> por kilómetro recorrido, con un mínimo de <span data-cfg="domicilioMinimo">$4.000</span>. Ves el valor exacto en tu pedido antes de enviarlo.</p>
+        </details>
+        <details>
+          <summary>¿Cómo puedo pagar?</summary>
+          <p>Aceptamos <span data-cfg="pagos">Nequi, Daviplata, transferencia Bancolombia y efectivo</span>. Si pagas en efectivo, cuéntanos con cuánto pagas para llevarte el cambio.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto se demora mi pedido?</summary>
+          <p>Armamos cada hamburguesa al momento: unos <span data-cfg="tiempoPreparacion">20</span> minutos en cocina más el trayecto. Al marcar tu ubicación te mostramos el tiempo estimado de llegada.</p>
+        </details>
+        <details>
+          <summary>¿Puedo quitar ingredientes o pedir la salsa aparte?</summary>
+          <p>Sí. Al agregar tu hamburguesa escribe lo que necesites en «¿Algo que debamos saber?», por ejemplo «sin pepinillos» o «salsa aparte».</p>
+        </details>
+        <details>
+          <summary>¿Puedo programar el pedido para más tarde?</summary>
+          <p>Sí. En «¿Cuándo lo quieres?» elige la hora. También puedes dejarlo programado cuando estamos cerrados y lo preparamos apenas abramos.</p>
+        </details>
+        <details>
+          <summary>¿Tienen local para comer o recoger?</summary>
+          <p>Somos una cocina de domicilios: por ahora solo entregamos a domicilio, así cada hamburguesa sale de la parrilla directo a tu puerta.</p>
+        </details>
+        <details>
+          <summary>¿Hay pedido mínimo?</summary>
+          <p>Sí, <span data-cfg="pedidoMinimo">$20.000</span>, es decir, una hamburguesa.</p>
+        </details>
+      </div>
+      <p class="faq-mas">¿Otra duda? <a href="#" data-wa="Hola LLAMA°, tengo una pregunta:" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
   <!-- ============================================================
        SOBRE NOSOTROS
        ============================================================ -->
   <section class="about" id="nosotros">
     <div class="wrap">
       <div class="about-text">
-        <div class="section-label">NUESTRA PASIÓN</div>
+        <p class="section-label">NUESTRA PASIÓN</p>
         <h2 class="section-title">Empezamos con una parrilla y una idea simple</h2>
         <p>Creemos que una buena hamburguesa se nota en el orden: cada capa cumple un rol y se pone donde debe ir. Por eso armamos las nuestras siguiendo la misma secuencia cada vez, sin saltarnos nada, sin apurar el pan.</p>
         <p>Todo se prepara al momento del pedido, con carnes a la parrilla y salsas que hacemos nosotros mismos.</p>
@@ -928,11 +451,7 @@ textarea.campo{resize:vertical;min-height:64px;}
           <li><span>Lunes</span><span>Cerrado</span></li>
         </ul>
         <h3>Síguenos</h3>
-        <div class="social-row">
-          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3 17.6L2 22l4.5-1.2A11 11 0 1 0 20.5 3.5Zm-8.4 16.8a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.1.8.8-3-.2-.3a9.2 9.2 0 1 1 7.4 3.9Zm5-6.9c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1s-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.5.8-1.6a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-2-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 2 3 4.8 4.2a5.6 5.6 0 0 0 3.5.7 3 3 0 0 0 2-1.4 2.4 2.4 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3Z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c2.7 0 3 0 4 .1 1.1 0 1.8.2 2.4.4a5 5 0 0 1 2.9 2.9c.2.6.4 1.3.4 2.4.1 1 .1 1.3.1 4s0 3-.1 4c0 1.1-.2 1.8-.4 2.4a5 5 0 0 1-2.9 2.9c-.6.2-1.3.4-2.4.4-1 .1-1.3.1-4 .1s-3 0-4-.1c-1.1 0-1.8-.2-2.4-.4a5 5 0 0 1-2.9-2.9c-.2-.6-.4-1.3-.4-2.4-.1-1-.1-1.3-.1-4s0-3 .1-4c0-1.1.2-1.8.4-2.4a5 5 0 0 1 2.9-2.9c.6-.2 1.3-.4 2.4-.4 1-.1 1.3-.1 4-.1Zm0 1.8c-2.6 0-2.9 0-4 .1-.9 0-1.4.2-1.7.3a3 3 0 0 0-1.7 1.7c-.1.3-.3.8-.3 1.7-.1 1.1-.1 1.4-.1 4s0 2.9.1 4c0 .9.2 1.4.3 1.7a3 3 0 0 0 1.7 1.7c.3.1.8.3 1.7.3 1.1.1 1.4.1 4 .1s2.9 0 4-.1c.9 0 1.4-.2 1.7-.3a3 3 0 0 0 1.7-1.7c.1-.3.3-.8.3-1.7.1-1.1.1-1.4.1-4s0-2.9-.1-4c0-.9-.2-1.4-.3-1.7a3 3 0 0 0-1.7-1.7c-.3-.1-.8-.3-1.7-.3-1.1-.1-1.4-.1-4-.1Zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.1 3.1 0 1 0 0 6.3 3.1 3.1 0 0 0 0-6.3Zm5.2-2a1.2 1.2 0 1 1-2.3 0 1.2 1.2 0 0 1 2.3 0Z"/></svg></a>
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.1h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1A21 21 0 0 0 14.3 4c-2.5 0-4.3 1.6-4.3 4.4v2.3H7.3v3.2h2.7V22h3.5Z"/></svg></a>
-        </div>
+        <div class="social-row" id="redes"></div>
       </div>
     </div>
   </section>
@@ -941,1256 +460,25 @@ textarea.campo{resize:vertical;min-height:64px;}
 
 <footer>
   <div class="wrap">
-    <a href="#inicio" class="brand">LLAMA<span class="deg">°</span> BURGER</a>
-    <p id="footerNote">Medellín, Colombia · Pedidos por WhatsApp</p>
+    <div>
+      <a href="#inicio" class="brand">LLAMA<span class="deg">°</span> BURGER</a>
+      <p class="footer-lema">Capa por capa, directo a la llama.</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#domicilios">Domicilios</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#" data-wa="Hola LLAMA°, quiero hacer un pedido" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      </ul>
+    </nav>
+    <p id="footerNote">Cocina de domicilios en Itagüí, Antioquia · Pedidos por WhatsApp</p>
   </div>
 </footer>
 
-<script>
-/* ============================================================
-   ILUSTRACIONES DE INGREDIENTES
-   Cada capa se dibuja como SVG vectorial con volumen (degradados),
-   textura (ruido fractal), brillos y sombras, para un aspecto más
-   realista que las formas planas. Todo queda dentro del HTML: no
-   hay archivos de imagen externos.
-   ============================================================ */
-const ING = (() => {
-  /* Aleatorio con semilla: las formas salen idénticas en cada carga */
-  function rng(seed){
-    return () => {
-      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  const f = v => Math.round(v * 10) / 10;
-  const between = (r, a, b) => a + r() * (b - a);
-  const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
-
-  /* ---------- Definiciones compartidas (degradados y filtros) ---------- */
-  const DEFS = `
-<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs>
-  <!-- grano fino: oscurece levemente con ruido para quitar el aspecto plano -->
-  <filter id="lb-grain" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .45 -.1" result="na"/>
-    <feComposite in="na" in2="SourceGraphic" operator="in" result="nm"/>
-    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="nm"/></feMerge>
-  </filter>
-  <!-- bordes orgánicos (carne desmechada, hilos) -->
-  <filter id="lb-rough" x="-5%" y="-25%" width="110%" height="150%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="7" result="t"/>
-    <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-  <!-- costra: bordes irregulares + poro/grano (carne, apanados) -->
-  <filter id="lb-crust" x="-6%" y="-25%" width="112%" height="150%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="t"/>
-    <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 -.15" result="na"/>
-    <feComposite in="na" in2="d" operator="in" result="nm"/>
-    <feMerge><feMergeNode in="d"/><feMergeNode in="nm"/></feMerge>
-  </filter>
-  <filter id="lb-blur" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
-  <filter id="lb-blur-s" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="1.2"/></filter>
-
-  <!-- brillo especular y sombra inferior genéricos -->
-  <radialGradient id="lb-hl"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <linearGradient id="lb-shade" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
-  </linearGradient>
-
-  <!-- pan -->
-  <linearGradient id="lb-bun-dome" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f7c873"/><stop offset=".3" stop-color="#e29a3f"/><stop offset=".72" stop-color="#ad5b1d"/><stop offset="1" stop-color="#7a3b11"/>
-  </linearGradient>
-  <linearGradient id="lb-bun-base" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#e7aa55"/><stop offset=".55" stop-color="#bd6d2c"/><stop offset="1" stop-color="#7c3e13"/>
-  </linearGradient>
-  <linearGradient id="lb-crumb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e6bb"/><stop offset="1" stop-color="#d9b06c"/></linearGradient>
-  <radialGradient id="lb-toast" cx=".5" cy=".5" r=".6">
-    <stop offset="0" stop-color="#c47a30"/><stop offset=".6" stop-color="#dfa457"/><stop offset="1" stop-color="#f1cf91"/>
-  </radialGradient>
-
-  <!-- vegetales -->
-  <radialGradient id="lb-pickle"><stop offset="0" stop-color="#c3d671"/><stop offset=".7" stop-color="#88a537"/><stop offset="1" stop-color="#58731f"/></radialGradient>
-
-  <!-- carnes -->
-  <linearGradient id="lb-pork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9683a"/><stop offset=".6" stop-color="#8a4220"/><stop offset="1" stop-color="#5a2610"/></linearGradient>
-  <linearGradient id="lb-patty-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4027"/><stop offset=".5" stop-color="#4a2615"/><stop offset="1" stop-color="#26120a"/></linearGradient>
-  <radialGradient id="lb-patty-top" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#7d4b2c"/><stop offset=".7" stop-color="#55301a"/><stop offset="1" stop-color="#2f170b"/></radialGradient>
-  <linearGradient id="lb-patty2-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3420"/><stop offset=".5" stop-color="#3a1d10"/><stop offset="1" stop-color="#1d0d06"/></linearGradient>
-  <radialGradient id="lb-patty2-top" cx=".55" cy=".4" r=".65"><stop offset="0" stop-color="#6c3f24"/><stop offset=".7" stop-color="#462414"/><stop offset="1" stop-color="#26120a"/></radialGradient>
-  <clipPath id="lb-cp-top"><ellipse cx="150" cy="16" rx="140" ry="11"/></clipPath>
-  <linearGradient id="lb-bacon" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#6e1d10"/><stop offset=".22" stop-color="#b23f27"/><stop offset=".42" stop-color="#eecfa0"/>
-    <stop offset=".55" stop-color="#e8b98a"/><stop offset=".7" stop-color="#bf4a2f"/><stop offset="1" stop-color="#7a2414"/>
-  </linearGradient>
-  <radialGradient id="lb-chicken" cx=".42" cy=".32" r=".7"><stop offset="0" stop-color="#f9d98e"/><stop offset=".55" stop-color="#e2a446"/><stop offset="1" stop-color="#a86626"/></radialGradient>
-  <linearGradient id="lb-ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cf86"/><stop offset=".55" stop-color="#cf8e3c"/><stop offset="1" stop-color="#8c5020"/></linearGradient>
-
-  <!-- quesos y salsas -->
-  <linearGradient id="lb-cheddar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb64"/><stop offset=".6" stop-color="#f5ab2c"/><stop offset="1" stop-color="#d98012"/></linearGradient>
-  <linearGradient id="lb-mozz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbf1"/><stop offset=".65" stop-color="#f2e3bf"/><stop offset="1" stop-color="#d9c08a"/></linearGradient>
-  <linearGradient id="lb-bbq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83301a"/><stop offset=".5" stop-color="#4a1209"/><stop offset="1" stop-color="#250703"/></linearGradient>
-  <linearGradient id="lb-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbc8b6"/><stop offset=".6" stop-color="#ee9c86"/><stop offset="1" stop-color="#d4715c"/></linearGradient>
-
-  <!-- papa -->
-  <linearGradient id="lb-fry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe397"/><stop offset=".5" stop-color="#f1b64a"/><stop offset="1" stop-color="#c27c1e"/></linearGradient>
-</defs></svg>`;
-
-  const wrap = (h, inner) =>
-    `<svg class="ing" viewBox="0 0 300 ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${inner}</svg>`;
-
-  const ellipsePath = (cx, cy, rx, ry) =>
-    `M${f(cx - rx)} ${f(cy)}a${f(rx)} ${f(ry)} 0 1 0 ${f(2 * rx)} 0a${f(rx)} ${f(ry)} 0 1 0 ${f(-2 * rx)} 0Z`;
-
-  /* ---------- Pan superior: domo brillante con ajonjolí ---------- */
-  function bunTop(){
-    const r = rng(21);
-    const dome = "M8 82 C8 26 72 4 150 4 C228 4 292 26 292 82 Q292 88 280 88 L20 88 Q8 88 8 82Z";
-    let seeds = "";
-    for (let i = 0; i < 28; i++){
-      const x = between(r, 42, 258);
-      const dx = (x - 150) / 142;
-      const top = 4 + 70 * dx * dx;
-      const y = between(r, top + 9, Math.min(74, top + 46));
-      const a = between(r, -28, 28);
-      const sx = 1 - Math.abs(dx) * .45;
-      seeds += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${f(sx)} 1)">
-        <ellipse cx=".8" cy="1.3" rx="4.6" ry="2.3" fill="#4a2208" opacity=".35"/>
-        <ellipse rx="4.6" ry="2.3" fill="#fbf0d3"/>
-        <ellipse cx="-1.1" cy="-.7" rx="2.1" ry=".8" fill="#fff" opacity=".85"/></g>`;
-    }
-    return wrap(96, `
-      <ellipse cx="150" cy="89" rx="138" ry="7" fill="url(#lb-crumb)" filter="url(#lb-grain)"/>
-      <path d="${dome}" fill="url(#lb-bun-dome)" filter="url(#lb-grain)"/>
-      <path d="${dome}" fill="url(#lb-shade)"/>
-      <ellipse cx="118" cy="28" rx="74" ry="18" fill="url(#lb-hl)"/>
-      <path d="M40 60 Q60 22 120 12" fill="none" stroke="#fff3d6" stroke-width="3" stroke-linecap="round" opacity=".25" filter="url(#lb-blur-s)"/>
-      ${seeds}`);
-  }
-
-  /* ---------- Pan inferior: cara tostada + costado ---------- */
-  function bunBottom(){
-    const body = "M8 14 L8 38 C8 56 36 60 150 60 C264 60 292 56 292 38 L292 14 Z";
-    return wrap(62, `
-      <path d="${body}" fill="url(#lb-bun-base)" filter="url(#lb-grain)"/>
-      <path d="${body}" fill="url(#lb-shade)"/>
-      <path d="M22 26 Q26 46 70 52" fill="none" stroke="#ffe2a8" stroke-width="3" stroke-linecap="round" opacity=".25" filter="url(#lb-blur-s)"/>
-      <ellipse cx="150" cy="14" rx="142" ry="11" fill="url(#lb-toast)" filter="url(#lb-grain)"/>
-      <ellipse cx="150" cy="14" rx="141" ry="10.5" fill="none" stroke="#9a5418" stroke-width="1.4" opacity=".6"/>`);
-  }
-
-  /* ---------- Pepinillos: rodajas onduladas translúcidas ---------- */
-  function pickles(){
-    const r = rng(5);
-    let out = `<ellipse cx="150" cy="24" rx="138" ry="5" fill="#000" opacity=".35" filter="url(#lb-blur)"/>`;
-    for (let i = 0; i < 8; i++){
-      const x = 32 + i * 33.5 + between(r, -3, 3);
-      const y = 15 + between(r, -2.5, 2.5);
-      const a = between(r, -9, 9);
-      let seeds = "";
-      for (let k = 0; k < 5; k++){
-        const t = (k / 5) * Math.PI * 2 + between(r, 0, .5);
-        seeds += `<ellipse cx="${f(Math.cos(t) * 10)}" cy="${f(Math.sin(t) * 3.4)}" rx="1.6" ry=".9" fill="#eef3c4" opacity=".85"/>`;
-      }
-      out += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})">
-        <ellipse rx="24" ry="9" fill="#46601a" stroke="#2f420e" stroke-width="1.6" stroke-dasharray="2.6 1.8"/>
-        <ellipse rx="19.5" ry="6.6" fill="url(#lb-pickle)"/>
-        <ellipse rx="9" ry="3" fill="#dbe7a0" opacity=".5"/>${seeds}
-        <ellipse cx="-7" cy="-3.6" rx="8" ry="1.5" fill="#fff" opacity=".45"/></g>`;
-    }
-    return wrap(30, out);
-  }
-
-  /* ---------- Cerdo desmechado: montículo de hebras glaseadas ---------- */
-  function pulledPork(){
-    const r = rng(9);
-    let top = "M10 50 L10 22";
-    for (let x = 10; x <= 290; x += 20){
-      const y = between(r, 6, 18);
-      top += ` Q${f(x + 10)} ${f(y - 6)} ${f(Math.min(x + 20, 290))} ${f(y)}`;
-    }
-    const blob = `${top} L290 50 C290 56 270 58 150 58 C30 58 10 56 10 50Z`;
-    const cols = ["#c97a42", "#9a4b24", "#6e2f14", "#dc905a", "#5a230e", "#b05d2f"];
-    let shreds = "";
-    for (let i = 0; i < 90; i++){
-      const x = between(r, 18, 282), y = between(r, 14, 52);
-      const len = between(r, 14, 38), a = between(r, -28, 28) * Math.PI / 180;
-      const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len * .5;
-      const cx = (x + x2) / 2 + between(r, -6, 6), cy = (y + y2) / 2 + between(r, -5, 5);
-      shreds += `<path d="M${f(x)} ${f(y)} Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="${pick(r, cols)}" stroke-width="${f(between(r, 1.8, 4.4))}" opacity=".9"/>`;
-    }
-    let gloss = "";
-    for (let i = 0; i < 22; i++){
-      const x = between(r, 25, 275), y = between(r, 14, 44), len = between(r, 8, 20);
-      gloss += `<path d="M${f(x)} ${f(y)} q${f(len / 2)} ${f(between(r, -3, 3))} ${f(len)} ${f(between(r, -2, 2))}" stroke="#ffc796" stroke-width="1.1" opacity=".55"/>`;
-    }
-    return wrap(62, `
-      <ellipse cx="150" cy="56" rx="140" ry="5" fill="#000" opacity=".4" filter="url(#lb-blur)"/>
-      <path d="${blob}" fill="url(#lb-pork)" filter="url(#lb-crust)"/>
-      <g fill="none" stroke-linecap="round" filter="url(#lb-rough)">${shreds}</g>
-      <g fill="none" stroke-linecap="round">${gloss}</g>
-      <path d="${blob}" fill="url(#lb-shade)" opacity=".7"/>`);
-  }
-
-  /* ---------- Salsas y quesos: capa con chorreados ---------- */
-  function dripPath(top, base, drips){
-    let d = `M10 ${base} C10 ${top} 70 ${top - 2} 150 ${top} C230 ${top + 2} 290 ${top} 290 ${base}`;
-    let prev = 290;
-    [...drips].sort((a, b) => b[0] - a[0]).forEach(([x, len, w], i) => {
-      // borde inferior levemente ondulado entre gotas
-      d += ` Q${f((prev + x + w) / 2)} ${f(base + (i % 2 ? 1.6 : -.8))} ${f(x + w)} ${base}`;
-      // gota: cuello estrecho y bulbo redondeado
-      d += ` C${f(x + w * .9)} ${f(base + 2)} ${f(x + w * .42)} ${f(base + len * .3)} ${f(x + w * .45)} ${f(base + len * .62)}`
-         + ` C${f(x + w * .5)} ${f(base + len * 1.02)} ${f(x - w * .5)} ${f(base + len * 1.02)} ${f(x - w * .45)} ${f(base + len * .62)}`
-         + ` C${f(x - w * .42)} ${f(base + len * .3)} ${f(x - w * .9)} ${f(base + 2)} ${f(x - w)} ${base}`;
-      prev = x - w;
-    });
-    return d + ` Q${f((prev + 10) / 2)} ${base + 1} 10 ${base}Z`;
-  }
-  function sauceLayer({ h, top, base, drips, fill, edge, extra = "" }){
-    const d = dripPath(top, base, drips);
-    let dots = "";
-    drips.forEach(([x, len, w]) => {
-      dots += `<ellipse cx="${f(x - w * .18)}" cy="${f(base + len * .78)}" rx="${f(Math.max(.9, w * .16))}" ry="${f(Math.max(1.2, len * .1))}" fill="#fff" opacity=".55"/>`;
-    });
-    return wrap(h, `
-      <path d="${d}" transform="translate(0 3)" fill="#000" opacity=".4" filter="url(#lb-blur-s)"/>
-      <g filter="url(#lb-rough)">
-        <path d="${d}" fill="url(#${fill})" stroke="${edge}" stroke-width=".8" stroke-opacity=".5"/>
-        ${extra}
-      </g>
-      <path d="M28 ${top + 3} Q150 ${top - 2} 272 ${top + 3}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4" filter="url(#lb-blur-s)"/>
-      <path d="M58 ${top + 2.6} Q110 ${top + .4} 156 ${top + 1}" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".75"/>
-      <path d="M190 ${top + 1.6} Q225 ${top + 1} 248 ${top + 2.2}" fill="none" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".5"/>
-      ${dots}`);
-  }
-  const sauceBbq = () => sauceLayer({
-    h: 34, top: 4, base: 15, fill: "lb-bbq", edge: "#1a0402",
-    drips: [[28, 7, 6], [58, 14, 7], [96, 5, 5], [131, 17, 8], [176, 8, 6], [214, 13, 7], [252, 4, 5], [274, 10, 6]]
-  });
-  const sauceGlobs = (r, n, col) => {
-    let s = "";
-    for (let i = 0; i < n; i++)
-      s += `<ellipse cx="${f(between(r, 30, 270))}" cy="${f(between(r, 7, 11))}" rx="${f(between(r, 6, 16))}" ry="${f(between(r, 1.2, 2.4))}" fill="${col}" opacity=".35"/>`;
-    return s;
-  };
-  const cheese = () => sauceLayer({
-    h: 46, top: 4, base: 16, fill: "lb-cheddar", edge: "#b8690c",
-    drips: [[20, 22, 12], [58, 9, 8], [98, 27, 11], [142, 12, 9], [186, 25, 12], [228, 7, 7], [266, 19, 11]],
-    extra: sauceGlobs(rng(14), 6, "#fff3b0")
-  });
-  const cheeseMozz = () => sauceLayer({
-    h: 48, top: 4, base: 16, fill: "lb-mozz", edge: "#bfa46a",
-    drips: [[26, 26, 9], [64, 12, 11], [106, 29, 8], [150, 16, 10], [194, 30, 9], [236, 11, 10], [272, 22, 8]],
-    extra: sauceGlobs(rng(31), 7, "#d6a55a")
-  });
-  const saucePink = () => sauceLayer({
-    h: 30, top: 4, base: 14, fill: "lb-pink", edge: "#b85a46",
-    drips: [[40, 9, 7], [88, 5, 6], [136, 12, 8], [190, 7, 6], [240, 11, 7], [272, 5, 5]]
-  });
-
-  /* ---------- Carne a la parrilla: costra, marcas y jugos ---------- */
-  function patty(variant){
-    const r = rng(variant ? 44 : 33);
-    const side = variant ? "lb-patty2-side" : "lb-patty-side";
-    const topG = variant ? "lb-patty2-top" : "lb-patty-top";
-    const bottom = variant ? 50 : 54;
-    const body = `M8 16 L8 ${bottom - 16} C8 ${bottom - 4} 34 ${bottom} 150 ${bottom} C266 ${bottom} 292 ${bottom - 4} 292 ${bottom - 16} L292 16 Z`;
-    let marks = "";
-    for (let x = -10; x < 300; x += 28){
-      const x2 = variant ? x - 26 : x + 26;
-      marks += `<line x1="${x}" y1="3" x2="${x2}" y2="29" stroke="#140804" stroke-width="5.5" stroke-linecap="round" opacity=".75"/>`
-             + `<line x1="${x + 4}" y1="3" x2="${x2 + 4}" y2="29" stroke="#a06a42" stroke-width="1" opacity=".35"/>`;
-    }
-    let crumbs = "";
-    for (let i = 0; i < 70; i++)
-      crumbs += `<circle cx="${f(between(r, 12, 288))}" cy="${f(between(r, 22, bottom - 4))}" r="${f(between(r, .8, 2.2))}" fill="${pick(r, ["#8a5532", "#1c0c05", "#6b3b20", "#a46b44"])}" opacity=".7"/>`;
-    let juice = "";
-    for (let i = 0; i < 16; i++)
-      juice += `<ellipse cx="${f(between(r, 30, 270))}" cy="${f(between(r, 9, 23))}" rx="${f(between(r, 1.2, 3.2))}" ry="${f(between(r, .6, 1.3))}" fill="#fff" opacity="${f(between(r, .25, .6))}"/>`;
-    for (let i = 0; i < 6; i++){
-      const x = between(r, 30, 270);
-      juice += `<path d="M${f(x)} 24 q1 ${f(between(r, 6, 14))} 2 ${f(between(r, 10, 18))}" stroke="#ffd8b0" stroke-width="1.2" opacity=".3" fill="none"/>`;
-    }
-    return wrap(bottom + 2, `
-      <path d="${body}" fill="url(#${side})" filter="url(#lb-crust)"/>
-      <g>${crumbs}</g>
-      <path d="${body}" fill="url(#lb-shade)"/>
-      <ellipse cx="150" cy="16" rx="142" ry="12" fill="url(#${topG})" filter="url(#lb-crust)"/>
-      <g clip-path="url(#lb-cp-top)">${marks}</g>
-      <ellipse cx="150" cy="16" rx="141" ry="11.5" fill="none" stroke="#120603" stroke-width="2" opacity=".55"/>
-      <ellipse cx="120" cy="12" rx="60" ry="4" fill="url(#lb-hl)" opacity=".35"/>
-      ${juice}`);
-  }
-
-  /* ---------- Papas crispy / ripio: hilos de papa dorados ---------- */
-  function fries(){
-    const r = rng(17);
-    let sticks = "";
-    for (let i = 0; i < 190; i++){
-      const len = between(r, 14, 34), w = between(r, 2.6, 4);
-      const x = between(r, 18, 282), dx = (x - 150) / 135;
-      const y = between(r, 9 + 12 * dx * dx, 32), a = between(r, -32, 32);
-      const fill = r() < .18 ? "#c88324" : "url(#lb-fry)";
-      sticks += `<rect x="${f(-len / 2)}" y="${f(-w / 2)}" width="${f(len)}" height="${f(w)}" rx="${f(w / 2)}" fill="${fill}" stroke="#9a5a12" stroke-width=".5" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"/>`;
-    }
-    return wrap(40, `
-      <ellipse cx="150" cy="33" rx="140" ry="5" fill="#000" opacity=".4" filter="url(#lb-blur)"/>
-      <g filter="url(#lb-grain)">${sticks}</g>`);
-  }
-
-  /* ---------- Pollo empanado: tiras con apanado irregular ---------- */
-  function chicken(){
-    const r = rng(23);
-    const pieces = [[62, 32, 58, 19, -6], [238, 33, 56, 18, -3], [150, 27, 61, 21, 4]];
-    let out = "";
-    pieces.forEach(([cx, cy, rx, ry, a]) => {
-      let crumbs = "";
-      for (let i = 0; i < 34; i++){
-        const t = r() * Math.PI * 2, d = Math.sqrt(r()) * .85;
-        crumbs += `<circle cx="${f(Math.cos(t) * rx * d)}" cy="${f(Math.sin(t) * ry * d)}" r="${f(between(r, 1.2, 3))}" fill="${pick(r, ["#fbe0a0", "#c27f30", "#e9b45a", "#9e5f22"])}" opacity=".85"/>`;
-      }
-      out += `<g transform="translate(${cx} ${cy}) rotate(${a})">
-        <ellipse cy="${ry * .7}" rx="${rx}" ry="${ry * .5}" fill="#000" opacity=".4" filter="url(#lb-blur)"/>
-        <ellipse rx="${rx}" ry="${ry}" fill="url(#lb-chicken)" filter="url(#lb-crust)"/>
-        <g filter="url(#lb-rough)">${crumbs}</g>
-        <ellipse cx="${-rx * .3}" cy="${-ry * .45}" rx="${rx * .45}" ry="${ry * .25}" fill="url(#lb-hl)" opacity=".7"/>
-        <ellipse rx="${rx}" ry="${ry}" fill="url(#lb-shade)"/></g>`;
-    });
-    return wrap(58, out);
-  }
-
-  /* ---------- Aros de cebolla apanados con glaseado BBQ ---------- */
-  function onionRings(){
-    const r = rng(29);
-    const rings = [[48, 27, -8], [184, 26, 6], [116, 28, 4], [252, 27, -6]];
-    let out = `<ellipse cx="150" cy="46" rx="140" ry="5" fill="#000" opacity=".4" filter="url(#lb-blur)"/>`;
-    rings.forEach(([cx, cy, a]) => {
-      const d = ellipsePath(0, 0, 36, 20) + ellipsePath(0, -2, 15, 7.5);
-      let glaze = "";
-      for (let i = 0; i < 6; i++){
-        const t = r() * Math.PI * 2;
-        glaze += `<ellipse cx="${f(Math.cos(t) * 26)}" cy="${f(Math.sin(t) * 13)}" rx="${f(between(r, 5, 10))}" ry="${f(between(r, 2, 3.5))}" fill="#5a170a" opacity=".55"/>`
-               + `<ellipse cx="${f(Math.cos(t) * 26 - 2)}" cy="${f(Math.sin(t) * 13 - 1)}" rx="2" ry=".8" fill="#fff" opacity=".7"/>`;
-      }
-      out += `<g transform="translate(${cx} ${cy}) rotate(${a})">
-        <path d="${d}" fill-rule="evenodd" fill="url(#lb-ring)" filter="url(#lb-crust)"/>
-        <ellipse cy="-2" rx="15" ry="7.5" fill="none" stroke="#5e300f" stroke-width="2.2" opacity=".7"/>
-        ${glaze}
-        <path d="M-24 -13 Q0 -21 24 -13" fill="none" stroke="#fff4d6" stroke-width="2" stroke-linecap="round" opacity=".4" filter="url(#lb-blur-s)"/></g>`;
-    });
-    return wrap(52, out);
-  }
-
-  /* ---------- Tocino: tiras onduladas con veta de grasa ---------- */
-  function bacon(){
-    const strip = (y0, phase, th) => {
-      let topPts = [], botPts = [];
-      for (let x = 10; x <= 290; x += 6){
-        const yt = y0 + 4.6 * Math.sin(x / 24 + phase);
-        topPts.push(`${x} ${f(yt)}`);
-        botPts.unshift(`${x} ${f(yt + th + 1.4 * Math.sin(x / 13 + phase))}`);
-      }
-      const d = `M${topPts.join(" L")} L${botPts.join(" L")}Z`;
-      let hl = `M${topPts.map(p => { const [x, y] = p.split(" "); return `${x} ${f(+y + th * .45)}`; }).join(" L")}`;
-      return `<path d="${d}" fill="url(#lb-bacon)" stroke="#4a1208" stroke-width="1" filter="url(#lb-grain)"/>
-              <path d="${hl}" fill="none" stroke="#fff6e4" stroke-width="1" opacity=".45"/>`;
-    };
-    return wrap(40, `
-      <ellipse cx="150" cy="34" rx="138" ry="4" fill="#000" opacity=".4" filter="url(#lb-blur)"/>
-      ${strip(17, 1.9, 14)}${strip(8, 0, 14)}`);
-  }
-
-  const BUILDERS = {
-    "bun-top": bunTop, "bun-bottom": bunBottom, "pickles": pickles,
-    "pulled-pork": pulledPork, "sauce-bbq": sauceBbq, "cheese": cheese,
-    "cheese-mozz": cheeseMozz, "patty": () => patty(false), "patty2": () => patty(true),
-    "fries": fries, "sauce-pink": saucePink, "chicken": chicken,
-    "onion-rings": onionRings, "bacon": bacon
-  };
-  const cache = {};
-
-  return {
-    defs: DEFS,
-    svg(shape){
-      if (!BUILDERS[shape]) return "";
-      return cache[shape] || (cache[shape] = BUILDERS[shape]());
-    }
-  };
-})();
-
-// Degradados y filtros compartidos por todas las ilustraciones
-document.body.insertAdjacentHTML("afterbegin", ING.defs);
-
-/* Dibuja la ilustración dentro de una capa según su clase layer--forma */
-function paintLayer(el, shape){
-  el.insertAdjacentHTML("afterbegin", ING.svg(shape));
-}
-
-/* ============================================================
-   DATOS DE LAS HAMBURGUESAS
-   Cada capa define: número, nombre, forma visual (clase CSS)
-   y lado donde aparece su etiqueta (para alternar izquierda/derecha).
-   ============================================================ */
-const BURGERS = {
-  especial: {
-    name: "Especial de la Casa",
-    price: "20.000",
-    tagline: "Cerdo desmechado bañado en BBQ, sobre carne a la parrilla y papas crispy.",
-    layers: [
-      { n: 1, name: "Pan superior (brioche)", shape: "bun-top", side: "right" },
-      { n: 2, name: "Pepinillos", shape: "pickles", side: "left" },
-      { n: 3, name: "Carne desmechada (cerdo)", shape: "pulled-pork", side: "right" },
-      { n: 4, name: "Salsa BBQ", shape: "sauce-bbq", side: "left" },
-      { n: 5, name: "Queso", shape: "cheese", side: "right" },
-      { n: 6, name: "Carne de hamburguesa", shape: "patty", side: "left" },
-      { n: 7, name: "Papas crispy (crocantes)", shape: "fries", side: "right" },
-      { n: 8, name: "Salsa rosada", shape: "sauce-pink", side: "left" },
-      { n: 9, name: "Pan inferior (brioche)", shape: "bun-bottom", side: "right" }
-    ]
-  },
-  doble: {
-    name: "Doble Carne",
-    price: "20.000",
-    tagline: "Dos carnes, pollo empanado, aros BBQ y tocino, entre pan artesanal.",
-    layers: [
-      { n: 1, name: "Pan artesanal brioche", shape: "bun-top", side: "right" },
-      { n: 2, name: "Tiras de pollo empanado", shape: "chicken", side: "left" },
-      { n: 3, name: "Aros de cebolla apanados BBQ", shape: "onion-rings", side: "right" },
-      { n: 4, name: "Salsa BBQ", shape: "sauce-bbq", side: "left" },
-      { n: 5, name: "Queso mozzarella", shape: "cheese-mozz", side: "right" },
-      { n: 6, name: "Tocino", shape: "bacon", side: "left" },
-      { n: 7, name: "Carne mixta", shape: "patty", side: "right" },
-      { n: 8, name: "Segunda carne (carne de res)", shape: "patty2", side: "left" },
-      { n: 9, name: "Ripio de papa", shape: "fries", side: "right" },
-      { n: 10, name: "Salsa rosada y mayonesa ahumada", shape: "sauce-pink", side: "left" },
-      { n: 11, name: "Pan inferior brioche", shape: "bun-bottom", side: "right" }
-    ]
-  }
-};
-
-/* ⚠️ Reemplaza este número por el WhatsApp real del negocio (código país + número, sin +) */
-const WHATSAPP_NUMBER = "573206688840";   // ⚠️ número de prueba de Ander: cámbialo por el del negocio
-
-const stackEl = document.getElementById("burgerStack");
-const legendEl = document.getElementById("legend");
-const infoPrice = document.getElementById("infoPrice");
-const infoName = document.getElementById("infoName");
-const infoTagline = document.getElementById("infoTagline");
-const infoWhatsapp = document.getElementById("infoWhatsapp");
-const explodeBtn = document.getElementById("explodeBtn");
-const tabs = document.querySelectorAll(".tab-btn");
-
-let currentBurger = "especial";
-let isExploded = false;
-
-function waLink(burgerName){
-  const msg = encodeURIComponent(`Hola, quiero pedir la hamburguesa ${burgerName} ($20.000). Confírmame los pasos, por favor.`);
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-}
-
-function renderBurger(key){
-  const data = BURGERS[key];
-  currentBurger = key;
-
-  // Info lateral
-  infoPrice.textContent = data.price;
-  infoName.textContent = data.name;
-  infoTagline.textContent = data.tagline;
-  infoWhatsapp.onclick = () => abrirPlato(key);
-
-  // Pestañas
-  tabs.forEach(t => {
-    const active = t.dataset.burger === key;
-    t.classList.toggle("active", active);
-    t.setAttribute("aria-selected", active);
-  });
-
-  // Capas de la hamburguesa
-  stackEl.innerHTML = "";
-  data.layers.forEach((layer, i) => {
-    const div = document.createElement("div");
-    div.className = `layer layer--${layer.shape}`;
-    div.style.setProperty("--i", i);
-    div.dataset.index = i;
-    paintLayer(div, layer.shape);
-
-    const badge = document.createElement("div");
-    badge.className = `badge badge-${layer.side}`;
-    badge.innerHTML = `<span class="num">${layer.n}</span><span class="lbl">${layer.name}</span>`;
-    div.appendChild(badge);
-
-    div.addEventListener("mouseenter", () => setActive(i));
-    div.addEventListener("mouseleave", () => setActive(null));
-    stackEl.appendChild(div);
-  });
-  stackEl.classList.toggle("exploded", isExploded);
-
-  // Leyenda
-  legendEl.innerHTML = "";
-  data.layers.forEach((layer, i) => {
-    const item = document.createElement("div");
-    item.className = "legend-item";
-    item.dataset.index = i;
-    item.innerHTML = `<span class="legend-num">${layer.n}</span><span class="legend-name">${layer.name}</span>`;
-    item.addEventListener("mouseenter", () => setActive(i));
-    item.addEventListener("mouseleave", () => setActive(null));
-    legendEl.appendChild(item);
-  });
-}
-
-function setActive(index){
-  document.querySelectorAll(".burger-stack .layer").forEach(l => {
-    l.classList.toggle("is-active", Number(l.dataset.index) === index);
-  });
-  document.querySelectorAll(".legend-item").forEach(l => {
-    l.classList.toggle("active", Number(l.dataset.index) === index);
-  });
-}
-
-function setExploded(state){
-  isExploded = state;
-  stackEl.classList.toggle("exploded", isExploded);
-  explodeBtn.textContent = isExploded ? "Ensamblar de nuevo" : "Separar capas";
-}
-
-// Pestañas
-tabs.forEach(t => t.addEventListener("click", () => renderBurger(t.dataset.burger)));
-
-// Botón separar / ensamblar
-explodeBtn.addEventListener("click", () => setExploded(!isExploded));
-
-// Al entrar en vista la sección de anatomía, un único momento de animación automática
-const anatomySection = document.getElementById("anatomia");
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting && !isExploded){
-      setExploded(true);
-      io.disconnect();
-    }
-  });
-}, { threshold: .4 });
-io.observe(anatomySection);
-
-// Botones "Ver anatomía" del menú: cambian de pestaña, hacen scroll y explotan
-document.querySelectorAll("[data-ver-anatomia]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    renderBurger(btn.dataset.verAnatomia);
-    setExploded(true);
-    document.getElementById("anatomia").scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-// Botones "Pedir por WhatsApp" del menú
-document.querySelectorAll("[data-whatsapp]").forEach(a => {
-  a.href = waLink(a.dataset.whatsapp);
-});
-
-// Menú móvil
-const navToggle = document.getElementById("navToggle");
-const siteHeader = document.getElementById("siteHeader");
-navToggle.addEventListener("click", () => siteHeader.classList.toggle("nav-open"));
-
-// Brasas ambientales del hero
-const emberField = document.getElementById("emberField");
-for (let i = 0; i < 10; i++){
-  const dot = document.createElement("div");
-  dot.className = "ember-dot";
-  dot.style.left = `${10 + Math.random() * 80}%`;
-  dot.style.animationDelay = `${Math.random() * 6}s`;
-  dot.style.animationDuration = `${5 + Math.random() * 3}s`;
-  emberField.appendChild(dot);
-}
-
-// Mini hamburguesa del hero con las mismas ilustraciones
-document.querySelectorAll(".hero-mini-burger .layer").forEach((el, i, all) => {
-  const shape = [...el.classList].find(c => c.startsWith("layer--")).slice(7);
-  el.style.position = "relative";
-  el.style.zIndex = all.length - i;
-  paintLayer(el, shape);
-});
-
-// Año del footer
-document.getElementById("footerNote").textContent =
-  `Medellín, Colombia · Pedidos por WhatsApp · © ${new Date().getFullYear()} LLAMA° Burger`;
-
-
-/* ============================================================
-   MENÚ ANIMADO CON SCROLL (v5)
-   Usa las mismas ilustraciones (ING) y datos (BURGERS) de la
-   anatomía. Para cambiar textos de la carta edita CARTA.
-   ============================================================ */
-const CARTA = {
-  especial: {
-    desc: "Pan brioche, pepinillos, cerdo desmechado en BBQ, queso, carne a la parrilla, papas crispy y salsa rosada.",
-    puntos: ["Carne desmechada de cerdo en BBQ", "Carne de hamburguesa a la parrilla", "Papas crispy y salsa rosada"]
-  },
-  doble: {
-    desc: "Pan artesanal, pollo empanado, aros de cebolla BBQ, mozzarella, tocino, doble carne, ripio de papa y salsa rosada ahumada.",
-    puntos: ["Tiras de pollo empanado + aros BBQ", "Carne mixta + segunda carne de res", "Tocino, mozzarella y ripio de papa"]
-  }
-};
-/* Momentos de la animación dentro de cada plato (0 = empieza, 1 = termina) */
-const TIEMPOS = {
-  armadoFin: .50,               // la hamburguesa queda completa
-  textoIni: .22, textoFin: .36, // el texto sale cuando va por la mitad
-  fuegoIni: .46, fuegoFin: .60, // se enciende el fuego
-  salidaIni: .90                // el plato sale para dar paso al siguiente
-};
-const SEGUNDOS_POR_PLATO = 7;    // velocidad del botón ▶
-
-const menuScroll = document.getElementById("menuScroll");
-const PLATOS_MENU = Object.keys(BURGERS).map((key, n, todos) => {
-  const b = BURGERS[key], c = CARTA[key] || { desc: b.tagline, puntos: [] };
-  const sec = document.createElement("div");
-  sec.className = "plato"; sec.id = `carta-${key}`;
-  sec.innerHTML = `
-    <div class="escena">
-      <div class="texto">
-        <div class="contador-plato">${String(n + 1).padStart(2, "0")} / ${String(todos.length).padStart(2, "0")}</div>
-        <h3>${b.name.replace(" de ", "<br>de ").replace(/^(\S+) (\S+)$/, "$1<br>$2")}</h3>
-        <p class="desc">${c.desc}</p>
-        <div class="precio">$${b.price}</div>
-        <ul class="ticket-list">${c.puntos.map((p, i) => `<li><b>0${i + 1}</b> ${p}</li>`).join("")}</ul>
-        <div class="acciones">
-          <div class="cant"><button data-d="-1" aria-label="Menos">−</button><span>1</span><button data-d="1" aria-label="Más">+</button></div>
-          <button class="btn btn-fire btn-small pedir">Agregar al pedido</button>
-          <button class="btn btn-ghost btn-small" data-ver-anatomia="${key}">Ver anatomía</button>
-        </div>
-      </div>
-      <div class="visual">
-        <canvas class="fuego"></canvas>
-        <div class="conjunto">
-          <div class="pila"></div>
-          <div class="plato-base"></div>
-        </div>
-      </div>
-      <svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>`;
-  menuScroll.appendChild(sec);
-
-  // capas con las mismas ilustraciones de la anatomía
-  const pila = sec.querySelector(".pila");
-  b.layers.forEach((layer, i) => {
-    const div = document.createElement("div");
-    div.className = `layer layer--${layer.shape}`;
-    div.style.zIndex = 40 - i;
-    paintLayer(div, layer.shape);
-    pila.appendChild(div);
-  });
-
-  // cantidad + WhatsApp
-  const cantEl = sec.querySelector(".cant span"), pedir = sec.querySelector(".pedir");
-  sec.querySelectorAll(".cant button").forEach(btn => btn.addEventListener("click", () => {
-    cantEl.textContent = Math.max(1, +cantEl.textContent + +btn.dataset.d);
-  }));
-  pedir.addEventListener("click", () => { abrirPlato(key, +cantEl.textContent); cantEl.textContent = 1; });
-  sec.querySelector("[data-ver-anatomia]").addEventListener("click", () => {
-    renderBurger(key); setExploded(true);
-    document.getElementById("anatomia").scrollIntoView({ behavior: "smooth" });
-  });
-
-  return {
-    sec, capas: [...pila.children], texto: sec.querySelector(".texto"),
-    visual: sec.querySelector(".visual > div"), fuego: new FuegoMenu(sec.querySelector(".fuego"))
-  };
-});
-
-/* ---------- Fuego con partículas ---------- */
-function FuegoMenu(cv){
-  const ctx = cv.getContext("2d"); let ps = [], W = 0, H = 0;
-  this.intensidad = 0;
-  const ajustar = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); W = cv.width = r.width * d; H = cv.height = r.height * d; };
-  ajustar(); addEventListener("resize", ajustar);
-  this.paso = () => {
-    if (this.intensidad <= .01 && !ps.length){ return; }
-    ctx.clearRect(0, 0, W, H);
-    const n = Math.floor(this.intensidad * 9);
-    for (let i = 0; i < n; i++){
-      const lado = Math.random() < .5 ? -1 : 1;
-      ps.push({ x: W / 2 + lado * W * (.2 + Math.random() * .16) * Math.random() ** .3, y: H * .8,
-        vx: (Math.random() - .5) * 1.2 - lado * .4, vy: -(3 + Math.random() * 5) * (H / 700),
-        r: (24 + Math.random() * 40) * (W / 700), v: 1, chispa: Math.random() < .06 });
-    }
-    ctx.globalCompositeOperation = "lighter";
-    ps = ps.filter(p => {
-      p.x += p.vx; p.y += p.vy; p.v -= p.chispa ? .007 : .013; p.r *= p.chispa ? .995 : .982;
-      if (p.v <= 0) return false;
-      if (p.chispa){ ctx.fillStyle = `rgba(232,163,61,${p.v})`; ctx.fillRect(p.x, p.y, 3, 3); return true; }
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r), a = p.v * .5;
-      g.addColorStop(0, `rgba(255,${170 + p.v * 60 | 0},80,${a})`);
-      g.addColorStop(.4, `rgba(255,${70 + p.v * 50 | 0},31,${a * .6})`);
-      g.addColorStop(1, "rgba(110,20,0,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
-      return true;
-    });
-    ctx.globalCompositeOperation = "source-over";
-  };
-}
-
-/* ---------- Lógica del scroll ---------- */
-const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const rango = (p, a, b) => lim((p - a) / (b - a));
-const rebote = t => { const c = 1.6; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
-const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function actualizarMenu(){
-  const vh = innerHeight;
-  PLATOS_MENU.forEach(pl => {
-    const r = pl.sec.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 2) return;
-    const p = sinMovimiento ? .7 : lim(-r.top / (r.height - vh));
-
-    // a) capas: cae primero el pan de abajo y al final el de arriba
-    const armado = rango(p, 0, TIEMPOS.armadoFin), total = pl.capas.length;
-    pl.capas.forEach((el, i) => {
-      const orden = total - 1 - i;
-      const ini = (orden / total) * .9, t = rango(armado, ini, Math.min(1, ini + 1.6 / total));
-      const dy = (1 - rebote(t)) * -110, rot = (1 - t) * (orden % 2 ? 8 : -8);
-      el.style.transform = `translateY(${dy.toFixed(1)}vh) rotate(${rot.toFixed(2)}deg)`;
-      el.style.opacity = t > 0 ? lim(t * 4) : 0;
-    });
-
-    // b) fuego
-    pl.fuego.intensidad = rango(p, TIEMPOS.fuegoIni, TIEMPOS.fuegoFin) * (1 - rango(p, .86, .97));
-
-    // c) texto y d) salida
-    const tx = rango(p, TIEMPOS.textoIni, TIEMPOS.textoFin), salida = rango(p, TIEMPOS.salidaIni, 1);
-    pl.texto.style.opacity = tx * (1 - salida);
-    pl.texto.style.transform = `translateY(${(1 - tx) * 30 - salida * 40}px)`;
-    pl.texto.style.pointerEvents = tx > .5 ? "auto" : "none";
-    pl.visual.style.transform = `translateY(${-salida * 18}vh) scale(${1 - salida * .08})`;
-    pl.visual.style.opacity = 1 - salida * .9;
-  });
-}
-(function bucleMenu(){
-  actualizarMenu();
-  PLATOS_MENU.forEach(pl => pl.fuego.paso());
-  requestAnimationFrame(bucleMenu);
-})();
-
-/* ---------- Botón ▶ Ver el menú ---------- */
-const btnPlay = document.getElementById("menuPlay"), barraMenu = document.getElementById("menuBarra");
-const ICONO_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg> <span>Ver el menú</span>';
-const ICONO_PAUSA = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> <span>Pausa</span>';
-btnPlay.innerHTML = ICONO_PLAY;
-let reproduciendo = false, posMenu = 0, tPrevio = 0;
-
-const inicioMenu = () => menuScroll.getBoundingClientRect().top + scrollY;
-const finMenu = () => inicioMenu() + menuScroll.offsetHeight - innerHeight;
-
-function iniciarMenu(){
-  if (scrollY < inicioMenu() - 5 || scrollY >= finMenu() - 5) scrollTo({ top: inicioMenu(), behavior: "instant" });
-  document.documentElement.style.scrollBehavior = "auto";
-  posMenu = scrollY; tPrevio = 0; reproduciendo = true;
-  btnPlay.innerHTML = ICONO_PAUSA; btnPlay.classList.add("on");
-  requestAnimationFrame(avanzarMenu);
-}
-function detenerMenu(){
-  reproduciendo = false; document.documentElement.style.scrollBehavior = "";
-  btnPlay.innerHTML = ICONO_PLAY; btnPlay.classList.remove("on");
-}
-function avanzarMenu(t){
-  if (!reproduciendo) return;
-  if (tPrevio){
-    const velocidad = (PLATOS_MENU[0].sec.offsetHeight - innerHeight) / SEGUNDOS_POR_PLATO;
-    posMenu += velocidad * Math.min(.05, (t - tPrevio) / 1000);
-    scrollTo({ top: posMenu, behavior: "instant" });
-    if (posMenu >= finMenu()) return detenerMenu();
-  }
-  tPrevio = t; requestAnimationFrame(avanzarMenu);
-}
-btnPlay.addEventListener("click", () => reproduciendo ? detenerMenu() : iniciarMenu());
-["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => reproduciendo && detenerMenu(), { passive: true }));
-menuScroll.addEventListener("click", e => { if (reproduciendo && e.target.closest("a,button")) detenerMenu(); });
-
-// el botón y la barra solo se ven mientras estás en la carta
-addEventListener("scroll", () => {
-  const ini = inicioMenu(), fin = finMenu();
-  const dentro = scrollY > ini - innerHeight * .6 && scrollY < fin + innerHeight * .3;
-  btnPlay.classList.toggle("visible", dentro || reproduciendo);
-  barraMenu.style.opacity = dentro ? 1 : 0;
-  barraMenu.style.width = lim((scrollY - ini) / (fin - ini)) * 100 + "%";
-  // en celular, dentro de la carta y con el carrito vacío, la barra se esconde para no tapar los botones
-  const bm = document.getElementById("barraMovil");
-  if (bm) bm.classList.toggle("oculta", dentro && !(typeof unidades === "function" && unidades()));
-}, { passive: true });
-
-
-/* ============================================================
-   ⚙️  DATOS DEL NEGOCIO — EDITA AQUÍ (v6)
-   Todo lo marcado como EJEMPLO debes cambiarlo por tus datos reales.
-   Precios en pesos, sin puntos.
-   ============================================================ */
-const NEGOCIO = {
-  // URL de tu Apps Script (Google Sheets). Mientras diga PEGA-AQUI, la página funciona
-  // igual pero los pedidos no se guardan en la hoja. Ver GUIA-PANEL.md
-  apiUrl: "https://script.google.com/macros/s/AKfycbxEQTUiFgTCKAPfwaF7F1GSZMG5uQh0VO0-APApi9uuJ1b21ZktYsThrQjRW_iWqa_aOg/exec",
-  // Horario (0 = domingo … 6 = sábado). null = cerrado. Formato 24 h.
-  horario: {
-    0: ["13:00", "21:00"],
-    1: null,
-    2: ["17:00", "22:00"], 3: ["17:00", "22:00"], 4: ["17:00", "22:00"],
-    5: ["17:00", "23:30"], 6: ["17:00", "23:30"]
-  },
-  pedidoMinimo: 20000,                       // EJEMPLO
-  tiempoPreparacion: 20,                     // minutos que tarda la cocina (EJEMPLO)
-  // ---------- DOMICILIOS POR KILÓMETRO ----------
-  // Cocina: Carrera 48 #87-31, Itagüí.
-  // Coordenadas exactas de la cocina (tomadas de Google Maps). Si te mudas, cámbialas:
-  //    abre Google Maps, deja el dedo presionado sobre la cocina y copia los dos números que aparecen.
-  cocina: { lat: 6.193139568134018, lon: -75.58894185769073 },
-  tarifaKm: 2000,          // pesos por kilómetro
-  domicilioMinimo: 4000,   // lo mínimo que cobras de domicilio (EJEMPLO)
-  coberturaKm: 10,         // hasta cuántos km entregas (EJEMPLO)
-  minutosPorKm: 3,         // para estimar la hora de llegada
-  pagos: ["Nequi", "Daviplata", "Transferencia Bancolombia", "Efectivo"],  // EJEMPLO
-  // Cómo puede pedir cada hamburguesa — EJEMPLO
-  combos: [
-    { id: "sola", nombre: "Sola", detalle: "Solo la hamburguesa", precio: 0 },
-    { id: "combo", nombre: "En combo", detalle: "Con papas a la francesa y gaseosa 400 ml", precio: 7000, destacado: true }
-  ],
-  adiciones: [                                // EJEMPLO
-    { id: "carne", nombre: "Carne extra", precio: 6000 },
-    { id: "tocino", nombre: "Tocino extra", precio: 3000 },
-    { id: "queso", nombre: "Queso extra", precio: 2000 },
-    { id: "salsa", nombre: "Salsa de la casa extra", precio: 1500 }
-  ],
-  // Productos que se piden aparte — EJEMPLO
-  acompanantes: [
-    { id: "papas", nombre: "Papas a la francesa", detalle: "Porción mediana", precio: 6000 },
-    { id: "papas-tocino", nombre: "Papas con tocino y queso", detalle: "Para compartir", precio: 12000 },
-    { id: "gaseosa", nombre: "Gaseosa 400 ml", detalle: "Coca-Cola, Sprite o Quatro", precio: 3500 },
-    { id: "limonada", nombre: "Limonada natural", detalle: "Vaso de 16 oz", precio: 5000 },
-    { id: "brownie", nombre: "Brownie con arequipe", detalle: "Postre de la casa", precio: 6000 }
-  ]
-};
-
-/* ============================================================
-   Utilidades
-   ============================================================ */
-const COP = n => "$" + Math.round(n).toLocaleString("es-CO");
-const precioBase = key => parseInt(String(BURGERS[key].price).replace(/\D/g, ""), 10);
-const $ = id => document.getElementById(id);
-const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-
-/* Hora actual en Colombia, sin importar la zona del celular */
-function ahoraBogota(){ return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogota" })); }
-const aMin = h => { const [a, b] = h.split(":"); return +a * 60 + +b; };
-const hora12 = h => { let [a, b] = h.split(":").map(Number); const pm = a >= 12; a = a % 12 || 12;
-  return `${a}${b ? ":" + String(b).padStart(2, "0") : ""} ${pm ? "p. m." : "a. m."}`; };
-
-function estadoNegocio(){
-  const d = ahoraBogota(), dia = d.getDay(), min = d.getHours() * 60 + d.getMinutes();
-  const hoy = NEGOCIO.horario[dia];
-  if (hoy && min >= aMin(hoy[0]) && min < aMin(hoy[1])) return { abierto: true, texto: `Abierto · cierra ${hora12(hoy[1])}` };
-  for (let i = 0; i < 8; i++){
-    const dd = (dia + i) % 7, h = NEGOCIO.horario[dd];
-    if (!h) continue;
-    if (i === 0 && min >= aMin(h[0])) continue;
-    const cuando = i === 0 ? "hoy" : i === 1 ? "mañana" : DIAS[dd];
-    return { abierto: false, texto: `Cerrado · abre ${cuando} ${hora12(h[0])}`, dia: dd, offset: i };
-  }
-  return { abierto: false, texto: "Cerrado" };
-}
-
-/* ============================================================
-   Carrito (se guarda en el navegador para no perderlo)
-   ============================================================ */
-let carrito = [];
-try { carrito = JSON.parse(localStorage.getItem("llama-carrito") || "[]"); } catch (e) { carrito = []; }
-const guardar = () => { if (typeof idPedido !== "undefined" && carrito.length) idPedido = null; try { localStorage.setItem("llama-carrito", JSON.stringify(carrito)); } catch (e) {} };
-const subtotal = () => carrito.reduce((t, i) => t + i.unit * i.cant, 0);
-const unidades = () => carrito.reduce((t, i) => t + i.cant, 0);
-
-function agregarItem(item){
-  if (typeof ultimoEnvio !== "undefined") ultimoEnvio = null;
-  const igual = carrito.find(i => i.clave === item.clave);
-  if (igual) igual.cant += item.cant; else carrito.push(item);
-  guardar(); pintarCarrito();
-  const b = $("abrirCarrito"); b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta");
-}
-
-/* ---------- Ventana para personalizar la hamburguesa ---------- */
-let platoActual = null;
-function abrirPlato(key, cant = 1){
-  if (typeof cocinaRemota !== "undefined" && cocinaRemota.agotados.includes(BURGERS[key].name)) { alert(BURGERS[key].name + " está agotada por hoy."); return; }
-  platoActual = key;
-  const b = BURGERS[key];
-  $("mpNombre").textContent = b.name;
-  $("mpDesc").textContent = (typeof CARTA !== "undefined" && CARTA[key] ? CARTA[key].desc : b.tagline);
-  $("mpCombos").innerHTML = NEGOCIO.combos.map((c, i) => `
-    <label class="opcion"><input type="radio" name="mpCombo" value="${c.id}" ${i ? "" : "checked"}>
-      <span class="txt">${c.nombre}${c.destacado ? '<span class="etiqueta-top">MÁS PEDIDO</span>' : ""}<small>${c.detalle}</small></span>
-      <span class="val">${c.precio ? "+" + COP(c.precio) : COP(precioBase(key))}</span></label>`).join("");
-  $("mpAdiciones").innerHTML = NEGOCIO.adiciones.map(a => `
-    <label class="opcion"><input type="checkbox" value="${a.id}">
-      <span class="txt">${a.nombre}</span><span class="val">+${COP(a.precio)}</span></label>`).join("");
-  $("mpNota").value = ""; $("mpCant").textContent = cant;
-  calcularPlato(); abrir("modalPlato");
-}
-function leerPlato(){
-  const combo = NEGOCIO.combos.find(c => c.id === (document.querySelector('[name="mpCombo"]:checked') || {}).value) || NEGOCIO.combos[0];
-  const adic = [...$("mpAdiciones").querySelectorAll("input:checked")].map(i => NEGOCIO.adiciones.find(a => a.id === i.value));
-  const nota = $("mpNota").value.trim(), cant = +$("mpCant").textContent;
-  const unit = precioBase(platoActual) + combo.precio + adic.reduce((t, a) => t + a.precio, 0);
-  return { combo, adic, nota, cant, unit };
-}
-function calcularPlato(){ const p = leerPlato(); $("mpAgregar").textContent = `Agregar · ${COP(p.unit * p.cant)}`; }
-$("modalPlato").addEventListener("change", calcularPlato);
-$("modalPlato").querySelectorAll(".cant-m button").forEach(b => b.addEventListener("click", () => {
-  $("mpCant").textContent = Math.max(1, Math.min(20, +$("mpCant").textContent + +b.dataset.d)); calcularPlato();
-}));
-$("mpAgregar").addEventListener("click", () => {
-  const p = leerPlato(), b = BURGERS[platoActual];
-  const detalle = [p.combo.precio ? p.combo.nombre + " (" + p.combo.detalle.toLowerCase() + ")" : "", ...p.adic.map(a => "+ " + a.nombre)].filter(Boolean);
-  agregarItem({ clave: [platoActual, p.combo.id, ...p.adic.map(a => a.id).sort(), p.nota].join("|"),
-    nombre: b.name, detalle, nota: p.nota, unit: p.unit, cant: p.cant });
-  cerrarTodo(); setTimeout(() => abrir("carrito"), 250);
-});
-
-/* ---------- Acompañantes ---------- */
-$("extrasGrid").innerHTML = NEGOCIO.acompanantes.map(a => `
-  <div class="extra"><div><b>${a.nombre}</b><small>${a.detalle}</small><span class="val">${COP(a.precio)}</span></div>
-  <button data-extra="${a.id}" aria-label="Agregar ${a.nombre}">+</button></div>`).join("");
-$("extrasGrid").addEventListener("click", e => {
-  const btn = e.target.closest("[data-extra]"); if (!btn || btn.disabled) return;
-  const a = NEGOCIO.acompanantes.find(x => x.id === btn.dataset.extra);
-  agregarItem({ clave: "extra|" + a.id, nombre: a.nombre, detalle: [], nota: "", unit: a.precio, cant: 1 });
-  btn.textContent = "✓"; setTimeout(() => btn.textContent = "+", 900);
-});
-
-/* ---------- Pintar carrito ---------- */
-/* ============================================================
-   DOMICILIO POR KILÓMETRO
-   1) El cliente da su ubicación (GPS) o la marca en el mapa.
-   2) Se calcula la distancia por calles (servicio gratuito OSRM).
-      Si ese servicio no responde, se usa la distancia en línea recta
-      × 1,4 como aproximación.
-   3) Costo = km redondeados hacia arriba × tarifa (con un mínimo).
-   ============================================================ */
-let ubicacion = null;   // { lat, lon }
-let envioCalc = null;   // { km, costo, minutos, aprox, fuera }
-try { const u = JSON.parse(localStorage.getItem("llama-ubicacion") || "null"); if (u && u.lat) ubicacion = u; } catch (e) {}
-
-function lineaRecta(a, b){
-  const R = 6371, r = x => x * Math.PI / 180;
-  const dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-async function distanciaKm(dest){
-  const c = NEGOCIO.cocina;
-  try {
-    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
-    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${c.lon},${c.lat};${dest.lon},${dest.lat}?overview=false`, { signal: ctrl.signal });
-    const j = await r.json();
-    if (j.code === "Ok" && j.routes && j.routes[0]) return { km: j.routes[0].distance / 1000, aprox: false };
-  } catch (e) {}
-  return { km: lineaRecta(c, dest) * 1.4, aprox: true };
-}
-function tarifaPara(km){
-  const kmCobro = Math.ceil(Math.round(km * 10) / 10);   // 6,03 km se muestra "6 km" y se cobra 6; 6,2 km se cobra 7
-  const costo = Math.max(NEGOCIO.domicilioMinimo, kmCobro * NEGOCIO.tarifaKm);
-  return { costo, minutos: Math.round(NEGOCIO.tiempoPreparacion + km * NEGOCIO.minutosPorKm), fuera: km > NEGOCIO.coberturaKm };
-}
-const kmTxt = km => km.toLocaleString("es-CO", { maximumFractionDigits: 1 }) + " km";
-function textoEnvio(e){
-  if (e.fuera) return `<span class="mal">Estás a ${kmTxt(e.km)}.</span> Por ahora entregamos hasta ${NEGOCIO.coberturaKm} km. <a href="#" class="link-wa-lejos" style="color:var(--ember)">Escríbenos</a> y miramos cómo te llega.`;
-  return `<span class="ok">✓ Llegamos.</span> Estás a <b>${kmTxt(e.km)}</b>${e.aprox ? " (aprox.)" : ""} · Domicilio <b>${COP(e.costo)}</b> · Llega en unos <b>${e.minutos}–${e.minutos + 10} min</b>`;
-}
-async function fijarUbicacion(u, desde){
-  ubicacion = { lat: +u.lat.toFixed(6), lon: +u.lon.toFixed(6) };
-  try { localStorage.setItem("llama-ubicacion", JSON.stringify(ubicacion)); } catch (e) {}
-  $("resUbic").innerHTML = "Calculando la distancia…";
-  const d = await distanciaKm(ubicacion);
-  envioCalc = { km: d.km, aprox: d.aprox, ...tarifaPara(d.km) };
-  $("resUbic").innerHTML = textoEnvio(envioCalc);
-  if (desde !== "mapa" && mapa) ponerPin();
-  pintarCarrito();
-  return envioCalc;
-}
-function pedirGps(){
-  return new Promise((ok, mal) => {
-    if (!navigator.geolocation) return mal(new Error("Tu navegador no permite compartir la ubicación."));
-    navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lon: p.coords.longitude }),
-      () => mal(new Error("No pudimos leer tu ubicación. Revisa el permiso de ubicación o márcala en el mapa.")),
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
-  });
-}
-
-/* ---------- Mapa (Leaflet + OpenStreetMap, se carga solo si se usa) ---------- */
-let mapa = null, pinCliente = null;
-function cargarLeaflet(){
-  if (window.L) return Promise.resolve();
-  return new Promise((ok, mal) => {
-    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-    document.head.appendChild(css);
-    const js = document.createElement("script"); js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-    js.onload = ok; js.onerror = () => mal(new Error("No se pudo cargar el mapa.")); document.head.appendChild(js);
-  });
-}
-async function abrirMapa(){
-  const caja = $("mapa"); caja.classList.add("ver");
-  try { await cargarLeaflet(); } catch (e) { caja.classList.remove("ver"); $("resUbic").textContent = e.message + " Usa el botón de ubicación."; return; }
-  if (!mapa){
-    const c = NEGOCIO.cocina;
-    mapa = L.map(caja, { zoomControl: true, attributionControl: true }).setView([c.lat, c.lon], 14);
-    // Mapas de OpenStreetMap: gratis y sin clave. Se oscurecen con CSS (.mapa .leaflet-tile-pane)
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(mapa);
-    L.marker([c.lat, c.lon], { icon: L.divIcon({ className: "", html: '<div class="pin-cocina" title="LLAMA° Burger"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(mapa);
-    mapa.on("click", e => { ubicacion = { lat: e.latlng.lat, lon: e.latlng.lng }; ponerPin(); fijarUbicacion(ubicacion, "mapa"); });
-    if (!ubicacion) $("resUbic").textContent = "Toca el mapa en el punto de entrega. Puedes arrastrar el pin para ajustarlo.";
-  }
-  setTimeout(() => mapa.invalidateSize(), 50);
-  if (ubicacion) ponerPin();
-}
-function ponerPin(){
-  if (!mapa || !ubicacion) return;
-  const ll = [ubicacion.lat, ubicacion.lon];
-  if (!pinCliente){
-    pinCliente = L.marker(ll, { draggable: true, icon: L.divIcon({ className: "", html: '<div class="pin-cliente"></div>', iconSize: [26, 26], iconAnchor: [13, 26] }) }).addTo(mapa);
-    pinCliente.on("dragend", () => { const p = pinCliente.getLatLng(); fijarUbicacion({ lat: p.lat, lon: p.lng }, "mapa"); });
-  } else pinCliente.setLatLng(ll);
-  mapa.fitBounds(L.latLngBounds([ll, [NEGOCIO.cocina.lat, NEGOCIO.cocina.lon]]).pad(.25), { maxZoom: 16 });
-}
-$("usarGps").addEventListener("click", async () => {
-  $("resUbic").textContent = "Buscando tu ubicación…";
-  try { const u = await pedirGps(); await fijarUbicacion(u); abrirMapa(); }
-  catch (e) { $("resUbic").textContent = e.message; abrirMapa(); }
-});
-$("verMapa").addEventListener("click", abrirMapa);
-document.addEventListener("click", e => {
-  if (!e.target.closest(".link-wa-lejos")) return; e.preventDefault();
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, estoy a más de " + NEGOCIO.coberturaKm + " km. ¿Me pueden enviar un pedido?")}`, "_blank");
-});
-
-/* Datos del envío en el formato que usa el carrito */
-function zonaElegida(){
-  if (!envioCalc || envioCalc.fuera) return null;
-  return { nombre: $("fZona").value.trim() || "sin barrio", costo: envioCalc.costo, km: envioCalc.km, tiempo: `${envioCalc.minutos}–${envioCalc.minutos + 10} min` };
-}
-function pintarCarrito(){
-  const n = unidades(), sub = subtotal(), z = zonaElegida();
-  $("numCarrito").textContent = n;
-  $("itemsCarrito").innerHTML = (!carrito.length && typeof ultimoEnvio !== "undefined" && ultimoEnvio) ? `
-    <div class="vacio"><b>¡Pedido ${ultimoEnvio.id} listo! 🔥</b>
-      Se abrió WhatsApp con tu pedido: <b style="display:inline;font-family:inherit;font-size:inherit;color:var(--gold)">tócale Enviar</b> para confirmarlo.<br><br>
-      <a class="btn btn-fire btn-small" href="${ultimoEnvio.enlace}" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></div>`
-    : carrito.length ? carrito.map((i, k) => `
-    <div class="item">
-      <div class="info"><b>${i.nombre}</b>${i.detalle.map(d => `<small>${d}</small>`).join("")}${i.nota ? `<small>Nota: ${i.nota.replace(/</g, "&lt;")}</small>` : ""}</div>
-      <div class="der"><span class="precio-i">${COP(i.unit * i.cant)}</span>
-        <div class="cant-m"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">${i.cant > 1 ? "−" : "🗑"}</button><span>${i.cant}</span><button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div>
-      </div>
-    </div>`).join("") : `<div class="vacio"><b>Tu pedido está vacío</b>Agrega una hamburguesa desde la carta.<br><br><a href="#menu" class="btn btn-fire btn-small" data-cerrar>Ver la carta</a></div>`;
-  $("formPedido").style.display = carrito.length ? "" : "none";
-  $("resumen").style.display = carrito.length ? "" : "none";
-  $("enviarPedido").parentElement.style.display = carrito.length ? "" : "none";
-  const dom = z ? z.costo : 0;
-  $("resumen").innerHTML = `
-    <div><span>Subtotal</span><span>${COP(sub)}</span></div>
-    <div><span>Domicilio${z ? " · " + kmTxt(z.km) : ""}</span><span>${z ? COP(dom) : "Marca tu ubicación"}</span></div>
-    <div class="total"><span>Total</span><span>${COP(sub + dom)}</span></div>`;
-  const falta = NEGOCIO.pedidoMinimo - sub;
-  $("avisoMinimo").hidden = !(carrito.length && falta > 0);
-  $("avisoMinimo").textContent = `El pedido mínimo es ${COP(NEGOCIO.pedidoMinimo)}. Te faltan ${COP(falta)}.`;
-  $("barraTxt").textContent = n ? `Ver mi pedido (${n})` : "Pedir ahora";
-  $("barraTotal").textContent = n ? COP(sub + dom) : "";
-  const est = estadoNegocio();
-  $("carritoEstado").textContent = (typeof cocinaRemota !== "undefined" && cocinaRemota.pausa) ? "⏸ Cocina en pausa: no estamos recibiendo pedidos" : z ? `Llega en ${z.tiempo} aprox.` : est.texto;
-}
-$("itemsCarrito").addEventListener("click", e => {
-  const b = e.target.closest("[data-k]"); if (!b) return;
-  const it = carrito[+b.dataset.k]; it.cant += +b.dataset.d;
-  if (it.cant <= 0) carrito.splice(+b.dataset.k, 1);
-  guardar(); pintarCarrito();
-});
-
-/* ---------- Formulario ---------- */
-$("fPago").innerHTML = NEGOCIO.pagos.map(p => `<option>${p}</option>`).join("");
-const verCambio = () => $("cajaCambio").style.visibility = /efectivo/i.test($("fPago").value) ? "visible" : "hidden";
-$("fPago").addEventListener("change", verCambio); verCambio();
-$("fZona").addEventListener("input", pintarCarrito);
-
-function opcionesCuando(){
-  const est = estadoNegocio(), ops = [];
-  if (est.abierto) ops.push("Lo antes posible");
-  // franjas de 30 min dentro del horario de hoy (si queda tiempo) o del próximo día que abran
-  const d = ahoraBogota();
-  for (let off = 0; off < 7 && ops.length < 14; off++){
-    const dd = (d.getDay() + off) % 7, h = NEGOCIO.horario[dd]; if (!h) continue;
-    let ini = aMin(h[0]), fin = aMin(h[1]) - 30;
-    if (off === 0){ const ya = d.getHours() * 60 + d.getMinutes() + 60; ini = Math.max(ini, Math.ceil(ya / 30) * 30); }
-    const etiqueta = off === 0 ? "Hoy" : off === 1 ? "Mañana" : DIAS[dd][0].toUpperCase() + DIAS[dd].slice(1);
-    for (let m = ini; m <= fin && ops.length < 14; m += 30)
-      ops.push(`Programado: ${etiqueta} ${hora12(String(m / 60 | 0) + ":" + String(m % 60).padStart(2, "0"))}`);
-    if (ops.length > (est.abierto ? 1 : 0)) break;
-  }
-  const actual = $("fCuando").value;
-  $("fCuando").innerHTML = ops.map(o => `<option>${o}</option>`).join("");
-  if (ops.includes(actual)) $("fCuando").value = actual;
-}
-
-// Recordar nombre y dirección para la próxima vez
-try {
-  const datos = JSON.parse(localStorage.getItem("llama-cliente") || "{}");
-  ["fNombre", "fCel", "fZona", "fDir", "fDetalle", "fPago"].forEach(id => { if (datos[id]) $(id).value = datos[id]; });
-  verCambio();
-} catch (e) {}
-
-$("enviarPedido").addEventListener("click", () => {
-  const err = $("errorForm"), z = zonaElegida(), sub = subtotal();
-  const faltan = [];
-  if (!$("fNombre").value.trim()) faltan.push("tu nombre");
-  const cel = $("fCel").value.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, "");
-  if (!/^3\d{9}$/.test(cel)) faltan.push("un celular válido (10 dígitos)");
-  if (!envioCalc) faltan.push("tu ubicación (botón 📍)");
-  if (!$("fZona").value.trim()) faltan.push("tu barrio");
-  if ($("fDir").value.trim().length < 5) faltan.push("la dirección");
-  if (faltan.length){ err.textContent = "Falta " + faltan.join(", ") + "."; return; }
-  if (envioCalc.fuera){ err.innerHTML = textoEnvio(envioCalc); return; }
-  if (sub < NEGOCIO.pedidoMinimo){ err.textContent = `El pedido mínimo es ${COP(NEGOCIO.pedidoMinimo)}.`; return; }
-  if (cocinaRemota.pausa){ err.textContent = "En este momento la cocina está en pausa y no estamos recibiendo pedidos. Intenta en un rato."; return; }
-  const sinStock = carrito.filter(i => cocinaRemota.agotados.includes(i.nombre)).map(i => i.nombre);
-  if (sinStock.length){ err.textContent = "Se agotó: " + sinStock.join(", ") + ". Quítalo del pedido para continuar."; return; }
-  err.textContent = "";
-  try { localStorage.setItem("llama-cliente", JSON.stringify(Object.fromEntries(["fNombre", "fCel", "fZona", "fDir", "fDetalle", "fPago"].map(id => [id, $(id).value])))); } catch (e) {}
-
-  const linea = "--------------------";
-  const items = carrito.map(i => {
-    let t = `${i.cant}x ${i.nombre} — ${COP(i.unit * i.cant)}`;
-    i.detalle.forEach(d => t += `\n   ${d}`);
-    if (i.nota) t += `\n   Nota: ${i.nota}`;
-    return t;
-  }).join("\n");
-  const pago = $("fPago").value + (/efectivo/i.test($("fPago").value) && $("fCambio").value.trim() ? ` (paga con ${COP(+$("fCambio").value.replace(/\D/g, ""))})` : "");
-  if (!idPedido) idPedido = nuevoId();
-  const msg = `*NUEVO PEDIDO ${idPedido} · LLAMA° Burger*\n${linea}\n${items}\n${linea}\n` +
-    `Subtotal: ${COP(sub)}\nDomicilio (${kmTxt(z.km)}${envioCalc.aprox ? " aprox." : ""}): ${COP(z.costo)}\n*TOTAL: ${COP(sub + z.costo)}*\n${linea}\n` +
-    `Nombre: ${$("fNombre").value.trim()}\nCelular: ${cel}\nDirección: ${$("fDir").value.trim()}, ${z.nombre}` +
-    ($("fDetalle").value.trim() ? `\nIndicaciones: ${$("fDetalle").value.trim()}` : "") +
-    `\nUbicación: https://maps.google.com/?q=${ubicacion.lat},${ubicacion.lon}` +
-    `\nPago: ${pago}\nEntrega: ${$("fCuando").value}`;
-  const enlaceWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  guardarEnSheets({
-    id: idPedido, cliente: $("fNombre").value.trim(), celular: cel, barrio: z.nombre, direccion: $("fDir").value.trim(),
-    indicaciones: $("fDetalle").value.trim(), ubicacion: `https://maps.google.com/?q=${ubicacion.lat},${ubicacion.lon}`,
-    km: Math.round(z.km * 10) / 10, subtotal: sub, domicilio: z.costo, total: sub + z.costo, pago, entrega: $("fCuando").value,
-    items: carrito.map(i => ({ nombre: i.nombre, cant: i.cant, unit: i.unit, detalle: i.detalle, nota: i.nota }))
-  });
-  window.open(enlaceWa, "_blank");
-  ultimoEnvio = { id: idPedido, enlace: enlaceWa };
-  carrito = []; guardar(); pintarCarrito();
-});
-
-/* ============================================================
-   CONEXIÓN CON GOOGLE SHEETS (panel administrativo)
-   ============================================================ */
-let idPedido = null, ultimoEnvio = null, cocinaRemota = { pausa: false, agotados: [] };
-const conSheets = () => NEGOCIO.apiUrl && /^https?:\/\//.test(NEGOCIO.apiUrl);
-function nuevoId(){
-  const d = ahoraBogota(), r = Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z0-9]/g, "X").padEnd(4, "X");
-  return `LL-${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${r}`;
-}
-function guardarEnSheets(pedido){
-  if (!conSheets()) return;
-  // "no-cors" + "keepalive": el pedido se guarda aunque el celular salte de inmediato a WhatsApp
-  try { fetch(NEGOCIO.apiUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "nuevoPedido", pedido }) }); } catch (e) {}
-}
-async function leerCocina(){
-  if (!conSheets()) return;
-  try {
-    const r = await fetch(NEGOCIO.apiUrl + "?accion=publico"), j = await r.json();
-    if (!j.ok) return;
-    cocinaRemota = { pausa: !!j.pausa, agotados: Array.isArray(j.agotados) ? j.agotados : [] };
-    aplicarCocina();
-  } catch (e) {}
-}
-function aplicarCocina(){
-  const ago = n => cocinaRemota.agotados.includes(n);
-  PLATOS_MENU.forEach((pl, i) => {
-    const nombre = Object.values(BURGERS)[i].name, b = pl.sec.querySelector(".pedir");
-    b.disabled = ago(nombre); b.textContent = ago(nombre) ? "Agotada por hoy" : "Agregar al pedido";
-    b.style.opacity = ago(nombre) ? .5 : "";
-  });
-  document.querySelectorAll("[data-extra]").forEach(b => {
-    const a = NEGOCIO.acompanantes.find(x => x.id === b.dataset.extra), off = a && ago(a.nombre);
-    b.disabled = off; b.style.opacity = off ? .35 : ""; b.title = off ? "Agotado" : "";
-    b.closest(".extra").style.opacity = off ? .6 : "";
-  });
-  pintarEstado(); pintarCarrito();
-}
-leerCocina(); setInterval(leerCocina, 120000);
-
-/* ---------- Abrir y cerrar ventanas ---------- */
-function abrir(id){
-  if (id === "carrito"){ opcionesCuando(); pintarCarrito(); }
-  $(id).classList.add("ver"); $("capaOscura").classList.add("ver");
-  document.body.style.overflow = "hidden";
-  if (typeof reproduciendo !== "undefined" && reproduciendo) detenerMenu();
-}
-function cerrarTodo(){
-  ["modalPlato", "carrito"].forEach(id => $(id).classList.remove("ver"));
-  $("capaOscura").classList.remove("ver"); document.body.style.overflow = "";
-}
-$("capaOscura").addEventListener("click", cerrarTodo);
-document.querySelectorAll("[data-cerrar]").forEach(b => b.addEventListener("click", cerrarTodo));
-$("itemsCarrito").addEventListener("click", e => { if (e.target.closest("[data-cerrar]")) cerrarTodo(); });
-addEventListener("keydown", e => { if (e.key === "Escape") cerrarTodo(); });
-$("abrirCarrito").addEventListener("click", () => abrir("carrito"));
-$("barraMovil").addEventListener("click", () => unidades() ? abrir("carrito") : $("menu").scrollIntoView({ behavior: "smooth" }));
-
-/* ---------- Domicilios y horario en la página ---------- */
-$("datosDom").innerHTML = `
-  <span>Tarifa: <b>${COP(NEGOCIO.tarifaKm)} por km</b></span>
-  <span>Domicilio mínimo: <b>${COP(NEGOCIO.domicilioMinimo)}</b></span>
-  <span>Cobertura: <b>hasta ${NEGOCIO.coberturaKm} km</b></span>
-  <span>Pedido mínimo: <b>${COP(NEGOCIO.pedidoMinimo)}</b></span>
-  <span>Preparación: <b>${NEGOCIO.tiempoPreparacion} min</b></span>
-  <span>Pagos: <b>${NEGOCIO.pagos.join(", ")}</b></span>`;
-$("tablaTarifas").innerHTML = [1, 2, 3, 5, 7, NEGOCIO.coberturaKm].filter((v, i, a) => a.indexOf(v) === i && v <= NEGOCIO.coberturaKm)
-  .map(km => `<div class="tarifa"><b>${km} km</b><span>${COP(tarifaPara(km).costo)}</span></div>`).join("");
-$("calcularAqui").addEventListener("click", async () => {
-  $("resCalc").textContent = "Buscando tu ubicación…";
-  try { const u = await pedirGps(); $("resCalc").textContent = "Calculando…"; const e = await fijarUbicacion(u); $("resCalc").innerHTML = textoEnvio(e); }
-  catch (e) { $("resCalc").textContent = e.message; }
-});
-$("preguntarZona").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, ¿hacen domicilios a mi barrio? Estoy en: ")}`;
-
-// El horario de "Nosotros" sale de NEGOCIO.horario, así no hay que cambiarlo en dos sitios
-(function(){
-  const lista = document.querySelector(".hours-list"); if (!lista) return;
-  const grupos = [];
-  [2, 3, 4, 5, 6, 0, 1].forEach(d => {
-    const h = NEGOCIO.horario[d], txt = h ? `${hora12(h[0])} – ${hora12(h[1])}` : "Cerrado";
-    const ult = grupos[grupos.length - 1];
-    if (ult && ult.txt === txt && ult.fin === (d + 6) % 7) { ult.fin = d; } else grupos.push({ ini: d, fin: d, txt });
-  });
-  const nom = d => DIAS[d][0].toUpperCase() + DIAS[d].slice(1);
-  lista.innerHTML = grupos.map(g => `<li><span>${g.ini === g.fin ? nom(g.ini) : (g.fin === (g.ini + 1) % 7 ? nom(g.ini) + " y " + DIAS[g.fin] : nom(g.ini) + " a " + DIAS[g.fin])}</span><span>${g.txt}</span></li>`).join("");
-})();
-
-function pintarEstado(){
-  const el = $("estadoLocal");
-  if (typeof cocinaRemota !== "undefined" && cocinaRemota.pausa){ el.classList.remove("abierto"); el.querySelector("span").textContent = "En pausa · no recibimos pedidos"; return; }
-  const e = estadoNegocio();
-  el.classList.toggle("abierto", e.abierto);
-  el.querySelector("span").innerHTML = e.abierto ? e.texto.replace("Abierto", "<b>Abierto</b>") : e.texto;
-}
-pintarEstado(); setInterval(pintarEstado, 60000);
-if (ubicacion) fijarUbicacion(ubicacion, "inicio");
-pintarCarrito();
-
-// Render inicial
-renderBurger("especial");
-</script>
+<script src="js/config.js" defer></script>
+<script src="js/ilustraciones.js" defer></script>
+<script src="js/app.js" defer></script>
 
 </body>
 </html>

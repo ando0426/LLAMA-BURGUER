@@ -1,5 +1,22 @@
 # Guía: conectar LLAMA° Burger con Google Sheets
 
+> ## 🔒 Actualización v9 (diciembre 2026): hazla UNA vez
+> La página nueva manda más datos (origen del pedido y referencias de precio). Para que el Apps Script los use:
+> 1. Abre tu hoja → **Extensiones → Apps Script**.
+> 2. Borra todo el código y pega el contenido completo de `apps-script/Codigo.gs`. Guarda con Ctrl + S.
+> 3. **Implementar → Gestionar implementaciones → ✏️ → Versión: Nueva versión → Implementar.** La URL no cambia.
+> 4. Tus claves siguen funcionando. La hoja agrega sola dos columnas nuevas: **Origen** y **Alerta**.
+>
+> **Qué hace ahora el servidor:**
+> - Revisa cada pedido contra el **CATÁLOGO** del Apps Script. Si alguien cambia un precio desde el navegador, el pedido llega al panel con un recuadro rojo **"⚠ Revisa antes de preparar"**.
+> - Bloquea textos que Google Sheets ejecutaría como fórmula (los que empiezan con `=`).
+> - Solo acepta ubicaciones reales de Google Maps (bloquea enlaces peligrosos en el botón 📍).
+> - Frena pedidos basura: máximo 3 pedidos del mismo celular cada 15 minutos y 40 en total cada 10 minutos.
+> - Después de 20 claves equivocadas, bloquea el acceso al panel durante 15 minutos.
+>
+> **⚠️ Regla de oro:** si cambias un precio en `js/config.js`, cámbialo también en el `CATALOGO` de `Codigo.gs` y vuelve a implementar. Si no coinciden, todos los pedidos llegarán con alerta.
+
+
 Tiempo: unos 10 minutos. Solo se hace una vez.
 
 ## Qué vas a tener al terminar
@@ -31,7 +48,7 @@ Tiempo: unos 10 minutos. Solo se hace una vez.
 
 1. En el código, busca la línea:
    `const clave = 'CAMBIA-ESTA-CLAVE';`
-   y escribe tu clave entre las comillas, por ejemplo `'Llama#Itagui2026'`. Usa mínimo 6 caracteres y no la compartas.
+   y escribe tu clave entre las comillas, por ejemplo `'Llama#Itagui2026'`. Usa mínimo 10 caracteres, con letras, números y un símbolo, y no la compartas.
 2. Guarda.
 3. Arriba, en la lista de funciones, elige **configurarClave** y toca **Ejecutar**.
 4. Google te pedirá permisos:
@@ -56,7 +73,7 @@ Tiempo: unos 10 minutos. Solo se hace una vez.
 
 Pega la misma URL en dos archivos:
 
-- **index.html**: busca `apiUrl: "PEGA-AQUI-LA-URL-DE-APPS-SCRIPT",` y reemplaza el texto entre comillas por tu URL.
+- **js/config.js**: busca `apiUrl:` y reemplaza el texto entre comillas por tu URL.
 - **admin.html**: busca `const API_URL = "PEGA-AQUI-LA-URL-DE-APPS-SCRIPT";` y haz lo mismo.
 
 Sube los dos archivos a GitHub. También puedes pasarle la URL a Claude para que lo haga.
@@ -113,3 +130,14 @@ Los nombres de la lista `PRODUCTOS` en `admin.html` deben escribirse igual que e
 
 **Datos de los clientes.**
 La hoja guarda nombre, celular y dirección. Compártela solo con quien la necesite. La página ya muestra un aviso de que esos datos se usan solo para el pedido. En Colombia, el tratamiento de datos personales está regulado por la Ley 1581 de 2012 (habeas data).
+
+
+**¿Cómo sé de qué red llegan los pedidos?**
+Usa estos enlaces en tus redes. El pedido llega marcado y en **Ventas → ¿De dónde llegan los pedidos?** ves cuántos trae cada red:
+- Bio de Instagram: `https://ando0426.github.io/LLAMA-BURGUER/?origen=instagram`
+- Facebook: `https://ando0426.github.io/LLAMA-BURGUER/?origen=facebook`
+- TikTok: `https://ando0426.github.io/LLAMA-BURGUER/?origen=tiktok`
+- Volantes o stickers con QR: `https://ando0426.github.io/LLAMA-BURGUER/?origen=qr`
+
+**¿Dónde cambio precios, horario, redes o reseñas?**
+Todo está en `js/config.js`. Las reseñas solo aparecen en la página cuando agregas al menos una a la lista `RESENAS` (usa reseñas reales y pide permiso al cliente para publicar su nombre).
